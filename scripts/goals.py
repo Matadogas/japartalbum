@@ -210,10 +210,14 @@ def load_history():
     h = load_json(HIST_PREV, None) or load_json(HIST, empty)
     other = load_json(HIST, empty) if HIST_PREV.exists() else empty
     seen, oseen = h.setdefault("fetched", {}), other.get("fetched", {})
+    guide, oguide = h.setdefault("guide", {}), other.get("guide", {})
     for k, it in other.get("items", {}).items():
         if k not in h["items"] or oseen.get(k, "") > seen.get(k, ""):
             h["items"][k] = it
             seen[k] = oseen.get(k, "")
+    for k, g in oguide.items():   # the Grade 6 and Grade 5 guide: keep the newer read
+        if k not in guide or (g[2] or "") > (guide[k][2] or ""):
+            guide[k] = g
     h.setdefault("days", []); h.setdefault("d", {})
     return h
 
