@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Daily prices. Empty = use the cards.json next to this page. -->
+<meta name="data-url" content="https://raw.githubusercontent.com/Matadogas/japartalbum/data/cards.json">
+<title>Album · japartalbum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav wrap" aria-label="Main">
+  <a class="brand" href="./">japartalbum</a>
+  <a href="./">Home</a>
+  <a href="album.html" aria-current="page">Album</a>
+</nav>
+<header class="top wrap">
+  <div><h1>Album</h1>
+  <p class="lede" id="lede"></p></div>
+  <div class="tools">
+    <button class="btn" id="exp">Export</button>
+    <button class="btn" id="imp">Import</button>
+    <button class="btn" id="rst">Reset</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="k" id="scopeK">Collected</div><div class="v num" id="sOwned"></div><div class="prog"><i id="sProg"></i></div></div>
+      <div class="stat big"><div class="k">Budget to finish</div><div class="v num" id="sBudget"></div><div class="s num" id="sBudgetSub"></div></div>
+      <div class="stat"><div class="k">Market value left</div><div class="v num" id="sMarket"></div><div class="s" id="sMarketSub">TCGplayer market price</div></div>
+      <div class="stat"><div class="k">Collection value</div><div class="v num" id="sValue"></div><div class="s">Market price of owned</div></div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="rarity" role="group" aria-label="Rarity">
+        <button data-v="ALL" aria-pressed="true">All</button>
+        <button data-v="SAR" aria-pressed="false" title="Special Art Rare">SAR</button>
+        <button data-v="AR" aria-pressed="false" title="Art Rare">AR</button>
+        <button data-v="CSR" aria-pressed="false" title="Character Super Rare (Sword &amp; Shield)">CSR</button>
+        <button data-v="CHR" aria-pressed="false" title="Character Rare (Sword &amp; Shield, Sun &amp; Moon)">CHR</button>
+      </div>
+      <div class="seg" id="show" role="group" aria-label="Show">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="missing" aria-pressed="false">Missing</button>
+        <button data-v="owned" aria-pressed="false">Owned</button>
+      </div>
+      <details class="filters" id="filters">
+        <summary class="btn">Filters<span id="fcount"></span></summary>
+        <div class="fp">
+          <div class="fg">
+            <h4>Price</h4>
+            <div class="prow"><input id="pmin" type="number" min="0" step="0.01" placeholder="Min $" aria-label="Lowest price"><span>to</span><input id="pmax" type="number" min="0" step="0.01" placeholder="Max $" aria-label="Highest price"></div>
+            <div class="chips" id="pchips">
+              <button data-r="0-2">Under $2</button><button data-r="2-10">$2 to $10</button><button data-r="10-50">$10 to $50</button><button data-r="50-100">$50 to $100</button><button data-r="100-">$100+</button>
+            </div>
+          </div>
+          <div class="fg">
+            <h4>Grade of cheapest copy</h4>
+            <label class="ck"><input type="checkbox" id="gNM" checked> Near Mint</label>
+            <label class="ck"><input type="checkbox" id="gLP" checked> Lightly Played</label>
+          </div>
+          <div class="fg">
+            <h4>Trend</h4>
+            <div class="seg" id="trendSeg" role="group" aria-label="Trend">
+              <button data-v="any" aria-pressed="true">Any</button>
+              <button data-v="low" aria-pressed="false">New low</button>
+              <button data-v="fall" aria-pressed="false">Falling</button>
+              <button data-v="rise" aria-pressed="false">Rising</button>
+            </div>
+          </div>
+          <div class="fg">
+            <h4>Sets <button class="link" id="setsAll" type="button">All</button> <button class="link" id="setsNone" type="button">None</button></h4>
+            <div class="setlist" id="setList"></div>
+          </div>
+        </div>
+      </details>
+      <select id="sort" aria-label="Sort">
+        <option value="album">Newest set first</option>
+        <option value="albumOld">Oldest set first</option>
+        <option value="priceDesc">Price: high to low</option>
+        <option value="priceAsc">Price: low to high</option>
+        <option value="name">Name</option>
+        <option value="drop">Falling most (30 days)</option>
+        <option value="rise">Rising most (30 days)</option>
+      </select>
+      <div class="seg" id="basis" role="group" aria-label="Price">
+        <button data-v="buy" aria-pressed="true" title="Cheapest Near Mint or Lightly Played listing">Cheapest</button>
+        <button data-v="market" aria-pressed="false" title="TCGplayer market price">Market</button>
+      </div>
+      <input type="search" id="q" placeholder="Search cards" aria-label="Search cards">
+      <button class="btn buy" id="buyBtn" type="button">Buy these</button>
+    </div>
+    <div class="active" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap" id="album"><div class="empty">Loading prices…</div></main>
+
+<div class="wrap">
+  <div class="totals">
+    <div class="panel">
+      <h3>Expected total</h3>
+      <table class="num" id="tot"></table>
+    </div>
+    <div class="panel" id="ship"></div>
+  </div>
+  <ul class="notes" id="notes"></ul>
+</div>
+
+<dialog id="dlg"></dialog>
+<dialog id="buyDlg" class="buydlg"></dialog>
+
+<script src="common.js"></script>
+<script src="album.js"></script>
+</body>
+</html>
