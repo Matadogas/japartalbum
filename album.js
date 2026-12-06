@@ -28,8 +28,11 @@ const ctCheaper = c => ctSaving(c) > 0;
 const budget = (cards, basis = S.basis) => budgetOf(cards, basis);
 // Era from the TCGplayer set code: SV.. Scarlet & Violet, S1..S12a Sword & Shield,
 // SM.. Sun & Moon, M1..M7 and MB.. Mega. Vintage cards carry their era (c.era).
+// Vintage: the Platinum sets are their own era, apart from Diamond & Pearl.
+const PT_SETS = new Set(['Platinum', 'Rising Rivals', 'Supreme Victors', 'Arceus']);
+const vEra = c => (c.era === 'DP' && PT_SETS.has(c.set) ? 'PT' : c.era);
 function eraKey(c) {
-  if (VINTAGE) return c.era;
+  if (VINTAGE) return vEra(c);
   const code = c.code;
   if (/^SV/i.test(code)) return 'SV';
   if (/^SM/i.test(code)) return 'SM';
@@ -214,9 +217,9 @@ function staticText() {
   ].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
 }
 
-const VERA = {ECARD: 'e-Card', EX: 'EX era', DP: 'Diamond & Pearl', WCD: 'World Championships'};
+const VERA = {ECARD: 'e-Card', EX: 'EX era', DP: 'Diamond & Pearl', PT: 'Platinum', WCD: 'World Championships'};
 const ERAS = VINTAGE ? Object.values(VERA) : ['Mega', 'Scarlet & Violet', 'Sword & Shield', 'Sun & Moon'];
-const eraOfCard = c => (VINTAGE ? VERA[c.era] : eraOf(c.code));
+const eraOfCard = c => (VINTAGE ? VERA[vEra(c)] : eraOf(c.code));
 function eraOf(code) {
   if (/^SM/i.test(code)) return 'Sun & Moon';
   if (/^SV/i.test(code)) return 'Scarlet & Violet';
@@ -306,7 +309,7 @@ $('setsNone').onclick = () => { S.sets = new Set(['(none)']); options(); render(
 document.addEventListener('click', e => { const f = $('filters'); if (f.open && !f.contains(e.target)) f.open = false; });
 
 function seg(id, key, after) {
-  if (!$(id)) return;  // the vintage binder has no era control
+  if (!$(id)) return;  // a control this page does not have
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S[key] = b.dataset.v;
