@@ -22,7 +22,7 @@ RARITIES = [
     ("CHR", "Character Rare", "raw_chr.json", 50),
     # Gold cards (TCGplayer "Ultra Rare") were removed on 2026-12-06: the owner
     # collects alt arts and illustration arts, and gold cards are neither.
-    ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json", "raw_promo_sa.json"), 57),  # 63 on 2026-12-06
+    ("SA", "Alt Art (Sun & Moon, Sword & Shield)", ("raw_sr.json", "raw_hr.json", "raw_promo_sa.json"), 80),  # 94 on 2026-12-06: 64 Sword & Shield, 30 Sun & Moon
 ]
 # Some gold cards and alt arts have no Near Mint or Lightly Played Japanese
 # listing at all, so these groups get their own lower bar instead of MIN_PRICED.
@@ -33,6 +33,7 @@ PROMO_ALT_ARTS = {597387: "Espeon VMAX 189/S-P"}
 # Sets whose secret arts TCGplayer files as Common: cards numbered past the main list are art cards.
 SECRET_SETS = {"mc-start-deck-100-battle-collection": 742}
 SECRET_MIN = 22   # 24 on 2026-12-06, 23 of them Pokemon
+SECRET_SKIP = {670143: "Mega Charizard Y ex 766/742 is a gold card"}   # owner, 6 Dec: not an alt art
 
 
 def secret_number(p, last):
@@ -47,7 +48,7 @@ def secret_cards():
         return []
     out = []
     for p in json.loads(f.read_text())["products"]:
-        if is_trainer(p):
+        if is_trainer(p) or int(p["productId"]) in SECRET_SKIP:
             continue
         p = dict(p, productName=re.sub(r"\s*-\s*(\d+/\d+)$", r" - \1", p["productName"]))
         name = p["productName"].partition(" - ")[0]
@@ -56,6 +57,10 @@ def secret_cards():
 
 
 SWSH_SET = re.compile(r"^S\d")   # S1a ... S12a, S6a, S7R, S8b; not SV, SM or S-P promos
+# Sun & Moon tag team alt arts (Latias & Latios GX 105/095 ...): Super Rare, next to the regular full art.
+SM_SET = re.compile(r"^SM\d", re.I)
+# Not album cards (owner, 6 Dec): jumbo cards, and V-UNION pieces (4 cards that make one).
+NOT_ALBUM = re.compile(r"\bJumbo\b|\bOversized?\b|V-UNION", re.I)
 # The owner collects the modern eras only. Older gold cards (BW, XY, SM, Platinum)
 # are plain gold reprints, not art cards, so UR keeps Sword & Shield onward.
 MODERN_SET = re.compile(r"^(S\d|SV|M\d|MB)", re.I)
@@ -79,8 +84,9 @@ def alt_groups(products):
     """Sword & Shield Pokemon cards grouped by (set, rarity, name before ' - ')."""
     groups = collections.defaultdict(list)
     for p in products:
-        if SWSH_SET.match(p.get("setCode") or "") and not is_trainer(p):
-            groups[(p["setCode"], p["rarityName"], p["productName"].partition(" - ")[0].strip())].append(p)
+        sc = p.get("setCode") or ""
+        if (SWSH_SET.match(sc) or (SM_SET.match(sc) and p.get("rarityName") == "Super Rare")) and not is_trainer(p):
+            groups[(sc, p["rarityName"], p["productName"].partition(" - ")[0].strip())].append(p)
     return groups
 
 
@@ -112,6 +118,7 @@ def load_group(code, path):
             # (Electrode, Coalossal...) are plain gold reprints
             picked = [p for p in picked if MODERN_SET.match(p.get("setCode") or "")
                       and RULE_BOX.search(p["productName"].partition(" - ")[0].strip())]
+    picked = [p for p in picked if not NOT_ALBUM.search(p["productName"])]
     return [card(p, code) for p in picked], trainers, [r["fetched"] for r in raws]
 
 
@@ -197,6 +204,15 @@ if __name__ == "__main__":
             # reads c.ct as "has a CardTrader price" (some gold cards and alt arts have none).
             c["ct"] = cardtrader.site_fields(ct["cards"].get(str(c["id"])))
         meta["ct"] = {"fetched": ct["meta"]["fetched"], "fx": ct["meta"]["fx"], "matched": ct["meta"]["matched"]}
+    # PriceCharting guide (scripts/goals.py writes it): PSA 6 price for cards with no copy for sale,
+    # and the key to the Ungraded, PSA 6 and PSA 5 history in pc-history.json.
+    try:
+        pca = json.loads((DATA / "pc_album.json").read_text())
+    except (FileNotFoundError, ValueError):
+        pca = {}
+    for c in cards:
+        if str(c["id"]) in pca:
+            c["pc"] = pca[str(c["id"])]
     # Price history: yesterday's file (from the data branch in CI), plus the
     # one-time TCGplayer sales backfill when it is present, plus today.
     prev = DATA / "history_prev.json"

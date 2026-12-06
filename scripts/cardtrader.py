@@ -168,7 +168,7 @@ def site_fields(e):
     return {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
             "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"], "url": e["url"],
             # cheapest CardTrader Zero copy and how many there are, for a Zero basket
-            "z": z.get("price_usd"), "zn": e.get("n_zero"),
+            "z": z.get("price_usd"), "zn": e.get("n_zero"), "zp": z.get("product_id"),
             # [seller, country, condition, price, CT Zero] for the 3 cheapest copies
             "top": [[k.get("seller"), k.get("country"), k.get("condition"), k.get("price_usd"), bool(k.get("ct_zero"))]
                     for k in top[:3]]}

@@ -278,9 +278,19 @@ def build_site():
     site_url = os.environ.get("SITE_URL", "https://matadogas.github.io/japartalbum/")
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "Matadogas")
     note = history.lows_markdown(lows, site_url, owner, today).replace("album.html?card=", "vintage.html?card=")
+    for c in groups["WCD"]:   # decks have their own page
+        note = note.replace("vintage.html?card=%d)" % c["id"], "wcd.html?card=%d)" % c["id"])
     (DATA / "lows_vintage.md").write_text(note.replace(" new low price", " new vintage low price", 1))
 
-    (SITE / "vintage.json").write_text(json.dumps({"meta": meta, "cards": cards}, separators=(",", ":")))
+    # The World Championship Decks get their own page (owner, 6 Dec), so the binder's totals leave them out.
+    binder = [c for c in cards if c["rarity"] != "WCD"]
+    decks = [c for c in cards if c["rarity"] == "WCD"]
+    vmeta = dict(meta, rarities=[r for r in meta["rarities"] if r["code"] != "WCD"],
+                 totals=dict({k: v for k, v in meta["totals"].items() if k not in ("WCD", "ALL")}, ALL=build.totals(binder)))
+    wmeta = dict(meta, binder="wcd", rarities=[r for r in meta["rarities"] if r["code"] == "WCD"],
+                 totals={"WCD": build.totals(decks), "ALL": build.totals(decks)})
+    (SITE / "vintage.json").write_text(json.dumps({"meta": vmeta, "cards": binder}, separators=(",", ":")))
+    (SITE / "wcd.json").write_text(json.dumps({"meta": wmeta, "cards": decks}, separators=(",", ":")))
     (SITE / "vintage-history.json").write_text(json.dumps(hist, separators=(",", ":")))
     for code, t in meta["totals"].items():
         print(code, "%d cards, %d priced, total $%.2f, market $%.2f" % (t["cards"], t["priced"], t["total"], t["market"]))

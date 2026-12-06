@@ -4,7 +4,9 @@
 // own cards, so owning or starring one shows on both pages.
 let G, V, vById = new Map(), ITEMS = [], byKey = new Map();
 let vOwned = readSet(OWN_KEYS.vintage), jOwned = readSet(OWN_KEYS.jp);
-const S = {tab: 'all', show: 'all', starOnly: false, changes: false, sort: 'list', q: ''};
+// group: 'set' = a section per collection, 'all' = one grid of every card in the tab.
+const S = {tab: 'all', show: 'all', starOnly: false, changes: false, sort: 'list', q: '',
+           group: localStorage.getItem('goals-group') === 'all' ? 'all' : 'set'};
 
 // The owner's goals, in his words. theme = checklist theme; vintage = a vintage binder group;
 // album = the Japanese album (not in All collections); status = a fixed status.
@@ -18,9 +20,7 @@ const GROUPS = [
     {name: 'Neo Revelation', target: 'Italian', theme: 'Neo Revelation'},
     {name: 'Neo Destiny', target: 'Italian', theme: 'Neo Destiny'}]},
   {tab: 'rare', name: 'Rare Pokémon collections', goals: [
-    {name: 'Neo Shining Pokémon', target: 'Existing collection', status: 'Owned'},
-    {name: 'Neo Shining Pokémon', target: 'Complete 1st Edition English set', theme: 'Neo Shining • English'},
-    {name: 'Neo Shining Pokémon', target: 'Complete Japanese set', theme: 'Neo Shining • Japan'},
+    {name: 'Neo Shining Pokémon', target: 'Unlimited English set', status: 'Owned'},
     {name: 'Crystal Pokémon', target: 'All 9', theme: 'Crystal'},
     {name: 'Pokémon ex', target: 'All original EX-era Pokémon ex', theme: 'Original Pokémon ex'},
     {name: 'Gold Star Pokémon', target: 'All 27', theme: 'Gold Star'},
@@ -29,6 +29,8 @@ const GROUPS = [
     {name: 'Munch Scream set', target: 'All 5 cards', theme: 'Munch Scream'},
     {name: 'Van Gogh Pikachu', target: 'Pikachu with Grey Felt Hat', theme: 'Van Gogh'},
     {name: 'Masaki promos', target: 'All 5 cards', theme: 'Masaki'},
+    {name: 'Japan Post stamp promos', target: 'Pikachu and Cramorant', theme: 'Japan Post stamp promos'},
+    {name: 'Japanese-style promos', target: 'Kingambit, Kingdra ex, Greninja ex', theme: 'Japanese-style promos'},
     {name: 'Mega Froslass ex', target: 'Alternate artwork', theme: 'Japanese alternate art'},
     {name: 'Japanese Alternate Arts', target: 'Ongoing curated collection', album: true}]},
   {tab: 'personal', name: 'Personal and historical collections', goals: [
@@ -59,6 +61,7 @@ function itemFromRow(r) {
   } else if (r.lang === 'Italian' && r.ct) { it.price = r.ct.price; it.priceLabel = 'CardTrader IT'; }
   else if (pc.u != null) { it.price = pc.u; it.priceLabel = r.lang === 'Italian' ? 'Guide (English)' : 'Guide'; }
   else if (vc && vc.buy) { it.price = vc.buy.price; it.priceLabel = 'TCGplayer'; }
+  else if (pc.g6 != null) { it.price = pc.g6; it.priceLabel = 'PSA 6 guide'; }
   else { it.price = null; it.priceLabel = ''; }
   return it;
 }
@@ -74,7 +77,8 @@ function itemFromSealed(s) {
 function itemFromVintage(c) {  // a starred vintage card that is not on the goals sheet
   return {kind: 'v', key: 'v:' + c.id, vc: c, theme: 'Vintage binder', name: c.name, set: c.set, num: c.num, lang: 'English',
     edition: '', pc: c.pc || null, img: img(c.img || c.id, 200), change: c.t30 ?? (c.pc ? c.pc.t30 : null),
-    price: c.pc && c.pc.u != null ? c.pc.u : c.buy ? c.buy.price : null, priceLabel: c.pc && c.pc.u != null ? 'Guide' : 'TCGplayer'};
+    price: c.pc && c.pc.u != null ? c.pc.u : c.buy ? c.buy.price : c.pc && c.pc.g6 != null ? c.pc.g6 : null,
+    priceLabel: c.pc && c.pc.u != null ? (c.rarity === 'WCD' ? 'Sealed guide' : 'Guide') : c.buy ? 'TCGplayer' : 'PSA 6 guide'};
 }
 const isOwned = it => it.kind === 'v' ? vOwned.has(it.vc.id) : it.row && it.row.j != null ? jOwned.has(it.row.j) : owned.has(it.row.key);
 function setOwned(it, on) {
@@ -161,7 +165,7 @@ function goalRow(g, tab) {
     leftTxt = have === n ? '—' : l ? money0(l) : '—';
     status = have === n ? 'Complete' : have === 0 ? 'To complete' : have / n >= 0.85 ? 'Almost complete' : 'In progress';
   }
-  const link = g.album ? `<a href="album.html">Open album</a>` : g.vintage ? `<a href="vintage.html?rarity=${g.vintage}">Open in Vintage</a>`
+  const link = g.album ? `<a href="album.html">Open album</a>` : g.vintage === 'WCD' ? `<a href="wcd.html">Open Worlds</a>` : g.vintage ? `<a href="vintage.html?rarity=${g.vintage}">Open in Vintage</a>`
     : g.theme || g.sealed ? `<a href="#${tab}/${encodeURIComponent(g.theme || 'packs')}" data-go="${tab}" data-sec="${esc(g.theme || 'packs')}">View</a>` : '';
   return `<tr><td>${esc(g.name)}<div class="sm2 show-sm">${esc(g.target)}</div></td><td class="hide-sm">${esc(g.target)}</td><td class="num">${prog}</td><td class="num">${leftTxt}</td><td class="hide-sm">${esc(status)}</td><td>${link}</td></tr>`;
 }
@@ -202,6 +206,10 @@ function render() {
     html = `<h2 class="tabh">All collections</h2>${goalsTable(GROUPS, 'all')}`
       + (pri.length ? section('priority', 'Priority list', `${pri.length} starred · ${money0(left(pri))} to buy the missing ones`, pri)
         : '<section class="set"><div class="sethead"><div><h2>Priority list</h2><div class="sm">Star a card (☆) in any tab or in the Vintage binder to add it here.</div></div></div></section>');
+  } else if (S.group === 'all') {
+    const gr = GROUPS.find(g => g.tab === S.tab);
+    html = `<h2 class="tabh">${esc(gr.name)}</h2>${goalsTable([gr], S.tab)}` + section('tab-all', 'All cards', `${tabItems(S.tab).length} cards`, tabItems(S.tab));
+    SECTIONS.set('tab-all', tabItems(S.tab));
   } else {
     const gr = GROUPS.find(g => g.tab === S.tab);
     html = `<h2 class="tabh">${esc(gr.name)}</h2>${goalsTable([gr], S.tab)}`;
@@ -269,7 +277,7 @@ function details(k) {
         <a href="${esc(ebayFor(it, false))}" target="_blank" rel="noopener">eBay listings</a>
         <a href="${esc(ebayFor(it, true))}" target="_blank" rel="noopener">eBay auctions</a>
         ${it.ct ? `<a href="${esc(it.ct.url)}" target="_blank" rel="noopener">CardTrader</a>` : ''}
-        ${it.vc ? `<a href="vintage.html?card=${it.vc.id}">Open in Vintage</a>` : ''}</div>
+        ${it.vc ? `<a href="${it.vc.rarity === 'WCD' ? 'wcd' : 'vintage'}.html?card=${it.vc.id}">Open in ${it.vc.rarity === 'WCD' ? 'Worlds' : 'Vintage'}</a>` : ''}</div>
     </div>
     <div class="trend"><h3>Price history</h3>
       <div class="kpis num"><div><span>30 days</span>${pctHtml(pc.t30 ?? it.change)}</div><div><span>1 year</span>${pctHtml(pc.t365)}</div></div>
@@ -280,7 +288,7 @@ function details(k) {
   d.showModal();
   loadPcHistory().then(h => {
     const el = d.querySelector('#dlgChart'); if (!el) return;
-    el.innerHTML = (pc.k && pcChart(h, pc.k, graded(r) ? ['u', 'g7'] : ['u'])) || '<div class="sm">No price history yet.</div>';
+    el.innerHTML = (pc.k && pcChart(h, pc.k)) || '<div class="sm">No price history yet.</div>';
   });
 }
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
@@ -320,6 +328,11 @@ $('show').addEventListener('click', e => {
   S.show = b.dataset.v; $('show').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
 });
 $('sort').onchange = e => { S.sort = e.target.value; render(); };
+$('group').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.group = b.dataset.v; localStorage.setItem('goals-group', S.group);
+  $('group').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+});
 let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim().toLowerCase(); render(); }, 150); };
 $('exp').onclick = () => {
   const blob = new Blob([JSON.stringify({goals: [...owned], stars: [...starred], saved: new Date().toISOString()}, null, 1)], {type: 'application/json'});
@@ -342,19 +355,24 @@ window.addEventListener('storage', e => {
 
 function notes() {
   const M = G.meta;
+  $('group').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.group));
   $('lede').textContent = `${G.cards.length} cards and ${G.sealed.length} sealed packs from your checklist. Prices from PriceCharting, updated ${stampText(M.fetched)}. Click a card to mark it owned, or ☆ to add it to your priority list.`;
   $('notes').innerHTML = [
-    'Guide = PriceCharting ungraded price. Grade 5–6 wishes use the Grade 5 and Grade 6 guide.',
+    'Guide = PriceCharting ungraded price. Grade 5–6 wishes use the Grade 5 and Grade 6 guide. A card with no ungraded guide uses the PSA 6 guide.',
+    'Price history: Ungraded, PSA 6 and PSA 5. PSA 6 and PSA 5 come from PriceCharting\'s recent graded sales (Grade 6 and Grade 5, any grader), one point a month.',
     'PriceCharting has no Italian cards. Italian cards show the cheapest Italian CardTrader copy (Near Mint or Slightly Played, ungraded; Team Rocket in 1st Edition only) and the English guide.' + (M.ct ? ` CardTrader updated ${stampText(M.ct)}.` : ''),
     'Ex, Gold Star and Crystal cards are the Vintage binder cards: owning or starring one shows on both pages.',
-    `Price history: one PriceCharting point a month, plus one a day from ${stampText(M.fetched).split(',')[0]}.`,
+
     'What you own and star is saved in this browser only. Use Export to keep a backup.'
   ].map(t => `<li>${esc(t)}</li>`).join('');
 }
 
 async function boot() {
   try {
-    [G, V] = await Promise.all([getData('goals.json'), getData('vintage.json')]);
+    let W;
+    [G, V, W] = await Promise.all([getData('goals.json'), getData('vintage.json'), getData('wcd.json').catch(() => ({cards: []}))]);
+    const have = new Set(V.cards.map(c => c.id));
+    V.cards = V.cards.concat(W.cards.filter(c => !have.has(c.id)));
   } catch { $('main').innerHTML = '<div class="empty">Prices could not load. Try again later.</div>'; return; }
   V.cards.forEach(c => vById.set(c.id, c));
   ITEMS = G.cards.map(itemFromRow).concat(G.sealed.map(itemFromSealed));

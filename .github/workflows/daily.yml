@@ -26,7 +26,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
@@ -71,14 +71,16 @@ jobs:
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
 
       # The collection goals (goals/checklist.json) priced with PriceCharting and CardTrader Italian,
-      # then the vintage binder again so its ex, Gold Star and Crystal cards get today's PriceCharting guide.
+      # then the album and the vintage binder again so every card gets today's PriceCharting guide
+      # (the PSA 6 price for cards with no copy for sale, and the three-line price history).
       - name: Build goals.json and pc-history.json
         id: goals
         run: |
-          python3 scripts/goals.py
+          python3 scripts/goals.py --history 300
+          python3 scripts/build.py
           if [ "$VINTAGE_OK" = success ]; then python3 scripts/vintage.py --build; fi
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 30
         env:
           SITE_URL: https://matadogas.github.io/japartalbum/
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
@@ -95,7 +97,7 @@ jobs:
           cp site/*.html site/*.js site/*.css site/*.zip "$RUNNER_TEMP/pub/"
           for f in site/*.json; do
             case "$f" in
-              site/vintage*.json)   # stale copies from main only when the branch has none yet
+              site/vintage*.json|site/wcd.json)   # stale copies from main only when the branch has none yet
                 if [ "$VINTAGE_OK" != success ] && [ -f "$RUNNER_TEMP/pub/${f#site/}" ]; then continue; fi ;;
               site/goals.json|site/pc-history.json)
                 if [ "$GOALS_OK" != success ] && [ -f "$RUNNER_TEMP/pub/${f#site/}" ]; then continue; fi ;;

@@ -84,6 +84,20 @@ def card_page(slug, uri):
             if k in CHART_KEYS:
                 months[CHART_KEYS[k]] = [[time.strftime("%Y-%m", time.gmtime(ms / 1000)), round(c / 100, 2)]
                                          for ms, c in pts if c]
+    # Grade 5 and Grade 6 have no chart: build monthly points from the page's recent sales (about 30 each).
+    for key, cls in (("g5", "completed-auctions-grade-five"), ("g6", "completed-auctions-grade-six")):
+        i = html.find('class="%s' % cls)
+        if i < 0:
+            continue
+        table = html[i:html.find("</table>", i)]
+        sales = re.findall(r'class="date"[^>]*>\s*(\d{4}-\d{2})-\d{2}.*?class="js-price"[^>]*>\s*([^<]+)<', table, re.S)
+        by_month = {}
+        for month, price in sales:
+            v = money(price)
+            if v:
+                by_month.setdefault(month, []).append(v)
+        if by_month:
+            months[key] = [[m, round(sorted(v)[len(v) // 2], 2)] for m, v in sorted(by_month.items())]
     img = re.search(r'https://storage\.googleapis\.com/images\.pricecharting\.com/[^"/]+/\d+\.jpg', html)
     name = re.search(r'<h1[^>]*id="product_name"[^>]*>\s*([^<]+)', html)
     return {"full": full, "months": months, "img": img.group(0) if img else "",
@@ -124,6 +138,7 @@ def norm_num(n):
 def name_key(s):
     """Name words that must agree: drops 'ex', 'star', 'delta', the star and delta signs, and 'pokemon'."""
     s = norm(s).replace("'s", "s").replace("imposter", "impostor")   # PriceCharting spells it both ways
+    s = re.sub(r"\be4\b", "4", s)   # TCGplayer "Alakazam E4 Lv.X" is PriceCharting "Alakazam 4 LV.X"
     words = [w for w in s.split() if w not in ("ex", "star", "delta", "species", "d", "pokemon")]
     return " ".join(words)
 

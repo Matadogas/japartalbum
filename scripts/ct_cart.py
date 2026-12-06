@@ -12,7 +12,7 @@ ungraded, no seller note against it), so every card ships in one CardTrader Zero
 Request (the issue body), one field per line:
     lang: jp | en | it
     replace: yes | no          (yes = empty the cart first)
-    cards: 255196 255197 ...   (CardTrader card ids, from the cardtrader.com/cards/<id> links)
+    cards: 255196:354026668 255197 ...   (CardTrader card id, then optionally the copy to add)
 Env: BODY (the request), CARDTRADER_TOKEN. Writes data/ct_cart.md for the issue reply.
 """
 import json, os, re, subprocess, sys, time
@@ -43,10 +43,11 @@ def call(token, method, path, body=None):
 def parse(body):
     f = dict(re.findall(r"^\s*(lang|replace|cards)\s*:\s*(.*?)\s*$", body or "", re.M | re.I))
     lang = {"jp": cardtrader.JAPANESE, "en": cardtrader.ENGLISH, "it": "it"}.get((f.get("lang") or "").lower())
-    ids = [int(x) for x in re.findall(r"\d+", f.get("cards", ""))][:MAX_CARDS]
+    pairs = re.findall(r"(\d+)(?::(\d+))?", f.get("cards", ""))[:MAX_CARDS]
+    ids = list(dict.fromkeys((int(b), int(p) if p else None) for b, p in pairs))
     if not lang or not ids:
         raise SystemExit("The request needs a lang line (jp, en or it) and a cards line.")
-    return lang, (f.get("replace") or "yes").lower().startswith("y"), list(dict.fromkeys(ids))
+    return lang, (f.get("replace") or "yes").lower().startswith("y"), ids
 
 
 def cheapest_zero(products, lang):
@@ -70,7 +71,16 @@ def main():
                     call(token, "POST", "/cart/remove", {"product_id": pid, "quantity": item.get("quantity") or 1})
                     removed += 1
     added, missing, total = [], [], 0
-    for bid in ids:
+    for bid, pid in ids:
+        if pid:   # the copy the site picked this morning, if it is still for sale
+            res = call(token, "POST", "/cart/add", {"product_id": pid, "quantity": 1, "via_cardtrader_zero": True})
+            items = [i for s in res.get("subcarts") or [] for i in s.get("cart_items") or []
+                     if (i.get("product") or {}).get("id") == pid]
+            if items and not res.get("error_code"):
+                cents = items[0].get("price_cents") or 0
+                added.append((bid, cents, items[0].get("price_currency") or "USD"))
+                total += cents
+                continue
         try:
             r = call(token, "GET", "/marketplace/products?blueprint_id=%d" % bid)
         except cardtrader.ApiError:

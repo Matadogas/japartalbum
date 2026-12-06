@@ -73,7 +73,8 @@ function tile(c) {
   const p = price(c), own = owned.has(c.id);
   const alt = S.basis === 'buy' ? (c.market != null ? 'Market ' + money(c.market) : 'No market price')
                                 : (c.buy ? 'Cheapest ' + money(c.buy.price) : 'No listings');
-  const cond = S.basis === 'buy' && c.buy ? COND[c.buy.cond] || c.buy.cond : '';
+  const cond = S.basis === 'buy' && c.buy ? COND[c.buy.cond] || c.buy.cond
+    : S.basis === 'buy' && p != null ? (c.rarity === 'WCD' ? 'Sealed guide' : 'PSA 6 guide') : '';
   const t = chg(c), move = S.changes && t != null && Math.abs(t) >= BIG_MOVE ? (t < 0 ? ' mv-down' : ' mv-up') : '';
   return `<article class="tile r-${c.rarity}${own ? ' own' : ''}${move}" data-id="${c.id}">
     ${VINTAGE ? starBtn(sk(c), c.name + ' ' + c.num) : ''}
@@ -158,7 +159,7 @@ function summary() {
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
   const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL' || S.kinds.size < KINDS.length || S.starOnly;
-  const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts', EX: 'Pokémon-ex', STAR: 'Gold Stars',
+  const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Alt arts', EX: 'Pokémon-ex', STAR: 'Gold Stars',
                   LVX: 'LV.X cards', CRYSTAL: 'Crystal cards', WCD: 'World Championship Decks'};
   const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
   chips();
@@ -166,7 +167,9 @@ function summary() {
   $('sOwned').textContent = `${have.length} / ${scope.length}`;
   $('sProg').style.width = (scope.length ? 100 * have.length / scope.length : 0) + '%';
   $('sBudget').textContent = money0(b.total);
-  $('sBudgetSub').textContent = `${money0(b.sub)} cards + ${money0(b.ship)} shipping · ${b.sellers} sellers` + (b.nop ? ` · ${b.nop} unpriced` : '');
+  const guided = miss.filter(c => !c.buy && guideOf(c) != null).length;
+  $('sBudgetSub').textContent = `${money0(b.sub)} cards + ${money0(b.ship)} shipping · ${b.sellers} sellers`
+    + (guided ? ` · ${guided} at the ${WCD ? 'sealed' : 'PSA 6'} guide` : '') + (b.nop ? ` · ${b.nop} unpriced` : '');
   $('sMarket').textContent = money0(budget(miss, 'market').sub);
   $('sMarketSub').textContent = `${miss.length} missing cards`;
   $('sValue').textContent = money0(have.reduce((s, c) => s + (c.market ?? 0), 0));
@@ -191,7 +194,9 @@ function staticText() {
   const stamp = isNaN(when) ? M.fetched : when.toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
   const VPL = {EX: 'Pokémon-ex', STAR: 'Gold Stars', LVX: 'LV.X', CRYSTAL: 'Crystal', WCD: 'World Championship Decks'};
   const counts = M.rarities.map(r => `${r.cards} ${VINTAGE ? VPL[r.code] || r.name : r.code}`).join(', ');
-  $('lede').textContent = VINTAGE
+  $('lede').textContent = WCD
+    ? `${T.ALL.cards} World Championship Decks, 2004 to 2025. Prices are the cheapest sealed deck on TCGplayer, or the PriceCharting sealed guide, updated ${stamp}. Click a deck to mark it owned.`
+    : VINTAGE
     ? `${T.ALL.cards} English cards and decks from TCGplayer (${counts}). Prices are the cheapest English Near Mint or Lightly Played copy, or a sealed deck, updated ${stamp}. Click a card to mark it owned.`
     : `${T.ALL.cards} Japanese art cards from TCGplayer (${counts}). Pokémon only. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
   $('ship').innerHTML = `<h3>Is shipping combined?</h3>
@@ -199,16 +204,27 @@ function staticText() {
     <p><b>Not across sellers.</b> The cheapest copies come from <b>${T.ALL.sellers} sellers</b>, so you pay up to ${T.ALL.sellers} fees: about <b>${money(T.ALL.ship_combined)}</b>. With no combining at all it would be ${money(T.ALL.ship_separate)}.</p>
     <p>TCGplayer Direct packs many sellers into one box and ships free over $50 (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996857-Buying-from-TCGplayer-Direct" target="_blank" rel="noopener">help</a>). None of the cheapest copies here are Direct listings.</p>
     <p>Sales tax is not included.</p>`;
-  const skipped = CARDS.filter(c => c.skipped).length, nop = CARDS.filter(c => !c.buy).length;
+  const skipped = CARDS.filter(c => c.skipped).length, nop = CARDS.filter(c => priceOf(c, 'buy') == null).length;
+  if (WCD) {
+    $('notes').innerHTML = [
+      'One entry per deck, 2004 to 2025. None were made for 2020 and 2021.',
+      'Price: the cheapest sealed deck on TCGplayer. Decks with no listing use the PriceCharting sealed guide when it has one.',
+      'Decks TCGplayer sells only as single cards show the deck\'s most valuable card. Use eBay in the details.',
+      'Owned decks and stars are shared with the Vintage binder and the Goals page.'
+    ].map(t => `<li>${esc(t)}</li>`).join('');
+    return;
+  }
   if (VINTAGE) {
     const over = CARDS.filter(c => c.over).length, singles = CARDS.filter(c => c.id < 0).length;
     $('notes').innerHTML = [
       'English cards only. Pokémon-ex from the EX sets, POP Series and Nintendo promos (2003 to 2007), Gold Stars, LV.X from the Diamond & Pearl and Platinum sets and promos, and the 9 Crystal cards from Aquapolis and Skyridge.',
-      'World Championship Decks: one entry per deck, 2004 to 2025 (none were made for 2020 and 2021). Decks TCGplayer sells sealed have a price. Older decks are sold only as single cards, so they have no price here: use eBay in the card details.',
+      'World Championship Decks have their own page: Worlds.',
+      'No copy for sale: the price is the PriceCharting PSA 6 (Grade 6) guide, marked "PSA 6 guide". It counts in the budget with no shipping.',
       'TCGplayer has no "Excellent" grade. Near Mint and Lightly Played count here. Lightly Played is about the same as Excellent.',
       `On cards worth $10 or more, listings under 40% of market price look like mistakes and are skipped (${skipped} ${skipped === 1 ? 'card' : 'cards'}, marked *).`,
-      over ? `${over} cards have only asking prices over 3 times market price. Those copies are left out, and the card shows "No fair copy".` : '',
-      nop ? `${nop} cards and decks have no fair copy for sale and are not in the budget${singles ? ` (${singles} of them are decks sold only as singles)` : ''}. Market value left still counts their market price.` : '',
+      over ? `${over} cards have only asking prices over 3 times market price. Those copies are left out; the card uses the PSA 6 guide instead.` : '',
+      'Price trend: PriceCharting Ungraded, PSA 6 and PSA 5. PSA 6 and PSA 5 come from recent graded sales (any grader), one point a month. TCGplayer prices are under the chart.',
+      nop ? `${nop} cards have no copy for sale and no PriceCharting price, and are not in the budget. Market value left still counts their market price.` : '',
       M.ct ? `CardTrader: English copies only, Near Mint or Slightly Played, ungraded. Decks are not compared. Updated ${stampText(M.ct.fetched)}.` : '',
       'The cheapest price uses one copy per card from the cheapest seller. Buying more from the same sellers can cut shipping.',
       'Your binder is saved in this browser, apart from the Japanese album. Use Export to keep a backup.'
@@ -220,7 +236,9 @@ function staticText() {
     `${M.sar_trainers} Special Art Rare trainer cards are left out.`,
     `On cards worth $10 or more, listings under 40% of market price look like mistakes and are skipped (${skipped} ${skipped === 1 ? 'card' : 'cards'}, marked *).`,
     'Listings with seller photos are left out. Many are other prints, such as Chinese cards, filed under the Japanese card.',
-    nop ? `${nop} card has no listing or price and is not in the totals.` : '',
+    'No listing: the price is the PriceCharting PSA 6 (Grade 6) guide, marked "PSA 6 guide". It counts in the budget with no shipping.',
+    'Price trend: PriceCharting Ungraded, PSA 6 and PSA 5. PSA 6 and PSA 5 come from recent graded sales (any grader), one point a month. TCGplayer prices are under the chart.',
+    nop ? `${nop} card${nop === 1 ? ' has' : 's have'} no listing and no PriceCharting price, and ${nop === 1 ? 'is' : 'are'} not in the totals.` : '',
     M.ct ? `CardTrader: Japanese copies only, Near Mint or Slightly Played, ungraded. Updated ${stampText(M.ct.fetched)}.` : '',
     'The cheapest price uses one copy per card from the cheapest seller. Buying more from the same sellers can cut shipping.',
     'Your collection is saved in this browser. Use Export to keep a backup.'
@@ -279,7 +297,7 @@ function clearFilter(k) {
   if (k === 'kinds' || k === 'all') { S.kinds = new Set(KINDS); document.querySelectorAll('input.kind').forEach(x => { x.checked = true; }); }
   if (k === 'trend' || k === 'all') setSeg('trendSeg', 'any');
   if (k === 'q' || k === 'all') { S.q = ''; $('q').value = ''; }
-  if (k === 'store' || k === 'all') { S.ctCheaper = false; $('ctCheap').checked = false; }
+  if (k === 'store' || k === 'all') { S.ctCheaper = false; if ($('ctCheap')) $('ctCheap').checked = false; }
   options(); render();
 }
 function setSeg(id, v) {
@@ -306,7 +324,7 @@ document.querySelectorAll('input.kind').forEach(x => x.addEventListener('change'
 ['gNM', 'gLP'].forEach(id => $(id).addEventListener('change', () => {
   S.grades = new Set([...($('gNM').checked ? ['NM'] : []), ...($('gLP').checked ? ['LP'] : [])]); render();
 }));
-$('ctCheap').addEventListener('change', e => { S.ctCheaper = e.target.checked; render(); });
+if ($('ctCheap')) $('ctCheap').addEventListener('change', e => { S.ctCheaper = e.target.checked; render(); });
 $('trendSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setSeg('trendSeg', b.dataset.v); render(); } });
 $('setList').addEventListener('change', e => {
   const t = e.target;
@@ -403,9 +421,10 @@ function details(id) {
       ${c.over ? `<p class="sm flag">The cheapest copy for sale asks ${money(c.over)}, over 3 times market price. It is left out of the budget.</p>` : ''}
       ${c.id < 0 ? `<p class="sm">TCGplayer sells this deck only as single cards (${c.singles || 'some'} listed). The picture is its most valuable card.</p>` : ''}
       ${c.pc ? `<h3 style="font-size:14px;margin:16px 0 4px">PriceCharting guide</h3>
-      <table class="num"><tr><td>Ungraded</td><td>${c.pc.u != null ? money(c.pc.u) : '—'}</td></tr>
-      <tr><td>Grade 9</td><td>${c.pc.g9 != null ? money(c.pc.g9) : '—'}</td></tr>
-      <tr><td>PSA 10</td><td>${c.pc.p10 != null ? money(c.pc.p10) : '—'}</td></tr></table>` : ''}
+      <table class="num"><tr><td>${c.rarity === 'WCD' ? 'Sealed' : 'Ungraded'}</td><td>${c.pc.u != null ? money(c.pc.u) : '—'}</td></tr>
+      ${c.rarity === 'WCD' ? '' : `<tr><td>PSA 5</td><td>${c.pc.g5 != null ? money(c.pc.g5) : '—'}</td></tr>
+      <tr><td>PSA 6</td><td>${c.pc.g6 != null ? money(c.pc.g6) : '—'}</td></tr>
+      <tr><td>PSA 10</td><td>${c.pc.p10 != null ? money(c.pc.p10) : '—'}</td></tr>`}</table>` : ''}
       ${compare(c)}
       <h3 style="font-size:14px;margin:16px 0 4px">Cheapest listings</h3>
       <table class="num"><tr><th>Seller</th><th>Grade</th><th>Price</th><th>Ship</th></tr>${rows || '<tr><td colspan="4">None</td></tr>'}</table>
@@ -422,8 +441,8 @@ function details(id) {
         <div><span>Sold, 4 weeks</span><b>${c.sold4w ?? '—'}</b></div>
       </div>
       ${c.newLow ? `<p class="newlow">New low today: ${money(c.buy.price)}, old low ${money(c.newLow)}</p>` : ''}
-      <div id="dlgChart"><div class="sm">Loading chart…</div></div>
-      ${c.pc ? '<h3 style="font-size:14px;margin:14px 0 4px">PriceCharting, monthly</h3><div id="pcChart"><div class="sm">Loading chart…</div></div>' : ''}
+      ${c.pc ? '<div id="pcChart"><div class="sm">Loading chart…</div></div><details class="tcgh"><summary>TCGplayer market and cheapest copy</summary><div id="dlgChart"></div></details>'
+        : '<div id="dlgChart"><div class="sm">Loading chart…</div></div>'}
     </div></div>`;
   d.querySelector('.x').onclick = () => d.close();
   d.querySelector('[data-own]').onclick = () => { toggle(id); d.close(); };
@@ -435,7 +454,7 @@ function details(id) {
       {label: 'Market price', short: 'Market', color: 'var(--ar)', points: s.market},
       {label: 'Cheapest NM/LP', short: 'Cheapest', color: 'var(--ok)', points: s.cheapest},
     ], {fmt: v => v < 20 ? money(v) : money0(v)});
-    el.innerHTML = chart || '<div class="sm">No price history yet.</div>';
+    el.innerHTML = chart || '<div class="sm">No TCGplayer price history yet.</div>';
   });
   if (c.pc) loadPcHistory().then(h => {
     const el = d.querySelector('#pcChart'); if (!el) return;
@@ -719,10 +738,45 @@ function mixBasket(items, start) {
 }
 // The site has no CardTrader key, so the CardTrader cart is filled by a GitHub job
 // (.github/workflows/ct-cart.yml) that reads this prefilled issue. It runs only for the owner.
-function ctCartUrl(cards) {
-  const ids = cards.map(c => ((c.ct && c.ct.url) || '').match(/cards\/(\d+)/)).filter(Boolean).map(m => m[1]);
-  const body = `Fill my CardTrader cart from japartalbum (${ids.length} cards).\n\nlang: ${VINTAGE ? 'en' : 'jp'}\nreplace: yes\ncards: ${ids.join(' ')}\n`;
+// cards line: <CardTrader card id>:<CardTrader Zero copy id>, so the job adds that exact copy,
+// or the cheapest one left if it has sold.
+function ctCartUrl(cards, rid) {
+  const ids = cards.map(c => {
+    const m = ((c.ct && c.ct.url) || '').match(/cards\/(\d+)/);
+    return m ? m[1] + (c.ct.zp ? ':' + c.ct.zp : '') : null;
+  }).filter(Boolean);
+  const body = `Fill my CardTrader cart from japartalbum (${ids.length} cards).\n\nrequest: ${rid}\nlang: ${VINTAGE ? 'en' : 'jp'}\nreplace: yes\ncards: ${ids.join(' ')}\n`;
   return 'https://github.com/Matadogas/japartalbum/issues/new?title=' + encodeURIComponent('Fill CardTrader cart') + '&body=' + encodeURIComponent(body);
+}
+// After GitHub opens: wait for the issue, then for the job's reply, and show it here.
+// GitHub's public API allows 60 calls an hour without a sign-in; this uses about 25.
+async function watchCtFill(rid, out) {
+  const api = 'https://api.github.com/repos/Matadogas/japartalbum';
+  const say = html => { out.innerHTML = html; };
+  const get = async u => { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
+  say('<p class="sm">On the GitHub tab, click <b>Create</b>. This box updates by itself.</p>');
+  let issue = null;
+  for (let i = 0; i < 30 && !issue; i++) {
+    await new Promise(r => setTimeout(r, 8000));
+    try { issue = (await get(api + '/issues?state=all&sort=created&direction=desc&per_page=10')).find(x => (x.body || '').includes(rid)); } catch (e) { /* try again */ }
+  }
+  if (!issue) { say('<p class="sm flag">No GitHub request seen after 4 minutes. Click <b>Fill my CardTrader cart</b> again, then <b>Create</b> on GitHub.</p>'); return; }
+  say(`<p class="sm">Filling your CardTrader cart (<a href="${esc(issue.html_url)}" target="_blank" rel="noopener">request #${issue.number}</a>). This takes 1 to 4 minutes.</p>`);
+  for (let i = 0; i < 24; i++) {
+    await new Promise(r => setTimeout(r, 15000));
+    let cs = [];
+    try { cs = await get(issue.comments_url); } catch (e) { continue; }
+    const done = cs.find(c => /Added \d+ of \d+|not filled/.test(c.body || ''));
+    if (done) {
+      const m = (done.body || '').match(/Added (\d+) of (\d+)/), t = (done.body || '').match(/Cart total before shipping: ([^.\n]+)/);
+      say(m ? `<p class="sm"><b>Done.</b> ${m[1]} of ${m[2]} cards are in your CardTrader cart${t ? ', ' + esc(t[1]) + ' before shipping' : ''}.</p>
+        <div class="row"><a class="primary" href="https://www.cardtrader.com/en/cart/edit" target="_blank" rel="noopener">Check out on CardTrader</a>
+        <a href="${esc(issue.html_url)}" target="_blank" rel="noopener">What was added</a></div>`
+        : `<p class="sm flag">The cart was not filled. <a href="${esc(issue.html_url)}" target="_blank" rel="noopener">GitHub says why</a>.</p>`);
+      return;
+    }
+  }
+  say(`<p class="sm flag">Still running after 6 minutes. <a href="${esc(issue.html_url)}" target="_blank" rel="noopener">Check the request on GitHub</a>.</p>`);
 }
 function comparePlans(items) {
   const allT = items.map(() => 'T');
@@ -804,7 +858,9 @@ function fillCart(items) {
   window.addEventListener('message', onMsg);
   window.postMessage({source: 'jpa-site', type: 'fill', payload: fillPayload(items, $('fOpt').checked, $('fRep').checked)}, location.origin);
 }
+let CT_RID = '';
 function buyDialog() {
+  CT_RID = 'jpa-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const cards = CARDS.filter(c => inScope(c) && !owned.has(c.id));
   const priced = cards.filter(c => c.buy);
   const ctOnly = cards.filter(c => !c.buy && ctz(c));  // no TCGplayer copy, but CardTrader has one
@@ -842,13 +898,13 @@ function buyDialog() {
           <div class="row"><button type="button" id="ctCopy">Copy list</button></div></details>
         <h4>Fill your CardTrader cart (${ct.n} cards)</h4>
         <ol class="steps">
-          <li>Click <b>Fill my CardTrader cart</b>. GitHub opens with the card list.</li>
-          <li>On GitHub, click <b>Create</b>. About a minute later the cards are in your CardTrader cart, and GitHub replies with what it added.</li>
-          <li>Click <b>Open CardTrader cart</b> and check out. Sign in with Google if CardTrader asks.</li>
+          <li>Click <b>Fill my CardTrader cart</b>. A GitHub tab opens with the card list.</li>
+          <li>On GitHub, click <b>Create</b>. Then come back here.</li>
+          <li>When this box says <b>Done</b>, click <b>Check out on CardTrader</b>.</li>
         </ol>
-        <div class="row"><a class="primary" href="${esc(ctCartUrl(ctCards))}" target="_blank" rel="noopener">Fill my CardTrader cart</a>
-          <a href="https://www.cardtrader.com/en/cart/edit" target="_blank" rel="noopener">Open CardTrader cart</a></div>
-        <p class="sm">It takes the cheapest CardTrader Zero copy of each card at that moment, so the total can differ a little. It empties the CardTrader cart first.</p>` : ''}`;
+        <div class="row"><a class="primary" id="ctFill" href="${esc(ctCartUrl(ctCards, CT_RID))}" target="_blank" rel="noopener">Fill my CardTrader cart</a></div>
+        <div id="ctFillOut" class="fillout" aria-live="polite"></div>
+        <p class="sm">It empties your CardTrader cart first. A copy that sold since this morning is swapped for the cheapest CardTrader Zero copy left.</p>` : ''}`;
     })() : `<table class="num"><tr><th>Plan</th><th>Cards</th><th>Shipping</th><th>Sellers</th><th>Total</th></tr>
         ${row('Cheapest copies', cheap)}${row('Lowest total', best, 'best')}</table>
       <p class="sm">Shipping is one fee per seller. Sales tax not included.</p>`;
@@ -888,6 +944,8 @@ function buyDialog() {
   }
   d.querySelector('.x').onclick = () => d.close();
   if (ext && fillItems && fillItems.length) $('fillBtn').onclick = () => fillCart(fillItems);
+  const cf = d.querySelector('#ctFill');
+  if (cf) cf.addEventListener('click', () => { cf.textContent = 'GitHub opened: click Create there'; watchCtFill(CT_RID, $('ctFillOut')); }, {once: true});
   const cp = d.querySelector('#ctCopy');
   if (cp) cp.onclick = async () => {
     const text = ctCards.map(c => `1 ${c.name} ${c.num} ${c.set.replace(/^[^:]*:\s*/, '')}`).join('\n');
@@ -931,7 +989,7 @@ async function boot() {
   byId = new Map(CARDS.map(c => [c.id, c]));
   CARDS.forEach(c => { if (!setDate.has(c.set)) setDate.set(c.set, c.date); });
   $('group').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === S.group));
-  if (!CARDS.some(c => c.ct)) { $('storeGroup').hidden = true; $('sort').querySelector('[value=ctSave]').remove(); }
+  if (!CARDS.some(c => c.ct)) { if ($('storeGroup')) $('storeGroup').hidden = true; $('sort').querySelector('[value=ctSave]').remove(); }
   const card = applyParams();
   staticText(); options(); render();
   if (card && byId.has(card)) details(card);

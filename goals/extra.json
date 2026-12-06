@@ -1,0 +1,52 @@
+[
+ {
+  "key": "xef5ae8ef33",
+  "theme": "Japan Post stamp promos",
+  "name": "Pikachu",
+  "set": "S-P promo (Beauty Looking Back)",
+  "num": "227/S-P",
+  "lang": "Japanese",
+  "edition": "",
+  "pc": "pokemon-japanese-promo/pikachu-227s-p"
+ },
+ {
+  "key": "x6716b43a32",
+  "theme": "Japan Post stamp promos",
+  "name": "Cramorant",
+  "set": "S-P promo (Great Wave)",
+  "num": "226/S-P",
+  "lang": "Japanese",
+  "edition": "",
+  "pc": "pokemon-japanese-promo/cramorant-226s-p"
+ },
+ {
+  "key": "x986421f54e",
+  "theme": "Japanese-style promos",
+  "name": "Kingambit",
+  "set": "SV Black Star Promo",
+  "num": "130",
+  "lang": "English",
+  "edition": "",
+  "pc": "pokemon-promo/kingambit-130"
+ },
+ {
+  "key": "x3d1cefa71e",
+  "theme": "Japanese-style promos",
+  "name": "Kingdra ex",
+  "set": "SV Black Star Promo",
+  "num": "131",
+  "lang": "English",
+  "edition": "",
+  "pc": "pokemon-promo/kingdra-ex-131"
+ },
+ {
+  "key": "x57c668237e",
+  "theme": "Japanese-style promos",
+  "name": "Greninja ex",
+  "set": "SV Black Star Promo",
+  "num": "132",
+  "lang": "English",
+  "edition": "",
+  "pc": "pokemon-promo/greninja-ex-132"
+ }
+]

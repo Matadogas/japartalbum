@@ -6,7 +6,9 @@ Writes:
                            only looks up new rows; delete a row's entry to look it up again)
 - data/raw_pricecharting.json  today's PriceCharting prices for the goals and the vintage binder
 - site/goals.json          the goals pages' data
-- site/pc-history.json     monthly PriceCharting history plus one point a day from this job
+- site/pc-history.json     monthly PriceCharting history (Ungraded from the chart; Grade 6 and Grade 5
+                           from the recent sales on each card page) plus one Ungraded point a day
+- data/pc_album.json, data/pc_vintage.json  the PriceCharting guide for build.py and vintage.py
 
 Run: python3 scripts/goals.py            (map new rows, pull prices, build)
      python3 scripts/goals.py --build    (build from the last pull)
@@ -19,6 +21,8 @@ import build, cardtrader, pricecharting as pc
 
 ROOT, DATA, SITE = build.ROOT, build.DATA, build.SITE
 CHECKLIST = ROOT / "goals" / "checklist.json"
+EXTRA = ROOT / "goals" / "extra.json"      # rows added on the site's side, kept apart from the owner's sheet
+HIDDEN = {"Neo Shining • English", "Neo Shining • Japan"}   # owner, 6 Dec: off for now
 MAP = ROOT / "goals" / "pc-map.json"
 RAW = DATA / "raw_pricecharting.json"
 CT_RAW = DATA / "raw_cardtrader_goals.json"
@@ -47,7 +51,12 @@ SETS = {
     "call of legends": "pokemon-call-of-legends", "plasma storm": "pokemon-plasma-storm", "fates collide": "pokemon-fates-collide",
     "evolutions": "pokemon-evolutions", "unbroken bonds": "pokemon-unbroken-bonds", "hidden fates": "pokemon-hidden-fates",
     "cosmic eclipse": "pokemon-cosmic-eclipse", "rebel clash": "pokemon-rebel-clash", "shining fates": "pokemon-shining-fates",
-    "chilling reign": "pokemon-chilling-reign", "crown zenith": "pokemon-crown-zenith", "151": "pokemon-scarlet-&-violet-151",
+    "chilling reign": "pokemon-chilling-reign",
+    "diamond and pearl": "pokemon-diamond-&-pearl", "mysterious treasures": "pokemon-mysterious-treasures",
+    "secret wonders": "pokemon-secret-wonders", "majestic dawn": "pokemon-majestic-dawn",
+    "legends awakened": "pokemon-legends-awakened", "stormfront": "pokemon-stormfront", "platinum": "pokemon-platinum",
+    "supreme victors": "pokemon-supreme-victors", "arceus": "pokemon-arceus",
+    "diamond and pearl promos": "search:pokemon-promo", "crown zenith": "pokemon-crown-zenith", "151": "pokemon-scarlet-&-violet-151",
     "journey together": "pokemon-journey-together", "destined rivals": "pokemon-destined-rivals",
     "awakening legends": "pokemon-japanese-awakening-legends", "darkness and to light": "pokemon-japanese-darkness-and-to-light",
     "corocoro promo": "search:pokemon-japanese-promo", "sm p promo": "search:pokemon-japanese-promo",
@@ -56,7 +65,8 @@ SETS = {
     "sample set": "pokemon-japanese-e-card-sample", "chikorita half deck": "search:pokemon-japanese-promo",
 }
 # Vintage binder groups priced on PriceCharting (the owner asked for ex and Gold Star; Crystal comes free).
-VINTAGE_GROUPS = ("EX", "STAR", "CRYSTAL")
+VINTAGE_GROUPS = ("EX", "STAR", "CRYSTAL", "LVX")   # decks: see deck_rows()
+SERIES = ("u", "g6", "g5")   # what the site draws: Ungraded, Grade 6, Grade 5
 # Themes the vintage binder or the Japanese album already tracks: the goals pages use those cards.
 VINTAGE_THEMES = {"Original Pokémon ex": "EX", "Gold Star": "STAR", "Crystal": "CRYSTAL"}
 # CardTrader expansions for the Italian rows (PriceCharting has no Italian cards).
@@ -64,6 +74,7 @@ CT_EXPANSIONS = {"Team Rocket": 1479, "Neo Genesis": 1482, "Neo Discovery": 1483
                  "Neo Destiny": 1486}
 # Promo sets with thousands of products: priced card by card, never pulled whole.
 BIG = {"pokemon-promo", "pokemon-japanese-promo", "pokemon-japanese-vending"}
+ALBUM_SETS = ROOT / "goals" / "pc-album-sets.json"   # TCGplayer Japanese set name -> PriceCharting set
 
 
 def set_key(name):
@@ -92,14 +103,23 @@ def search_one(slug, name, number):
     html = pc.get("/search-products?q=%s&type=prices" % urllib.parse.quote(q.strip()))
     canon = re.findall(r'<link rel="canonical" href="https://www\.pricecharting\.com/game/([^/"]+)/([^/"]+)"', html)
     links = canon or re.findall(r'href="(?:https://www\.pricecharting\.com)?/game/([^/"]+)/([^/"]+)"', html)
+    want_num = pc.norm_num(number) if number and not number.lower().startswith("dex") else ""
+    words = [w for w in pc.name_key(clean_name(name)).replace("'", "").split() if len(w) > 2]
+    best = None
     for c, uri in links:
         if c.replace("&amp;", "&") != slug:
             continue
-        uri = uri.replace("&amp;", "&")
-        page = pc.card_page(slug, uri)
-        title = re.sub(r"-", " ", uri)
-        return {"c": slug, "u": uri, "id": None, "n": title, "page": page}
-    return None
+        uri = uri.replace("&amp;", "&").replace("%27", "'")
+        flat = uri.replace("-", "")
+        if words and not all(w.replace("'", "") in flat for w in words):
+            continue
+        if want_num and re.sub(r"[a-z]", "", want_num) not in re.findall(r"\d+", uri):
+            continue
+        best = uri
+        break
+    if not best:
+        return None
+    return {"c": slug, "u": best, "id": None, "n": re.sub(r"-", " ", best)}
 
 
 def map_rows(rows, cache):
@@ -108,14 +128,18 @@ def map_rows(rows, cache):
     for r in rows:
         if r["key"] in cache:
             continue
-        slug = SETS.get(set_key(r["set"]))
+        if r.get("pc"):   # extra rows name their product
+            c, _, u = r["pc"].partition("/")
+            cache[r["key"]] = {"c": c, "u": u, "id": None, "n": r["name"]}
+            continue
+        slug = r.get("slug") or SETS.get(set_key(r["set"]))
         if not slug:
             cache[r["key"]] = {"miss": "no PriceCharting set for %s" % r["set"]}
             continue
         try:
             if slug.startswith("search:"):
                 hit = search_one(slug[7:], r["name"], r["num"])
-                cache[r["key"]] = {k: v for k, v in hit.items() if k != "page"} if hit else {"miss": "not found by search"}
+                cache[r["key"]] = hit or {"miss": "not found by search"}
                 continue
             if slug not in consoles:
                 consoles[slug] = pc.console(slug)
@@ -132,12 +156,10 @@ def map_rows(rows, cache):
 def pull(rows, cache, history_n):
     """Today's guide for every mapped row: a set's JSON when it has 6+ rows, else the card page.
     Also refreshes up to history_n card pages (rows with no history first) for monthly history."""
-    hist = load_json(HIST_PREV if HIST_PREV.exists() else HIST, {"items": {}, "days": [], "d": {}})
+    hist = load_history()
     by_console = collections.defaultdict(list)
-    graded = {"%s/%s" % (cache[r["key"]]["c"], cache[r["key"]]["u"]) for r in rows
-              if r.get("graded") and (cache.get(r["key"]) or {}).get("u")}
     for k, it in hist["items"].items():  # keep the file small: only the series the site draws
-        hist["items"][k] = {s: v for s, v in it.items() if s == "u" or (s == "g7" and k in graded)}
+        hist["items"][k] = {s: v for s, v in it.items() if s in SERIES}
     for r in rows:
         m = cache.get(r["key"]) or {}
         if m.get("u"):
@@ -169,28 +191,115 @@ def pull(rows, cache, history_n):
         prices[k] = dict(old, u=full.get("Ungraded", old.get("u")), g9=full.get("Grade 9", old.get("g9")),
                          p10=full.get("PSA 10", old.get("p10")), full=full,
                          img=old.get("img") or page.get("img", ""), name=old.get("name") or page.get("name", ""))
-        if page["months"]:
-            # the site draws Ungraded, and Grade 7 next to the grade 5-6 wishes; the rest stays out of the file
-            hist["items"][k] = {s: v for s, v in page["months"].items() if s == "u" or (s == "g7" and k in graded)}
-            seen[k] = today
+        months = {s: v for s, v in page["months"].items() if s in SERIES}
+        month = today[:7]
+        for s, label in (("g6", "Grade 6"), ("g5", "Grade 5")):   # this month's point is today's guide
+            if full.get(label):
+                pts = [p for p in months.get(s, []) if p[0] != month]
+                months[s] = pts + [[month, full[label]]]
+        hist["items"][k] = months
+        hist.setdefault("guide", {})[k] = [full.get("Grade 6"), full.get("Grade 5"), today]
+        seen[k] = today
     return prices, hist
+
+
+def load_history():
+    """Yesterday's history from the data branch, plus any card the repo's copy has fresher
+    (a full local refresh is committed to site/pc-history.json)."""
+    empty = {"items": {}, "days": [], "d": {}, "fetched": {}}
+    h = load_json(HIST_PREV, None) or load_json(HIST, empty)
+    other = load_json(HIST, empty) if HIST_PREV.exists() else empty
+    seen, oseen = h.setdefault("fetched", {}), other.get("fetched", {})
+    for k, it in other.get("items", {}).items():
+        if k not in h["items"] or oseen.get(k, "") > seen.get(k, ""):
+            h["items"][k] = it
+            seen[k] = oseen.get(k, "")
+    h.setdefault("days", []); h.setdefault("d", {})
+    return h
 
 
 # ---- 3. the site files ------------------------------------------------------------------------
 
+def vintage_cards():
+    return load_json(SITE / "vintage.json", {"cards": []})["cards"] + load_json(SITE / "wcd.json", {"cards": []})["cards"]
+
+
 def vintage_rows():
-    """The vintage binder's ex, Gold Star and Crystal cards, as rows to price."""
-    v = load_json(SITE / "vintage.json", {"cards": []})
+    """The vintage binder's cards, as rows to price."""
     return [{"key": "v%d" % c["id"], "name": c["name"], "set": c["set"], "num": c["num"], "edition": "",
-             "want": ("holo",) if "(Holo)" in c["name"] else (), "graded": c["rarity"] == "STAR"}
-            for c in v["cards"] if c["rarity"] in VINTAGE_GROUPS]
+             "want": ("holo",) if "(Holo)" in c["name"] else ()}
+            for c in vintage_cards() if c["rarity"] in VINTAGE_GROUPS]
+
+
+def deck_rows(cache):
+    """World Championship Decks: PriceCharting files some as sealed products, e.g.
+    pokemon-world-championships-2018/world-championship-deck-pedro-eugenio-torres. Found by search."""
+    import urllib.parse
+    rows = []
+    for c in vintage_cards():
+        if c["rarity"] != "WCD":
+            continue
+        k = "v%d" % c["id"]
+        rows.append({"key": k, "name": c["name"], "set": c["set"], "num": "", "deck": True})
+        if k in cache:
+            continue
+        year = c["set"][:4]
+        last = pc.norm(c["name"]).split()[-1]
+        try:
+            html = pc.get("/search-products?q=%s&type=prices" % urllib.parse.quote("%s world championship deck %s" % (year, c["name"])))
+        except pc.Error as e:
+            print("PriceCharting deck search failed:", e)
+            continue
+        hit = None
+        for slug, uri in re.findall(r'(?:https://www\.pricecharting\.com)?/game/([^/"]+)/([^/"]+)"', html):
+            slug, uri = slug.replace("&amp;", "&"), uri.replace("&amp;", "&")
+            if "world-championship" in slug and year in slug and "deck" in uri and last in uri.replace("-", " "):
+                hit = {"c": slug, "u": uri, "id": None, "n": "%s World Championship Deck: %s" % (year, c["name"])}
+                break
+        cache[k] = hit or {"miss": "no deck product on PriceCharting"}
+    return rows
+
+
+def album_rows(cache):
+    """The Japanese album's cards. Each TCGplayer set is matched to one PriceCharting set once
+    (goals/pc-album-sets.json), found by searching for two of its cards."""
+    import urllib.parse
+    sets = load_json(ALBUM_SETS, {})
+    cards = load_json(SITE / "cards.json", {"cards": []})["cards"]
+    by_set = collections.defaultdict(list)
+    for c in cards:
+        by_set[c["set"]].append(c)
+    for name, cs in by_set.items():
+        if name in sets:
+            continue
+        votes = collections.Counter()
+        for c in sorted(cs, key=lambda c: -(c.get("market") or 0))[:3]:
+            q = "%s %s japanese" % (clean_name(c["name"]), pc.norm_num(c["num"]))
+            try:
+                html = pc.get("/search-products?q=%s&type=prices" % urllib.parse.quote(q))
+            except pc.Error:
+                continue
+            canon = re.findall(r'<link rel="canonical" href="https://www\.pricecharting\.com/game/([^/"]+)/', html)
+            found = canon or re.findall(r'href="(?:https://www\.pricecharting\.com)?/game/(pokemon-japanese-[^/"]+)/', html)
+            for slug in dict.fromkeys(found):
+                if slug.startswith("pokemon-japanese-"):
+                    votes[slug.replace("&amp;", "&")] += 1
+        sets[name] = votes.most_common(1)[0][0] if votes else ""
+        print("album set", name, "->", sets[name] or "not found", flush=True)
+    ALBUM_SETS.write_text(json.dumps(sets, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
+    return [{"key": "j%d" % c["id"], "name": c["name"], "set": c["set"], "num": c["num"], "edition": "",
+             "slug": ("search:" + sets[c["set"]]) if sets.get(c["set"]) in BIG else sets.get(c["set"]) or None}
+            for c in cards]
+
+
+def extra_rows():
+    return [dict(r, lang=r.get("lang", ""), edition=r.get("edition", "")) for r in load_json(EXTRA, [])]
 
 
 def link_vintage(cards):
     """Checklist rows the vintage binder already has: {row key: vintage card id}."""
-    v = load_json(SITE / "vintage.json", {"cards": []})
     by, by_num = collections.defaultdict(list), collections.defaultdict(list)
-    for c in v["cards"]:
+    for c in vintage_cards():
         if c["rarity"] in VINTAGE_GROUPS:
             by[(set_key(c["set"]), pricecharting_key(c["name"]))].append(c)
             by_num[(set_key(c["set"]), pc.norm_num(c["num"]))].append(c)
@@ -227,9 +336,10 @@ def pc_fields(m, prices, hist):
     p = prices.get(k, {})
     months = hist["items"].get(k)
     full = p.get("full") or {}
+    g6, g5, _ = (hist.get("guide") or {}).get(k) or [None, None, None]   # last card page read
     return {"k": k, "url": "%s/game/%s/%s" % (pc.BASE, m["c"], m["u"]), "name": m.get("n") or p.get("name"),
             "img": (p.get("img") or "").replace("/60.jpg", "/240.jpg"), "u": p.get("u"), "g9": p.get("g9"), "p10": p.get("p10"),
-            "g5": full.get("Grade 5"), "g6": full.get("Grade 6"),
+            "g5": full.get("Grade 5", g5), "g6": full.get("Grade 6", g6),
             "t30": month_change(months, 1), "t365": month_change(months, 12)}
 
 
@@ -240,7 +350,9 @@ def build_site(prices, hist, fetched):
     jp = {c["id"]: c for c in load_json(SITE / "cards.json", {"cards": []})["cards"]}
     ct = load_json(CT_RAW, None)
     rows = []
-    for r in chk["cards"]:
+    for r in chk["cards"] + extra_rows():
+        if r["theme"] in HIDDEN:
+            continue
         row = dict(r)
         if r["key"] in vlink:
             row["v"] = vlink[r["key"]]
@@ -259,11 +371,16 @@ def build_site(prices, hist, fetched):
         row = dict(s)
         row["pc"] = pc_fields(cache.get(s["key"]), prices, hist)
         sealed.append(row)
-    vpc = {}
-    for c in load_json(SITE / "vintage.json", {"cards": []})["cards"]:
+    vpc, apc = {}, {}
+    for c in vintage_cards():
         f = pc_fields(cache.get("v%d" % c["id"]), prices, hist)
         if f:
             vpc[c["id"]] = f
+    for c in load_json(SITE / "cards.json", {"cards": []})["cards"]:
+        f = pc_fields(cache.get("j%d" % c["id"]), prices, hist)
+        if f:
+            apc[c["id"]] = f
+    (DATA / "pc_album.json").write_text(json.dumps(apc, separators=(",", ":")))
     meta = {"fetched": fetched, "source": chk.get("source"), "notes": chk.get("notes", {}),
             "priced": sum(1 for r in rows if r["pc"] and r["pc"]["u"] is not None),
             "ct": ct["meta"]["fetched"] if ct else None}
@@ -288,8 +405,8 @@ def build_site(prices, hist, fetched):
             arr.extend([None] * (n - len(arr)))
             arr[n - 1] = p.get("u")
     HIST.write_text(json.dumps(hist, separators=(",", ":")))
-    print("goals: %d cards, %d with a PriceCharting price, %d sealed; vintage priced %d" % (
-        len(rows), meta["priced"], len(sealed), len(vpc)))
+    print("goals: %d cards, %d with a PriceCharting price, %d sealed; vintage priced %d; album priced %d" % (
+        len(rows), meta["priced"], len(sealed), len(vpc), len(apc)))
 
 
 def fetch_cardtrader(cards):
@@ -306,15 +423,16 @@ def main():
     chk = json.loads(CHECKLIST.read_text())
     if "--build" in sys.argv:
         raw = load_json(RAW, {"prices": {}, "fetched": None})
-        hist = load_json(HIST_PREV if HIST_PREV.exists() else HIST, {"items": {}, "days": [], "d": {}})
-        return build_site(raw["prices"], hist, raw["fetched"])
+        return build_site(raw["prices"], load_history(), raw["fetched"])
     n = int(sys.argv[sys.argv.index("--history") + 1]) if "--history" in sys.argv else 150
     cache = load_json(MAP, {})
-    rows = [r for r in chk["cards"] if r["theme"] not in VINTAGE_THEMES] + vintage_rows()
+    rows = [r for r in chk["cards"] + extra_rows() if r["theme"] not in VINTAGE_THEMES and r["theme"] not in HIDDEN]
+    rows += vintage_rows() + album_rows(cache)
     rows += [{"key": s["key"], "name": "Booster Pack", "set": s["expansion"], "num": "", "sealed": s}
              for s in chk["sealed"] if s["lang"] == "English"]
     map_rows([r for r in rows if not r.get("sealed")], cache)
     map_sealed([r for r in rows if r.get("sealed")], cache)
+    rows += deck_rows(cache)
     MAP.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
     if "--map-only" in sys.argv:
         miss = collections.Counter(v.get("miss", "")[:40] for v in cache.values() if "miss" in v)
