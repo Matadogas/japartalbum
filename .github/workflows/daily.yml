@@ -1,0 +1,47 @@
+name: Daily prices
+
+on:
+  schedule:
+    - cron: "23 10 * * *"   # every day at 10:23 UTC (5:23 am New York time)
+  workflow_dispatch:         # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write   # push cards.json to the data branch
+  actions: write    # keep this schedule switched on
+
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get prices from TCGplayer
+        run: python3 scripts/fetch.py
+
+      - name: Build cards.json
+        run: python3 scripts/build.py
+
+      # The page reads prices from this branch, so Netlify never needs a new deploy.
+      # One commit, replaced every day, keeps the repo small.
+      - name: Publish to the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --orphan -b data "$RUNNER_TEMP/pub"
+          cp site/cards.json "$RUNNER_TEMP/pub/cards.json"
+          cd "$RUNNER_TEMP/pub"
+          git add cards.json
+          git commit -q -m "Prices $(date -u +%Y-%m-%d)"
+          git push -f origin data
+
+      # GitHub turns off schedules in public repos after 60 days with no activity.
+      - name: Keep the daily schedule switched on
+        continue-on-error: true
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

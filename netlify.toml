@@ -1,0 +1,11 @@
+# The site is one static page. Prices come from the repo's data branch,
+# which a GitHub Action refreshes daily, so the site itself rarely redeploys.
+[build]
+  publish = "site"
+  command = "echo no build step"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

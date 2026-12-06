@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Daily prices. Empty = use the cards.json next to this page. -->
+<meta name="data-url" content="https://raw.githubusercontent.com/Matadogas/jp-art-rare-album/data/cards.json">
+<title>Japanese Art Rare Album</title>
+<style>
+:root{
+  --bg:#0d0e12; --panel:#15171d; --pocket:#1b1e26; --line:#2a2e39; --line2:#383d4a;
+  --text:#ecebe7; --muted:#969cab; --dim:#6b7180;
+  --sar:#f2c45c; --sar-bg:rgba(242,196,92,.12); --ar:#71c6ea; --ar-bg:rgba(113,198,234,.12);
+  --ok:#5fd896; --ok-bg:rgba(95,216,150,.14); --warn:#f08a6c;
+  --r:10px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.top{padding-top:28px;padding-bottom:18px;display:flex;gap:20px;align-items:flex-start}
+.tools{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+h1{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:700}
+.lede{margin:6px 0 0;color:var(--muted)}
+
+/* sticky summary */
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:1.2fr 1.6fr 1fr 1fr;gap:12px;padding:14px 0 10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;min-width:0}
+.stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
+.stat .s{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.big .v{color:var(--ok)}
+.prog{height:6px;border-radius:6px;background:var(--pocket);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#9cf0c0);width:0;transition:width .4s ease}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 12px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--line2);color:var(--text)}
+.seg button[data-v=SAR][aria-pressed=true]{background:var(--sar-bg);color:var(--sar)}
+.seg button[data-v=AR][aria-pressed=true]{background:var(--ar-bg);color:var(--ar)}
+select{max-width:240px}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;outline:none}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--ar);outline-offset:1px}
+input[type=search]{width:210px}
+.spacer{flex:1}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.btn:hover{color:var(--text);border-color:var(--line2)}
+
+/* sets */
+section.set{margin:26px 0 8px}
+.sethead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sethead h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.sethead .sm{color:var(--muted);font-size:12px}
+.sethead .right{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px}
+.sethead .mini{width:90px;height:5px;border-radius:5px;background:var(--pocket);overflow:hidden}
+.sethead .mini i{display:block;height:100%;background:var(--ok)}
+.sethead .link{background:none;border:0;color:var(--dim);cursor:pointer;padding:0;font-size:12px;text-decoration:underline}
+.sethead .link:hover{color:var(--text)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
+.tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.tile.own{border-color:rgba(95,216,150,.45)}
+.pocket{position:relative;display:block;width:100%;aspect-ratio:63/88;padding:0;border:1px dashed var(--line2);border-radius:8px;background:var(--pocket);overflow:hidden;cursor:pointer}
+.pocket img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.85) brightness(.72);transition:filter .25s, transform .25s}
+.pocket:hover img{filter:grayscale(.25) brightness(.9)}
+.own .pocket{border-style:solid;border-color:transparent}
+.own .pocket img{filter:none}
+.own .pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,rgba(160,220,255,.12) 52%,transparent 66%);background-size:250% 250%;background-position:100% 0;opacity:0;transition:opacity .3s}
+.own .pocket:hover::after{opacity:1;animation:sheen 1.4s ease forwards}
+@keyframes sheen{to{background-position:0 100%}}
+.check{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(13,14,18,.7);color:var(--dim);border:1px solid var(--line2)}
+.own .check{background:var(--ok);color:#0b2416;border-color:var(--ok)}
+.hint{position:absolute;left:6px;bottom:6px;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(13,14,18,.78);color:var(--text);opacity:0;transition:opacity .2s}
+.pocket:hover .hint{opacity:1}
+.meta{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0 2px}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}
+.rb{font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:4px}
+.r-SAR .rb{background:var(--sar-bg);color:var(--sar)}
+.r-AR .rb{background:var(--ar-bg);color:var(--ar)}
+.px{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.px b{font-size:16px}
+.cond{font-size:11px;color:var(--muted)}
+.mk{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.own .px b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--dim)}
+.flag{color:var(--warn)}
+.acts{display:flex;gap:6px;margin-top:4px}
+.acts a,.acts button{flex:1;text-align:center;font-size:12px;padding:5px 0;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);text-decoration:none;cursor:pointer}
+.acts a:hover,.acts button:hover{color:var(--text);border-color:var(--line2)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+
+/* totals */
+.totals{margin:48px 0 24px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0;overflow-x:auto}
+.panel h3{margin:0 0 12px;font-size:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+tr.grand td{font-weight:700;font-size:16px;border-bottom:0}
+tr.grand td.t{color:var(--ok)}
+tr.mine td{color:var(--ok);border-bottom:0}
+.panel p{margin:0 0 10px;color:var(--muted)}
+.panel p b{color:var(--text)}
+.notes{color:var(--dim);font-size:12px;margin:0 0 40px}
+.notes li{margin:3px 0}
+
+/* dialog */
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:16px;padding:0;max-width:760px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{display:grid;grid-template-columns:260px 1fr;gap:22px;padding:22px}
+.dlg img{width:100%;border-radius:10px;display:block}
+.dlg h3{margin:0;font-size:20px}
+.dlg .sm{color:var(--muted);margin:4px 0 14px}
+.dlg .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.dlg table td,.dlg table th{padding:7px 6px}
+.dlg .row{display:flex;gap:8px;margin-top:16px}
+.dlg .row a,.dlg .row button{flex:1;text-align:center;padding:9px;border-radius:8px;border:1px solid var(--line2);background:var(--pocket);text-decoration:none;cursor:pointer}
+.dlg .row .primary{background:var(--ok-bg);border-color:rgba(95,216,150,.5);color:var(--ok)}
+
+@media (max-width:1000px){
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .totals{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 12px}
+  h1{font-size:22px}
+  .bar{position:static}
+  .stat .v{font-size:19px}
+  .stat .s{white-space:normal}
+  header.top{flex-direction:column}
+  .tools{margin-left:0}
+  .controls select{max-width:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  input[type=search]{width:100%}
+  .controls select{flex:1}
+  .dlg{grid-template-columns:1fr}
+  .dlg img{max-width:220px;margin:0 auto}
+  .totals .panel{padding:16px 12px;overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div><h1>Japanese Art Rare Album</h1>
+  <p class="lede" id="lede"></p></div>
+  <div class="tools">
+    <button class="btn" id="exp">Export</button>
+    <button class="btn" id="imp">Import</button>
+    <button class="btn" id="rst">Reset</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="k" id="scopeK">Collected</div><div class="v num" id="sOwned"></div><div class="prog"><i id="sProg"></i></div></div>
+      <div class="stat big"><div class="k">Budget to finish</div><div class="v num" id="sBudget"></div><div class="s num" id="sBudgetSub"></div></div>
+      <div class="stat"><div class="k">Market value left</div><div class="v num" id="sMarket"></div><div class="s" id="sMarketSub">TCGplayer market price</div></div>
+      <div class="stat"><div class="k">Collection value</div><div class="v num" id="sValue"></div><div class="s">Market price of owned</div></div>
+    </div>
+    <div class="controls">
+      <div class="seg" id="rarity" role="group" aria-label="Rarity">
+        <button data-v="ALL" aria-pressed="true">All</button>
+        <button data-v="SAR" aria-pressed="false">Special Art Rare</button>
+        <button data-v="AR" aria-pressed="false">Art Rare</button>
+      </div>
+      <div class="seg" id="show" role="group" aria-label="Show">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="missing" aria-pressed="false">Missing</button>
+        <button data-v="owned" aria-pressed="false">Owned</button>
+      </div>
+      <select id="set" aria-label="Set"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="album">Newest set first</option>
+        <option value="albumOld">Oldest set first</option>
+        <option value="priceDesc">Price: high to low</option>
+        <option value="priceAsc">Price: low to high</option>
+        <option value="name">Name</option>
+      </select>
+      <div class="seg" id="basis" role="group" aria-label="Price">
+        <button data-v="buy" aria-pressed="true" title="Cheapest Near Mint or Lightly Played listing">Cheapest</button>
+        <button data-v="market" aria-pressed="false" title="TCGplayer market price">Market</button>
+      </div>
+      <input type="search" id="q" placeholder="Search cards" aria-label="Search cards">
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="album"><div class="empty">Loading prices…</div></main>
+
+<div class="wrap">
+  <div class="totals">
+    <div class="panel">
+      <h3>Expected total</h3>
+      <table class="num" id="tot"></table>
+    </div>
+    <div class="panel" id="ship"></div>
+  </div>
+  <ul class="notes" id="notes"></ul>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script>
+let M, CARDS, byId;
+const KEY = 'jp-art-album-owned-v1';
+let owned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+const S = {rarity:'ALL', show:'all', set:'', sort:'album', basis:'buy', q:''};
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const money0 = n => '$' + Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const COND = {'Near Mint':'NM', 'Lightly Played':'LP'};
+const img = (id, w) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_${w}w.jpg`;
+const numKey = c => parseInt(c.num, 10) || 0;
+const save = () => localStorage.setItem(KEY, JSON.stringify([...owned]));
+
+function price(c, basis = S.basis) {
+  if (basis === 'market') return c.market ?? (c.buy ? c.buy.price : null);
+  return c.buy ? c.buy.price : null;
+}
+// Shipping is one flat fee per seller, so group the cheapest copies by seller.
+function budget(cards, basis = S.basis) {
+  let sub = 0, nop = 0; const sellers = new Map();
+  for (const c of cards) {
+    const p = price(c, basis);
+    if (p == null) { nop++; continue; }
+    sub += p;
+    if (c.buy) sellers.set(c.buy.sellerKey, Math.max(sellers.get(c.buy.sellerKey) || 0, c.buy.ship));
+  }
+  let ship = 0; sellers.forEach(v => ship += v);
+  return {n: cards.length, sub, ship, total: sub + ship, sellers: sellers.size, nop};
+}
+const inScope = c => (S.rarity === 'ALL' || c.rarity === S.rarity) && (!S.set || c.set === S.set);
+function visible(c) {
+  if (!inScope(c)) return false;
+  if (S.q && !(c.name + ' ' + c.num + ' ' + c.set).toLowerCase().includes(S.q)) return false;
+  if (S.show === 'missing' && owned.has(c.id)) return false;
+  if (S.show === 'owned' && !owned.has(c.id)) return false;
+  return true;
+}
+
+function tile(c) {
+  const p = price(c), own = owned.has(c.id);
+  const alt = S.basis === 'buy' ? (c.market != null ? 'Market ' + money(c.market) : 'No market price')
+                                : (c.buy ? 'Cheapest ' + money(c.buy.price) : 'No listings');
+  const cond = S.basis === 'buy' && c.buy ? COND[c.buy.cond] || c.buy.cond : '';
+  return `<article class="tile r-${c.rarity}${own ? ' own' : ''}" data-id="${c.id}">
+    <button class="pocket" aria-pressed="${own}" aria-label="${own ? 'Owned' : 'Missing'}: ${esc(c.name)} ${esc(c.num)}. Click to change.">
+      <img loading="lazy" decoding="async" src="${img(c.id, 200)}" srcset="${img(c.id, 200)} 1x, ${img(c.id, 400)} 2x" alt="">
+      <span class="check">✓</span><span class="hint">${own ? 'Owned' : 'Mark owned'}</span>
+    </button>
+    <div class="meta">
+      <div class="nm" title="${esc(c.name)}">${esc(c.name)}</div>
+      <div class="sub"><span class="rb">${c.rarity}</span><span class="num">${esc(c.num)}</span></div>
+      <div class="px num">${p != null ? `<b>${money(p)}</b>` : '<b class="flag">No listings</b>'}<span class="cond">${cond}</span>${c.skipped ? '<span class="cond flag" title="Cheaper listings far below market were skipped">*</span>' : ''}</div>
+      <div class="mk num">${alt}</div>
+      <div class="acts"><button data-act="info">Details</button><a href="${c.url}" target="_blank" rel="noopener">Buy</a></div>
+    </div>
+  </article>`;
+}
+
+function sorted(list) {
+  const pv = c => price(c) ?? -1;
+  switch (S.sort) {
+    case 'priceDesc': return list.sort((a, b) => pv(b) - pv(a));
+    case 'priceAsc': return list.sort((a, b) => pv(a) - pv(b));
+    case 'name': return list.sort((a, b) => a.name.localeCompare(b.name) || numKey(a) - numKey(b));
+    default: return list.sort((a, b) => numKey(a) - numKey(b));
+  }
+}
+
+function render() {
+  const list = CARDS.filter(visible);
+  const root = $('album');
+  if (!list.length) { root.innerHTML = '<div class="empty">No cards match.</div>'; summary(); return; }
+  if (S.sort === 'album' || S.sort === 'albumOld') {
+    const sets = new Map();
+    for (const c of list) { if (!sets.has(c.set)) sets.set(c.set, []); sets.get(c.set).push(c); }
+    const order = [...sets.keys()].sort((a, b) => {
+      const da = sets.get(a)[0].date, db = sets.get(b)[0].date;
+      return S.sort === 'album' ? db.localeCompare(da) || a.localeCompare(b) : da.localeCompare(db) || a.localeCompare(b);
+    });
+    root.innerHTML = order.map(name => {
+      const all = CARDS.filter(c => c.set === name && inScope(c));
+      const have = all.filter(c => owned.has(c.id)).length;
+      const left = budget(all.filter(c => !owned.has(c.id)));
+      const pct = all.length ? Math.round(100 * have / all.length) : 0;
+      const d = all[0].date;
+      return `<section class="set" data-set="${esc(name)}">
+        <div class="sethead">
+          <div><h2>${esc(name)}</h2><div class="sm">${d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month:'short', year:'numeric'}) : ''} · ${all.length} cards</div></div>
+          <div class="right num"><span>${have}/${all.length}</span><span class="mini"><i style="width:${pct}%"></i></span>
+          <span>${left.sub ? money0(left.sub) + ' left' : 'Complete'}</span>
+          <button class="link" data-setall="${esc(name)}">${have === all.length ? 'Clear set' : 'Own all'}</button></div>
+        </div>
+        <div class="grid">${sorted(sets.get(name)).map(tile).join('')}</div>
+      </section>`;
+    }).join('');
+  } else {
+    root.innerHTML = `<section class="set"><div class="grid">${sorted(list).map(tile).join('')}</div></section>`;
+  }
+  summary();
+}
+
+function summary() {
+  const scope = CARDS.filter(inScope);
+  const have = scope.filter(c => owned.has(c.id));
+  const miss = scope.filter(c => !owned.has(c.id));
+  const b = budget(miss);
+  const label = S.set ? S.set : {ALL: 'All art cards', SAR: 'Special Art Rares', AR: 'Art Rares'}[S.rarity];
+  $('scopeK').textContent = label;
+  $('sOwned').textContent = `${have.length} / ${scope.length}`;
+  $('sProg').style.width = (scope.length ? 100 * have.length / scope.length : 0) + '%';
+  $('sBudget').textContent = money0(b.total);
+  $('sBudgetSub').textContent = `${money0(b.sub)} cards + ${money0(b.ship)} shipping · ${b.sellers} sellers` + (b.nop ? ` · ${b.nop} unpriced` : '');
+  $('sMarket').textContent = money0(budget(miss, 'market').sub);
+  $('sMarketSub').textContent = `${miss.length} missing cards`;
+  $('sValue').textContent = money0(have.reduce((s, c) => s + (c.market ?? 0), 0));
+  totals();
+}
+
+function totals() {
+  const rows = [['Special Art Rare (Pokémon)', CARDS.filter(c => c.rarity === 'SAR')], ['Art Rare', CARDS.filter(c => c.rarity === 'AR')]];
+  const row = (label, cards, cls = '') => {
+    const b = budget(cards, 'buy'), m = budget(cards, 'market');
+    return `<tr class="${cls}"><td>${label}</td><td>${cards.length}</td><td>${money(b.sub)}</td><td>${money(b.ship)}</td><td class="t">${money(b.total)}</td><td>${money(m.sub)}</td></tr>`;
+  };
+  const miss = CARDS.filter(c => !owned.has(c.id));
+  $('tot').innerHTML = `<tr><th>Set of cards</th><th>Cards</th><th>Cheapest copies</th><th>Shipping</th><th>Total</th><th>Market</th></tr>`
+    + rows.map(r => row(...r)).join('') + row('Both', CARDS, 'grand')
+    + (owned.size ? row('Still to buy', miss, 'mine') : '');
+}
+
+function staticText() {
+  const T = M.totals;
+  const when = new Date(M.fetched);
+  const stamp = isNaN(when) ? M.fetched : when.toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
+  $('lede').textContent = `${T.SAR.cards} Special Art Rares (Pokémon only) and ${T.AR.cards} Art Rares from TCGplayer. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
+  $('ship').innerHTML = `<h3>Is shipping combined?</h3>
+    <p><b>Yes, per seller.</b> Each seller charges one flat fee per order, however many cards you buy from them (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996807-How-is-shipping-applied-to-marketplace-orders" target="_blank" rel="noopener">TCGplayer help</a>).</p>
+    <p><b>Not across sellers.</b> The cheapest copies come from <b>${T.ALL.sellers} sellers</b>, so you pay up to ${T.ALL.sellers} fees: about <b>${money(T.ALL.ship_combined)}</b>. With no combining at all it would be ${money(T.ALL.ship_separate)}.</p>
+    <p>TCGplayer Direct packs many sellers into one box and ships free over $50 (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996857-Buying-from-TCGplayer-Direct" target="_blank" rel="noopener">help</a>). None of the cheapest copies here are Direct listings.</p>
+    <p>Sales tax is not included.</p>`;
+  const skipped = CARDS.filter(c => c.skipped).length, nop = CARDS.filter(c => !c.buy).length;
+  $('notes').innerHTML = [
+    'TCGplayer has no "Excellent" grade. Near Mint and Lightly Played count here. Lightly Played is about the same as Excellent.',
+    `${M.sar_trainers} Special Art Rare trainer cards are left out.`,
+    `On cards worth $10 or more, listings under 40% of market price look like mistakes and are skipped (${skipped} ${skipped === 1 ? 'card' : 'cards'}, marked *).`,
+    nop ? `${nop} card has no listing or price and is not in the totals.` : '',
+    'The cheapest price uses one copy per card from the cheapest seller. Buying more from the same sellers can cut shipping.',
+    'Your collection is saved in this browser. Use Export to keep a backup.'
+  ].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
+}
+
+function options() {
+  const sets = [...new Set(CARDS.filter(c => S.rarity === 'ALL' || c.rarity === S.rarity).map(c => c.set))]
+    .sort((a, b) => byDate(b).localeCompare(byDate(a)));
+  if (S.set && !sets.includes(S.set)) S.set = '';
+  $('set').innerHTML = `<option value="">All sets (${sets.length})</option>` + sets.map(s => `<option${s === S.set ? ' selected' : ''}>${esc(s)}</option>`).join('');
+}
+const setDate = new Map();
+const byDate = s => setDate.get(s) || '';
+
+function seg(id, key, after) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S[key] = b.dataset.v;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (after) after();
+    render();
+  });
+}
+seg('rarity', 'rarity', options); seg('show', 'show'); seg('basis', 'basis');
+$('set').onchange = e => { S.set = e.target.value; render(); };
+$('sort').onchange = e => { S.sort = e.target.value; render(); };
+let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim().toLowerCase(); render(); }, 150); };
+
+function toggle(id) {
+  owned.has(id) ? owned.delete(id) : owned.add(id); save();
+  if (S.show !== 'all' || S.sort === 'album' || S.sort === 'albumOld') render();
+  else { const el = document.querySelector(`.tile[data-id="${id}"]`); if (el) el.outerHTML = tile(byId.get(id)); summary(); }
+}
+$('album').addEventListener('click', e => {
+  const setBtn = e.target.closest('[data-setall]');
+  if (setBtn) {
+    const cards = CARDS.filter(c => c.set === setBtn.dataset.setall && inScope(c));
+    const all = cards.every(c => owned.has(c.id));
+    cards.forEach(c => all ? owned.delete(c.id) : owned.add(c.id)); save(); render(); return;
+  }
+  const t = e.target.closest('.tile'); if (!t) return;
+  const id = +t.dataset.id;
+  if (e.target.closest('[data-act=info]')) return details(id);
+  if (e.target.closest('.pocket')) toggle(id);
+});
+
+function details(id) {
+  const c = byId.get(id), own = owned.has(id), d = $('dlg');
+  const rows = c.listings.map(l => `<tr${c.buy && l.sellerKey === c.buy.sellerKey && l.price === c.buy.price ? ' style="color:var(--ok)"' : ''}><td>${esc(l.seller)}</td><td>${COND[l.cond] || esc(l.cond)}</td><td>${money(l.price)}</td><td>${l.ship ? money(l.ship) : 'Free'}</td></tr>`).join('');
+  d.innerHTML = `<div class="dlg" style="position:relative"><button class="x" aria-label="Close">×</button>
+    <img src="${img(c.id, 400)}" alt="${esc(c.name)}">
+    <div><h3>${esc(c.name)}</h3><div class="sm">${esc(c.num)} · ${esc(c.set)} · ${c.rarity === 'SAR' ? 'Special Art Rare' : 'Art Rare'}</div>
+      <table class="num"><tr><td>Market price</td><td>${c.market != null ? money(c.market) : '—'}</td></tr>
+      <tr><td>Cheapest NM/LP</td><td>${c.buy ? money(c.buy.price) : '—'}</td></tr></table>
+      <h3 style="font-size:14px;margin:16px 0 4px">Cheapest listings</h3>
+      <table class="num"><tr><th>Seller</th><th>Grade</th><th>Price</th><th>Ship</th></tr>${rows || '<tr><td colspan="4">None</td></tr>'}</table>
+      ${c.skipped ? '<p class="sm flag">Listings far below market price were skipped.</p>' : ''}
+      <div class="row"><button class="primary" data-own>${own ? 'Mark missing' : 'Mark owned'}</button><a href="${c.url}" target="_blank" rel="noopener">Open on TCGplayer</a></div>
+    </div></div>`;
+  d.querySelector('.x').onclick = () => d.close();
+  d.querySelector('[data-own]').onclick = () => { toggle(id); d.close(); };
+  d.showModal();
+}
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+
+$('exp').onclick = () => {
+  const blob = new Blob([JSON.stringify({owned: [...owned], saved: new Date().toISOString()}, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'art-rare-album.json'; a.click();
+};
+$('imp').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); owned = new Set((j.owned || j).filter(id => byId.has(id))); save(); render(); }
+  catch { alert('That file could not be read.'); }
+  e.target.value = '';
+};
+$('rst').onclick = () => { if (confirm('Clear every owned card?')) { owned.clear(); save(); render(); } };
+
+// Load the daily prices; fall back to the copy shipped with the page.
+async function load(url) {
+  const r = await fetch(url, {cache: 'no-cache'});
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+async function boot() {
+  const remote = document.querySelector('meta[name=data-url]').content.trim();
+  let data;
+  try { data = await load(remote || 'cards.json'); }
+  catch (e) {
+    try { data = await load('cards.json'); }
+    catch { $('album').innerHTML = '<div class="empty">Prices could not load. Try again later.</div>'; return; }
+  }
+  M = data.meta; CARDS = data.cards;
+  byId = new Map(CARDS.map(c => [c.id, c]));
+  CARDS.forEach(c => { if (!setDate.has(c.set)) setDate.set(c.set, c.date); });
+  staticText(); options(); render();
+}
+boot();
+</script>
+</body>
+</html>
