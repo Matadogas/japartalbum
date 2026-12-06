@@ -2,8 +2,14 @@
 
 Live: https://matadogas.github.io/japartalbum/
 
-A collection tracker for every Japanese Special Art Rare (Pokémon only) and Art Rare
-card on TCGplayer. Mark the cards you own and see what the rest would cost.
+A collection tracker for Japanese Pokémon art cards on TCGplayer (Pokémon only, no
+trainer cards):
+
+- Scarlet & Violet era and VSTAR Universe: Special Art Rare (SAR), Art Rare (AR)
+- Sword & Shield era: Character Super Rare (CSR), Character Rare (CHR); CHR also
+  includes Sun & Moon's Dream League
+
+Mark the cards you own and see what the rest would cost.
 
 ## How it updates
 

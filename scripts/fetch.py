@@ -79,7 +79,11 @@ def pull(rarity, extra=()):
 
 
 if __name__ == "__main__":
-    # Special Art Rare: the rarity filter, plus the text search from the original link.
+    # Scarlet & Violet era (and VSTAR Universe): Special Art Rare and Art Rare.
+    # Special Art Rare also merges the text search from the original link.
     by_query, _ = search("special%20art%20rare", None, NAME_ASC)
     save("raw_sar.json", *pull("Special Art Rare", by_query))
     save("raw_ar.json", *pull("Art Rare"))
+    # Sword & Shield era: the trainer-and-Pokemon art cards (CSR and CHR).
+    save("raw_csr.json", *pull("Character Super Rare"))
+    save("raw_chr.json", *pull("Character Rare"))

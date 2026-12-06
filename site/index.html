@@ -11,6 +11,7 @@
   --bg:#0d0e12; --panel:#15171d; --pocket:#1b1e26; --line:#2a2e39; --line2:#383d4a;
   --text:#ecebe7; --muted:#969cab; --dim:#6b7180;
   --sar:#f2c45c; --sar-bg:rgba(242,196,92,.12); --ar:#71c6ea; --ar-bg:rgba(113,198,234,.12);
+  --csr:#f593c9; --csr-bg:rgba(245,147,201,.12); --chr:#b4a2ff; --chr-bg:rgba(180,162,255,.13);
   --ok:#5fd896; --ok-bg:rgba(95,216,150,.14); --warn:#f08a6c;
   --r:10px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -43,6 +44,8 @@ h1{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--line2);color:var(--text)}
 .seg button[data-v=SAR][aria-pressed=true]{background:var(--sar-bg);color:var(--sar)}
 .seg button[data-v=AR][aria-pressed=true]{background:var(--ar-bg);color:var(--ar)}
+.seg button[data-v=CSR][aria-pressed=true]{background:var(--csr-bg);color:var(--csr)}
+.seg button[data-v=CHR][aria-pressed=true]{background:var(--chr-bg);color:var(--chr)}
 select{max-width:240px}
 select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;outline:none}
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--ar);outline-offset:1px}
@@ -84,6 +87,8 @@ section.set{margin:26px 0 8px}
 .rb{font-size:10px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border-radius:4px}
 .r-SAR .rb{background:var(--sar-bg);color:var(--sar)}
 .r-AR .rb{background:var(--ar-bg);color:var(--ar)}
+.r-CSR .rb{background:var(--csr-bg);color:var(--csr)}
+.r-CHR .rb{background:var(--chr-bg);color:var(--chr)}
 .px{display:flex;align-items:baseline;gap:6px;margin-top:2px}
 .px b{font-size:16px}
 .cond{font-size:11px;color:var(--muted)}
@@ -172,8 +177,10 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <div class="controls">
       <div class="seg" id="rarity" role="group" aria-label="Rarity">
         <button data-v="ALL" aria-pressed="true">All</button>
-        <button data-v="SAR" aria-pressed="false">Special Art Rare</button>
-        <button data-v="AR" aria-pressed="false">Art Rare</button>
+        <button data-v="SAR" aria-pressed="false" title="Special Art Rare">SAR</button>
+        <button data-v="AR" aria-pressed="false" title="Art Rare">AR</button>
+        <button data-v="CSR" aria-pressed="false" title="Character Super Rare (Sword &amp; Shield)">CSR</button>
+        <button data-v="CHR" aria-pressed="false" title="Character Rare (Sword &amp; Shield, Sun &amp; Moon)">CHR</button>
       </div>
       <div class="seg" id="show" role="group" aria-label="Show">
         <button data-v="all" aria-pressed="true">All</button>
@@ -214,6 +221,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <script>
 let M, CARDS, byId;
+const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare'};
 const KEY = 'jp-art-album-owned-v1';
 let owned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const S = {rarity:'ALL', show:'all', set:'', sort:'album', basis:'buy', q:''};
@@ -319,7 +327,7 @@ function summary() {
   const have = scope.filter(c => owned.has(c.id));
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
-  const label = S.set ? S.set : {ALL: 'All art cards', SAR: 'Special Art Rares', AR: 'Art Rares'}[S.rarity];
+  const label = S.set ? S.set : S.rarity === 'ALL' ? 'All art cards' : RNAME[S.rarity] + 's';
   $('scopeK').textContent = label;
   $('sOwned').textContent = `${have.length} / ${scope.length}`;
   $('sProg').style.width = (scope.length ? 100 * have.length / scope.length : 0) + '%';
@@ -332,7 +340,7 @@ function summary() {
 }
 
 function totals() {
-  const rows = [['Special Art Rare (Pokémon)', CARDS.filter(c => c.rarity === 'SAR')], ['Art Rare', CARDS.filter(c => c.rarity === 'AR')]];
+  const rows = M.rarities.map(r => [r.name + (r.trainers ? ' (Pokémon)' : ''), CARDS.filter(c => c.rarity === r.code)]);
   const row = (label, cards, cls = '') => {
     const b = budget(cards, 'buy'), m = budget(cards, 'market');
     return `<tr class="${cls}"><td>${label}</td><td>${cards.length}</td><td>${money(b.sub)}</td><td>${money(b.ship)}</td><td class="t">${money(b.total)}</td><td>${money(m.sub)}</td></tr>`;
@@ -347,7 +355,8 @@ function staticText() {
   const T = M.totals;
   const when = new Date(M.fetched);
   const stamp = isNaN(when) ? M.fetched : when.toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
-  $('lede').textContent = `${T.SAR.cards} Special Art Rares (Pokémon only) and ${T.AR.cards} Art Rares from TCGplayer. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
+  const counts = M.rarities.map(r => `${r.cards} ${r.code}`).join(', ');
+  $('lede').textContent = `${T.ALL.cards} Japanese art cards from TCGplayer (${counts}). Pokémon only. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
   $('ship').innerHTML = `<h3>Is shipping combined?</h3>
     <p><b>Yes, per seller.</b> Each seller charges one flat fee per order, however many cards you buy from them (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996807-How-is-shipping-applied-to-marketplace-orders" target="_blank" rel="noopener">TCGplayer help</a>).</p>
     <p><b>Not across sellers.</b> The cheapest copies come from <b>${T.ALL.sellers} sellers</b>, so you pay up to ${T.ALL.sellers} fees: about <b>${money(T.ALL.ship_combined)}</b>. With no combining at all it would be ${money(T.ALL.ship_separate)}.</p>
@@ -410,7 +419,7 @@ function details(id) {
   const rows = c.listings.map(l => `<tr${c.buy && l.sellerKey === c.buy.sellerKey && l.price === c.buy.price ? ' style="color:var(--ok)"' : ''}><td>${esc(l.seller)}</td><td>${COND[l.cond] || esc(l.cond)}</td><td>${money(l.price)}</td><td>${l.ship ? money(l.ship) : 'Free'}</td></tr>`).join('');
   d.innerHTML = `<div class="dlg" style="position:relative"><button class="x" aria-label="Close">×</button>
     <img src="${img(c.id, 400)}" alt="${esc(c.name)}">
-    <div><h3>${esc(c.name)}</h3><div class="sm">${esc(c.num)} · ${esc(c.set)} · ${c.rarity === 'SAR' ? 'Special Art Rare' : 'Art Rare'}</div>
+    <div><h3>${esc(c.name)}</h3><div class="sm">${esc(c.num)} · ${esc(c.set)} · ${RNAME[c.rarity] || c.rarity}</div>
       <table class="num"><tr><td>Market price</td><td>${c.market != null ? money(c.market) : '—'}</td></tr>
       <tr><td>Cheapest NM/LP</td><td>${c.buy ? money(c.buy.price) : '—'}</td></tr></table>
       <h3 style="font-size:14px;margin:16px 0 4px">Cheapest listings</h3>
@@ -452,6 +461,9 @@ async function boot() {
     catch { $('album').innerHTML = '<div class="empty">Prices could not load. Try again later.</div>'; return; }
   }
   M = data.meta; CARDS = data.cards;
+  // Older price files have no rarity list; rebuild it from the totals.
+  M.rarities ||= Object.keys(M.totals).filter(k => k !== 'ALL')
+    .map(k => ({code: k, name: RNAME[k] || k, cards: M.totals[k].cards, trainers: k === 'SAR' ? M.sar_trainers : 0}));
   byId = new Map(CARDS.map(c => [c.id, c]));
   CARDS.forEach(c => { if (!setDate.has(c.set)) setDate.set(c.set, c.date); });
   staticText(); options(); render();
