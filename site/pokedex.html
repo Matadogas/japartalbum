@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Daily prices. Empty = use the cards.json next to this page. -->
+<meta name="data-url" content="https://raw.githubusercontent.com/Matadogas/japartalbum/data/cards.json">
+<title>Pokédex · japartalbum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav wrap" aria-label="Main">
+  <a class="brand" href="./">japartalbum</a>
+  <a href="./">Home</a>
+  <a href="album.html">Album</a>
+  <a href="pokedex.html" aria-current="page">Pokédex</a>
+</nav>
+<header class="top wrap">
+  <div><h1>Pokédex</h1></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="stats dstats">
+      <div class="stat"><div class="k">In album</div><div class="v num" id="dHas">—</div><div class="prog"><i id="dHasBar" class="ph"></i></div><div class="s" id="dHasSub"></div></div>
+      <div class="stat"><div class="k">Owned</div><div class="v num" id="dOwn">—</div><div class="prog"><i id="dOwnBar"></i></div><div class="s" id="dOwnSub"></div></div>
+      <div class="stat big"><div class="k">To collect</div><div class="v num" id="dLeft">—</div><div class="s num" id="dLeftSub"></div></div>
+    </div>
+    <div class="controls">
+      <div class="seg gens" id="gens" role="group" aria-label="Generation">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="1" aria-pressed="false" title="Gen 1 Kanto">1</button>
+        <button data-v="2" aria-pressed="false" title="Gen 2 Johto">2</button>
+        <button data-v="3" aria-pressed="false" title="Gen 3 Hoenn">3</button>
+        <button data-v="4" aria-pressed="false" title="Gen 4 Sinnoh">4</button>
+        <button data-v="5" aria-pressed="false" title="Gen 5 Unova">5</button>
+        <button data-v="6" aria-pressed="false" title="Gen 6 Kalos">6</button>
+        <button data-v="7" aria-pressed="false" title="Gen 7 Alola">7</button>
+        <button data-v="8" aria-pressed="false" title="Gen 8 Galar">8</button>
+        <button data-v="9" aria-pressed="false" title="Gen 9 Paldea">9</button>
+      </div>
+      <div class="seg" id="dshow" role="group" aria-label="Show">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="has" aria-pressed="false">Has a card</button>
+        <button data-v="missing" aria-pressed="false" title="Has a card, none owned">Missing</button>
+        <button data-v="owned" aria-pressed="false">Owned</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap dex" id="dex"><div class="empty">Loading…</div></main>
+
+<dialog id="dexDlg" class="dexdlg"></dialog>
+
+<script src="common.js"></script>
+<script src="pokedex.js"></script>
+</body>
+</html>

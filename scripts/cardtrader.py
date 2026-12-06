@@ -79,8 +79,7 @@ def our_cards():
     """The album cards exactly as build.py makes them."""
     cards = []
     for code, _name, path, _floor in build.RARITIES:
-        raw = json.loads((DATA / path).read_text())
-        cards += [build.card(p, code) for p in raw["products"] if not build.is_trainer(p)]
+        cards += build.load_group(code, path)[0]
     return cards
 
 
@@ -247,8 +246,11 @@ def run():
                          "ct_zero": bool(u.get("can_sell_via_hub")), "quantity": p.get("quantity"),
                          "product_id": p.get("id")})
         kept.sort(key=lambda k: (k["price_usd"], not k["ct_zero"]))
+        zero = [k for k in kept if k["ct_zero"]]
         out[str(c["id"])] = {"blueprint_id": b["id"], "url": "https://www.cardtrader.com/en/cards/%d" % b["id"],
-                             "match": how, "n": len(kept), "best": kept[0] if kept else None}
+                             "match": how, "n": len(kept), "best": kept[0] if kept else None,
+                             # cheapest CardTrader Zero copies: one shipment from the hub for the whole cart
+                             "zero": zero[:5], "n_zero": len(zero)}
 
     offered = sum(1 for e in out.values() if e["best"])
     if len(out) < MIN_MATCHED * len(cards) or not offered:

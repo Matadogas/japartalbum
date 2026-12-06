@@ -109,7 +109,8 @@ function summary() {
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
   const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper;
-  const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All art cards' : RNAME[S.rarity] + 's';
+  const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts'};
+  const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
   chips();
   $('scopeK').textContent = label;
   $('sOwned').textContent = `${have.length} / ${scope.length}`;
@@ -538,6 +539,84 @@ function bestPlan(cards) {
   items.forEach((it, i) => { it.pick = it.opts[r.pick[i]] || it.c.buy; });
   return items;
 }
+
+// ---- TCGplayer vs CardTrader Zero, whole basket -----------------------------
+// CardTrader Zero collects every seller's cards in its hub in Italy and ships
+// them to you in one package. US rates (cheapest service per size) from
+// https://www.cardtrader.com/en-US/shipping_methods/zero, read 2026-12-06:
+// [most cards, price, highest content value or 0 for no limit]
+const CTZ_US = [[12, 3.23, 27], [94, 13.42, 0], [194, 17.09, 0], [644, 25.63, 0], [1244, 32.95, 0],
+                [1744, 36.61, 0], [2494, 57.36, 0], [3494, 70.79, 0], [4994, 114.73, 0]];
+function ctZeroShip(n, value) {
+  if (!n) return 0;
+  for (const [max, fee, maxValue] of CTZ_US) if (n <= max && (!maxValue || value <= maxValue)) return fee;
+  return CTZ_US[CTZ_US.length - 1][1] * Math.ceil(n / 4994);
+}
+const ctz = c => (c.ct && c.ct.z) || null;  // cheapest CardTrader Zero copy, card only
+
+// side[i]: 'T' = buy on TCGplayer, 'C' = buy on CardTrader Zero.
+function basketCost(items, side, pick) {
+  let tc = 0, cc = 0, cn = 0; const fee = new Map();
+  items.forEach((it, i) => {
+    if (side[i] === 'C') { cn++; cc += ctz(it.c); return; }
+    const o = pick[i]; tc += o.price;
+    fee.set(o.sellerKey, Math.max(fee.get(o.sellerKey) || 0, o.ship));
+  });
+  let ts = 0; fee.forEach(v => { ts += v; });
+  const cs = ctZeroShip(cn, cc);
+  return {tcg: {n: items.length - cn, cards: tc, ship: ts, sellers: fee.size},
+          ct: {n: cn, cards: cc, ship: cs}, total: tc + ts + cc + cs};
+}
+function retunePicks(items, side) {
+  const idx = []; side.forEach((s, i) => { if (s === 'T') idx.push(i); });
+  const r = optimizeBasket(idx.map(i => ({offers: items[i].opts.map(l => ({seller: l.sellerKey, price: l.price, ship: l.ship}))})));
+  const pick = items.map(it => it.pick);
+  idx.forEach((i, k) => { pick[i] = items[i].opts[r.pick[k]] || items[i].c.buy; });
+  return pick;
+}
+// Local search over which store each card comes from. Exact totals each step.
+function mixBasket(items, start) {
+  let side = start.slice(), pick = retunePicks(items, side), best = basketCost(items, side, pick).total;
+  const cheapestAlone = it => it.opts.reduce((a, b) => (b.price + b.ship < a.price + a.ship ? b : a), it.opts[0] || it.c.buy);
+  for (let round = 0; round < 30; round++) {
+    let improved = false;
+    // move single cards across stores
+    for (let i = 0; i < items.length; i++) {
+      if (!ctz(items[i].c)) continue;
+      const old = side[i], oldPick = pick[i];
+      side[i] = old === 'C' ? 'T' : 'C';
+      if (side[i] === 'T') {  // prefer a seller already in the basket
+        const open = new Set(items.map((it, j) => side[j] === 'T' && j !== i ? pick[j].sellerKey : null));
+        pick[i] = items[i].opts.filter(l => open.has(l.sellerKey)).sort((a, b) => a.price - b.price)[0] || cheapestAlone(items[i]);
+      }
+      const t = basketCost(items, side, pick).total;
+      if (t < best - 0.004) { best = t; improved = true; } else { side[i] = old; pick[i] = oldPick; }
+    }
+    // move a whole TCGplayer seller to CardTrader Zero (saves that seller's fee)
+    const bySeller = new Map();
+    items.forEach((it, i) => { if (side[i] === 'T' && ctz(it.c)) { const k = pick[i].sellerKey; if (!bySeller.has(k)) bySeller.set(k, []); bySeller.get(k).push(i); } });
+    for (const ix of bySeller.values()) {
+      ix.forEach(i => { side[i] = 'C'; });
+      const t = basketCost(items, side, pick).total;
+      if (t < best - 0.004) { best = t; improved = true; } else ix.forEach(i => { side[i] = 'T'; });
+    }
+    const p2 = retunePicks(items, side), t2 = basketCost(items, side, p2).total;
+    if (t2 < best - 0.004) { best = t2; pick = p2; improved = true; }
+    if (!improved) break;
+  }
+  return {side, pick, cost: basketCost(items, side, pick)};
+}
+function comparePlans(items) {
+  const allT = items.map(() => 'T');
+  const tcgOnly = {side: allT, pick: items.map(it => it.pick), cost: basketCost(items, allT, items.map(it => it.pick))};
+  const ctSide = items.map(it => (ctz(it.c) ? 'C' : 'T'));
+  const ctPick = retunePicks(items, ctSide);
+  const ctMost = {side: ctSide, pick: ctPick, cost: basketCost(items, ctSide, ctPick)};
+  const cheaperAlone = items.map(it => (ctz(it.c) && ctz(it.c) < it.pick.price + it.pick.ship ? 'C' : 'T'));
+  const mixes = [mixBasket(items, allT), mixBasket(items, ctSide), mixBasket(items, cheaperAlone)];
+  const mix = mixes.reduce((a, b) => (b.cost.total < a.cost.total ? b : a));
+  return {tcgOnly, ctMost, mix};
+}
 // TCGplayer's own Cart Optimizer skips Pokemon Japan, and Mass Entry picks its
 // own sellers. So the plan goes to TCGplayer in the link's #hash, and a bookmark
 // ("Fill TCGplayer cart") run on tcgplayer.com adds each exact copy through the
@@ -610,19 +689,43 @@ function fillCart(items) {
 function buyDialog() {
   const cards = CARDS.filter(c => inScope(c) && !owned.has(c.id));
   const priced = cards.filter(c => c.buy);
+  const ctOnly = cards.filter(c => !c.buy && ctz(c));  // no TCGplayer copy, but CardTrader has one
   const d = $('buyDlg');
   const ext = document.documentElement.dataset.jpaExt;
-  let items = null;
+  let fillItems = null, ctCards = [];
   if (!priced.length) {
     d.innerHTML = `<div class="bd"><button class="x" aria-label="Close">×</button><h3>Nothing to buy</h3><p class="sm">No missing cards with a price in this view.</p></div>`;
   } else {
     const cheap = planCost(priced.map(c => ({pick: c.buy})));
-    items = bestPlan(priced);
+    const items = bestPlan(priced);
     const best = planCost(items);
+    // Whole-basket comparison with CardTrader Zero, when the data has it.
+    const P = priced.some(c => ctz(c)) ? comparePlans(items) : null;
+    fillItems = P ? items.map((it, i) => ({...it, pick: P.mix.pick[i]})).filter((it, i) => P.mix.side[i] === 'T') : items;
+    ctCards = P ? items.filter((it, i) => P.mix.side[i] === 'C').map(it => it.c) : [];
+    const fillCost = planCost(fillItems);
     const by = new Map();
-    items.forEach(it => { const k = it.pick.sellerKey; if (!by.has(k)) by.set(k, {name: it.pick.seller, n: 0, sum: 0, ship: 0}); const s = by.get(k); s.n++; s.sum += it.pick.price; s.ship = Math.max(s.ship, it.pick.ship); });
+    fillItems.forEach(it => { const k = it.pick.sellerKey; if (!by.has(k)) by.set(k, {name: it.pick.seller, n: 0, sum: 0, ship: 0}); const s = by.get(k); s.n++; s.sum += it.pick.price; s.ship = Math.max(s.ship, it.pick.ship); });
     const sellers = [...by.values()].sort((a, b) => b.n - a.n || b.sum - a.sum);
     const row = (label, p, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${money(p.cards)}</td><td>${money(p.ship)}</td><td>${p.sellers}</td><td><b>${money(p.total)}</b></td></tr>`;
+    const part = (x, what) => (x.n ? `${money(x.cards + x.ship)}<span class="pn"> ${x.n} cards · ${what}</span>` : '—');
+    const srow = (label, p, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${part(p.cost.tcg, p.cost.tcg.sellers + ' sellers')}</td>
+      <td>${part(p.cost.ct, '1 box')}</td><td><b>${money(p.cost.total)}</b></td></tr>`;
+    const storeHtml = P ? (() => {
+      const save = P.tcgOnly.cost.total - P.mix.cost.total, ct = P.mix.cost.ct;
+      return `<table class="num cmp"><tr><th>Plan</th><th>TCGplayer</th><th>CardTrader Zero</th><th>Total</th></tr>
+          ${srow('TCGplayer only', P.tcgOnly)}${srow('CardTrader first', P.ctMost)}${srow('Best mix', P.mix, 'best')}</table>
+        ${ctOnly.length ? `<p class="sm">Not on TCGplayer now: ${ctOnly.length} card${ctOnly.length === 1 ? '' : 's'}, ${money(ctOnly.reduce((s, c) => s + ctz(c), 0))} on CardTrader (${ctOnly.slice(0, 3).map(c => esc(c.name + ' ' + c.num)).join(', ')}${ctOnly.length > 3 ? '…' : ''}). Not in the totals.</p>` : ''}
+        <p class="sm">${save > 0.5 ? `Best mix saves ${money(save)} over TCGplayer only.` : 'TCGplayer only is the cheapest.'}
+          Totals include shipping. CardTrader Zero ships all its cards in one box from Italy${ct.n ? `: ${money(ct.ship)} for ${ct.n} cards` : ''}.
+          US import fees may apply and are not included.</p>
+        ${ct.n ? `<details><summary>Cards for CardTrader (${ct.n}, ${money(ct.cards)})</summary>
+          <table class="num">${ctCards.map(c => `<tr><td>${esc(c.name)} ${esc(c.num)}</td><td>${esc(c.set.replace(/:.*/, ''))}</td><td>${money(ctz(c))}</td><td><a href="${c.ct.url}" target="_blank" rel="noopener">Open</a></td></tr>`).join('')}</table>
+          <div class="row"><button type="button" id="ctCopy">Copy list</button></div></details>` : ''}`;
+    })() : `<table class="num"><tr><th>Plan</th><th>Cards</th><th>Shipping</th><th>Sellers</th><th>Total</th></tr>
+        ${row('Cheapest copies', cheap)}${row('Lowest total', best, 'best')}</table>
+      <p class="sm">Shipping is one fee per seller. Sales tax not included.</p>`;
+    const n = fillItems.length;
     const bookmark = `<ol class="steps">
         <li>Once: drag <a class="bm" href="${BOOKMARKLET}" title="Drag me to your bookmarks bar">Fill TCGplayer cart</a> to your bookmarks bar.</li>
         <li>Click <b>Open TCGplayer cart</b>.</li>
@@ -631,14 +734,14 @@ function buyDialog() {
         <li>Check out on TCGplayer.</li>
       </ol>
       <p class="sm">The TCGplayer total can differ a little. Prices move, and some sellers ship free over a set amount. If a copy has sold, the bookmark adds the next cheapest one.</p>
-      <div class="row"><a class="primary" href="${cartUrl(items, best.total)}" target="_blank" rel="noopener">Open TCGplayer cart</a></div>`;
-    const fill = ext ? `<h4>Fill your TCGplayer cart</h4>
+      <div class="row"><a class="primary" href="${n ? cartUrl(fillItems, fillCost.total) : '#'}" target="_blank" rel="noopener">Open TCGplayer cart</a></div>`;
+    const fill = !n ? '' : ext ? `<h4>Fill your TCGplayer cart (${n} cards)</h4>
       <label class="ck"><input type="checkbox" id="fOpt" checked> Find the cheapest sellers with live prices</label>
       <label class="ck"><input type="checkbox" id="fRep" checked> Replace what is in my cart</label>
       <div class="row"><button class="primary" id="fillBtn" type="button">Fill my TCGplayer cart</button></div>
       <div id="fillOut" class="fillout" aria-live="polite"></div>`
-      : `<h4>One-time setup</h4>
-      <p class="sm">Add the japartalbum cart extension to Chrome. Then one click fills your cart.</p>
+      : `<h4>Fill your TCGplayer cart (${n} cards)</h4>
+      <p class="sm">One-time setup: add the japartalbum cart extension to Chrome.</p>
       <ol class="steps">
         <li><a href="${EXT_ZIP}">Download the extension</a>, then open the zip.</li>
         <li>Go to <b>chrome://extensions</b> and turn on <b>Developer mode</b>.</li>
@@ -649,19 +752,23 @@ function buyDialog() {
     d.innerHTML = `<div class="bd"><button class="x" aria-label="Close">×</button>
       <h3>Buy ${priced.length} card${priced.length === 1 ? '' : 's'}</h3>
       <p class="sm">Missing cards in this view${cards.length > priced.length ? `. ${cards.length - priced.length} without a listing left out` : ''}.</p>
-      <table class="num"><tr><th>Plan</th><th>Cards</th><th>Shipping</th><th>Sellers</th><th>Total</th></tr>
-        ${row('Cheapest copies', cheap)}${row('Lowest total', best, 'best')}</table>
-      <p class="sm">Shipping is one fee per seller. Sales tax not included.</p>
-      <details><summary>Sellers in the lowest-total plan (${sellers.length})</summary>
+      ${storeHtml}
+      ${n ? `<details><summary>TCGplayer sellers (${sellers.length}, ${money(fillCost.total)})</summary>
         <table class="num">${sellers.map(s => `<tr><td>${esc(s.name)}</td><td>${s.n} card${s.n === 1 ? '' : 's'}</td><td>${money(s.sum)}</td><td>${s.ship ? money(s.ship) : 'Free'}</td></tr>`).join('')}</table>
-      </details>
+      </details>` : ''}
       ${fill}
     </div>`;
   }
   d.querySelector('.x').onclick = () => d.close();
-  if (ext && items) $('fillBtn').onclick = () => fillCart(items);
+  if (ext && fillItems && fillItems.length) $('fillBtn').onclick = () => fillCart(fillItems);
+  const cp = d.querySelector('#ctCopy');
+  if (cp) cp.onclick = async () => {
+    const text = ctCards.map(c => `1 ${c.name} ${c.num} ${c.set.replace(/^[^:]*:\s*/, '')}`).join('\n');
+    try { await navigator.clipboard.writeText(text); cp.textContent = 'Copied'; } catch { cp.textContent = 'Copy failed'; }
+  };
   d.showModal();
 }
+
 $('buyBtn').onclick = buyDialog;
 $('buyDlg').addEventListener('click', e => { if (e.target === $('buyDlg')) $('buyDlg').close(); });
 
@@ -680,6 +787,7 @@ function applyParams() {
   if (p.get('max')) { S.pmax = +p.get('max'); $('pmax').value = S.pmax; }
   if (p.get('min')) { S.pmin = +p.get('min'); $('pmin').value = S.pmin; }
   if (p.get('trend')) setSeg('trendSeg', p.get('trend'));
+  if (p.get('q')) { $('q').value = p.get('q'); S.q = p.get('q').trim().toLowerCase(); }
   return +p.get('card') || null;
 }
 async function boot() {

@@ -1,7 +1,10 @@
 """Pull every Japanese Special Art Rare and Art Rare card from TCGplayer search,
 with the cheapest Near Mint / Lightly Played Japanese listings for each card.
+Also pulls Character Super Rare, Character Rare, Ultra Rare (gold cards), and
+Super Rare and Hyper Rare (where the Sword & Shield alt arts are filed).
 
-Writes data/raw_sar.json and data/raw_ar.json. Exits non-zero on any failure,
+Writes data/raw_sar.json, raw_ar.json, raw_csr.json, raw_chr.json, raw_ur.json,
+raw_sr.json and raw_hr.json. Exits non-zero on any failure,
 so the daily job keeps yesterday's prices instead of publishing a broken file.
 """
 import json, time, subprocess, pathlib, datetime
@@ -90,3 +93,10 @@ if __name__ == "__main__":
     # Sword & Shield era: the trainer-and-Pokemon art cards (CSR and CHR).
     save("raw_csr.json", *pull("Character Super Rare"))
     save("raw_chr.json", *pull("Character Rare"))
+    # Gold cards: TCGplayer files them as Ultra Rare.
+    save("raw_ur.json", *pull("Ultra Rare"))
+    # Sword & Shield alt arts have no rarity of their own: TCGplayer files V alt arts
+    # as Super Rare and VMAX alt arts as Hyper Rare, next to the regular full arts
+    # and rainbows. build.py picks the alt arts out of these two pulls.
+    save("raw_sr.json", *pull("Super Rare"))
+    save("raw_hr.json", *pull("Hyper Rare"))

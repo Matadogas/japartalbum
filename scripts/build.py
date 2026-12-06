@@ -1,9 +1,9 @@
-"""Turn data/raw_sar.json and data/raw_ar.json into site/cards.json for the album.
+"""Turn the TCGplayer pulls in data/raw_*.json into site/cards.json for the album.
 
 Fails (non-zero exit) when the pull looks broken, so a bad day never
 replaces good prices.
 """
-import json, os, pathlib, collections, sys
+import json, os, pathlib, collections, re, sys
 
 import history
 
@@ -11,18 +11,69 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA, SITE = ROOT / "data", ROOT / "site"
 SUSPECT = 0.40      # a listing under 40% of market price is treated as a likely mislisting
 MIN_PRICED = 0.95
-# (code, TCGplayer rarity, raw file, fewest Pokemon cards a healthy pull has).
+# (code, name, raw file or files, fewest Pokemon cards a healthy pull has).
 # Counts on 2026-12-05: SAR 198, AR 582; they only grow as new sets come out.
+# UR is TCGplayer's Ultra Rare (the gold cards). SA is picked out of Super Rare
+# and Hyper Rare by alt_arts().
 RARITIES = [
     ("SAR", "Special Art Rare", "raw_sar.json", 180),
     ("AR", "Art Rare", "raw_ar.json", 550),
     ("CSR", "Character Super Rare", "raw_csr.json", 40),
     ("CHR", "Character Rare", "raw_chr.json", 50),
+    ("UR", "Gold Ultra Rare", "raw_ur.json", 128),            # 142 on 2026-12-06
+    ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json"), 57),  # 63 on 2026-12-06
 ]
+# Many old gold cards and some alt arts have no Near Mint or Lightly Played Japanese
+# listing at all, so these groups get their own lower bar instead of MIN_PRICED
+# (priced on 2026-12-06: UR 94 of 142, SA 50 of 63).
+MIN_PRICED_GROUP = {"UR": 0.60, "SA": 0.70}
+SWSH_SET = re.compile(r"^S\d")   # S1a ... S12a, S6a, S7R, S8b; not SV, SM or S-P promos
 
 
 def is_trainer(p):
-    return any(t.startswith("Trainer") or t == "Energy" for t in (p["customAttributes"].get("cardType") or []))
+    """Trainer and Energy cards. TCGplayer types Energy as 'Basic Energy', 'Special Energy'
+    and once just 'Special'; these only show up in the gold (UR) and Super Rare pulls."""
+    return any(t.startswith("Trainer") or t.endswith("Energy") or t == "Special"
+               for t in (p["customAttributes"].get("cardType") or []))
+
+
+def num_of(p):
+    """'110/098' -> 110 (the collector number before the slash)."""
+    m = re.match(r"\d+", (p["customAttributes"].get("number") or p["productName"].partition(" - ")[2]).strip())
+    return int(m.group()) if m else None
+
+
+def alt_groups(products):
+    """Sword & Shield Pokemon cards grouped by (set, rarity, name before ' - ')."""
+    groups = collections.defaultdict(list)
+    for p in products:
+        if SWSH_SET.match(p.get("setCode") or "") and not is_trainer(p):
+            groups[(p["setCode"], p["rarityName"], p["productName"].partition(" - ")[0].strip())].append(p)
+    return groups
+
+
+def alt_arts(products):
+    """Sword & Shield alt arts. They share a name, set and rarity with the regular
+    full art (or the rainbow VMAX) and carry the higher number, e.g. Lugia V
+    109/098 is the regular card and 110/098 the alt art. Keep every card of a
+    same-name group except the lowest number."""
+    keep = []
+    for group in alt_groups(products).values():
+        if len(group) >= 2 and all(num_of(p) is not None for p in group):
+            keep += sorted(group, key=num_of)[1:]
+    return keep
+
+
+def load_group(code, path):
+    """(Pokemon cards, trainer cards left out, fetch stamps) for one RARITIES entry."""
+    raws = [json.loads((DATA / f).read_text()) for f in ((path,) if isinstance(path, str) else path)]
+    products = [p for r in raws for p in r["products"]]
+    if code == "SA":
+        picked, trainers = alt_arts(products), 0
+    else:
+        picked = [p for p in products if not is_trainer(p)]
+        trainers = len(products) - len(picked)
+    return [card(p, code) for p in picked], trainers, [r["fetched"] for r in raws]
 
 
 def card(p, rarity):
@@ -64,15 +115,26 @@ def totals(cards):
 if __name__ == "__main__":
     groups, problems, stamps, trainers = {}, [], [], {}
     for code, name, path, floor in RARITIES:
-        raw = json.loads((DATA / path).read_text())
-        stamps.append(raw["fetched"])
-        groups[code] = [card(p, code) for p in raw["products"] if not is_trainer(p)]
-        trainers[code] = len(raw["products"]) - len(groups[code])
+        groups[code], trainers[code], st = load_group(code, path)
+        stamps += st
         if len(groups[code]) < floor:
             problems.append("only %d %s cards (expected %d+)" % (len(groups[code]), name, floor))
+    # Alt arts are picked by a rule, so list them for a human to check.
+    sa_files = next(path for code, _, path, _ in RARITIES if code == "SA")
+    sa_raw = [p for f in sa_files for p in json.loads((DATA / f).read_text())["products"]]
+    for key, group in sorted(alt_groups(sa_raw).items()):
+        if len(group) >= 3:
+            print("alt art group of %d:" % len(group), " / ".join(key),
+                  [p["customAttributes"].get("number") for p in sorted(group, key=lambda p: num_of(p) or 0)])
+    for c in sorted(groups["SA"], key=lambda c: (c["date"], c["code"], c["num"])):
+        print("alt art:", c["code"], c["num"], c["name"], c["market"])
     cards = sorted((c for g in groups.values() for c in g), key=lambda c: (c["date"], c["set"], c["num"]))
-    if sum(1 for c in cards if c["buy"]) < MIN_PRICED * len(cards):
+    core = [c for c in cards if c["rarity"] not in MIN_PRICED_GROUP]
+    if sum(1 for c in core if c["buy"]) < MIN_PRICED * len(core):
         problems.append("too few cards have a price")
+    for code, share in MIN_PRICED_GROUP.items():
+        if sum(1 for c in groups[code] if c["buy"]) < share * len(groups[code]):
+            problems.append("too few %s cards have a price" % code)
     if problems:
         sys.exit("Not publishing: " + "; ".join(problems))
 
@@ -90,9 +152,14 @@ if __name__ == "__main__":
         for c in cards:
             e = ct["cards"].get(str(c["id"]))
             b = (e or {}).get("best") or {}
+            z = ((e or {}).get("zero") or [{}])[0]
+            # A card matched on CardTrader with no Japanese copy for sale gets no ct, as the site
+            # reads c.ct as "has a CardTrader price" (some gold cards and alt arts have none).
             c["ct"] = {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
                        "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"],
-                       "url": e["url"]} if e else None
+                       "url": e["url"],
+                       # cheapest CardTrader Zero copy and how many there are, for a Zero basket
+                       "z": z.get("price_usd"), "zn": e.get("n_zero")} if b else None
         meta["ct"] = {"fetched": ct["meta"]["fetched"], "fx": ct["meta"]["fx"], "matched": ct["meta"]["matched"]}
     # Price history: yesterday's file (from the data branch in CI), plus the
     # one-time TCGplayer sales backfill when it is present, plus today.
@@ -114,6 +181,8 @@ if __name__ == "__main__":
     SITE.mkdir(exist_ok=True)
     (SITE / "cards.json").write_text(json.dumps({"meta": meta, "cards": cards}, separators=(",", ":")))
     (SITE / "history.json").write_text(json.dumps(hist, separators=(",", ":")))
+    for code, t in meta["totals"].items():
+        print(code, "%d cards, %d priced, total $%.2f" % (t["cards"], t["priced"], t["total"]))
     print(json.dumps(meta["totals"]["ALL"]), "fetched", meta["fetched"])
     print("history:", meta["history"])
     for c in lows[:10]:
