@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp site/*.html site/*.js site/*.css site/cards.json site/history.json "$RUNNER_TEMP/pub/"
+          cp site/*.html site/*.js site/*.css site/*.json site/*.zip "$RUNNER_TEMP/pub/"
           touch "$RUNNER_TEMP/pub/.nojekyll"
           cd "$RUNNER_TEMP/pub"
           git add -A
