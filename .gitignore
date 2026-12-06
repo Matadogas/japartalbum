@@ -1,3 +1,4 @@
 # Raw TCGplayer pulls (large, rebuilt every run)
 data/
 .DS_Store
+notes/
