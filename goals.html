@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Daily prices. Empty = use the files next to this page. -->
+<meta name="data-url" content="https://raw.githubusercontent.com/Matadogas/japartalbum/data/cards.json">
+<!-- Goals: goals.json, pc-history.json and vintage.json; owned list goals-owned-v1, plus the vintage binder's. -->
+<meta name="binder" content="goals">
+<title>Collection goals · japartalbum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav wrap" aria-label="Main">
+  <a class="brand" href="./">japartalbum</a>
+  <a href="./">Home</a>
+  <a href="album.html">Album</a>
+  <a href="pokedex.html">Pokédex</a>
+  <a href="vintage.html">Vintage</a>
+  <a href="goals.html" aria-current="page">Goals</a>
+</nav>
+<header class="top wrap">
+  <div><h1>Collection goals</h1>
+  <p class="lede" id="lede"></p></div>
+  <div class="tools">
+    <button class="btn" id="exp">Export</button>
+    <button class="btn" id="imp">Import</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+</header>
+<div class="wrap"><div class="tabs" role="tablist" id="tabs" aria-label="Goals">
+  <button role="tab" data-tab="all" aria-selected="true">All collections</button>
+  <button role="tab" data-tab="sets" aria-selected="false">Vintage sets</button>
+  <button role="tab" data-tab="rare" aria-selected="false">Rare collections</button>
+  <button role="tab" data-tab="promos" aria-selected="false">Japanese art and promos</button>
+  <button role="tab" data-tab="personal" aria-selected="false">Personal</button>
+  <button role="tab" data-tab="packs" aria-selected="false">Sealed packs</button>
+</div></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="k" id="scopeK">Collected</div><div class="v num" id="sOwned"></div><div class="prog"><i id="sProg"></i></div></div>
+      <div class="stat big"><div class="k">Budget to finish</div><div class="v num" id="sBudget"></div><div class="s num" id="sBudgetSub"></div></div>
+      <div class="stat"><div class="k">Priority list</div><div class="v num" id="sStar"></div><div class="s num" id="sStarSub"></div></div>
+      <div class="stat"><div class="k">Collection value</div><div class="v num" id="sValue"></div><div class="s">Guide price of owned</div></div>
+    </div>
+    <div class="controls">
+      <button class="btn tog" id="starOnly" type="button" aria-pressed="false" title="Show only your priority list">★ Starred</button>
+      <button class="btn tog" id="changes" type="button" aria-pressed="false" title="Show each 30-day price change and colour moves of 10% or more">Price changes</button>
+      <div class="seg" id="show" role="group" aria-label="Show">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="missing" aria-pressed="false">Missing</button>
+        <button data-v="owned" aria-pressed="false">Owned</button>
+      </div>
+      <select id="sort" aria-label="Sort">
+        <option value="list">Checklist order</option>
+        <option value="priceDesc">Price: high to low</option>
+        <option value="priceAsc">Price: low to high</option>
+        <option value="move">Biggest change (30 days)</option>
+        <option value="drop">Falling most (30 days)</option>
+        <option value="rise">Rising most (30 days)</option>
+      </select>
+      <input type="search" id="q" placeholder="Search cards" aria-label="Search cards">
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main"><div class="empty">Loading prices…</div></main>
+<div class="wrap"><ul class="notes" id="notes"></ul></div>
+
+<dialog id="dlg"></dialog>
+
+<script src="common.js"></script>
+<script src="goals.js"></script>
+</body>
+</html>

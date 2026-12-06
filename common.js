@@ -6,8 +6,20 @@ const FILES = VINTAGE ? {cards: 'vintage.json', history: 'vintage-history.json'}
 const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare',
   UR: 'Gold Ultra Rare', SA: 'Alt Art (Sword & Shield)',
   EX: 'Pokémon-ex', STAR: 'Gold Star', LVX: 'LV.X', CRYSTAL: 'Crystal', WCD: 'World Championship Deck'};
-const KEY = VINTAGE ? 'vintage-binder-owned-v1' : 'jp-art-album-owned-v1';
-let owned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+// Each binder keeps its own owned list in this browser. The goals pages read all three.
+const OWN_KEYS = {jp: 'jp-art-album-owned-v1', vintage: 'vintage-binder-owned-v1', goals: 'goals-owned-v1'};
+const KEY = OWN_KEYS[BINDER] || OWN_KEYS.jp;
+const readSet = k => new Set(JSON.parse(localStorage.getItem(k) || '[]'));
+let owned = readSet(KEY);
+// Priority list: starred cards, shared by the vintage binder and the goals pages.
+// Keys: "v:<vintage card id>" and "g:<goal row key>".
+const PKEY = 'priority-v1';
+let starred = readSet(PKEY);
+const saveStars = () => localStorage.setItem(PKEY, JSON.stringify([...starred]));
+function toggleStar(k) { starred.has(k) ? starred.delete(k) : starred.add(k); saveStars(); }
+const starBtn = (k, label) => `<button class="star" data-star="${esc(k)}" aria-pressed="${starred.has(k)}" title="${starred.has(k) ? 'Remove from' : 'Add to'} priority list" aria-label="${starred.has(k) ? 'Starred' : 'Star'}: ${esc(label)}">${starred.has(k) ? '★' : '☆'}</button>`;
+// A price change worth a colour: 10% or more either way.
+const BIG_MOVE = 10;
 const $ = id => document.getElementById(id);
 const money = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const money0 = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -58,6 +70,25 @@ let HIST_P = null;
 function loadHistory() {
   HIST_P ||= getData(FILES.history).catch(() => null);
   return HIST_P;
+}
+
+// PriceCharting history: one point a month from PriceCharting, plus one a day from the daily job.
+let PC_P = null;
+function loadPcHistory() {
+  PC_P ||= getData('pc-history.json').catch(() => null);
+  return PC_P;
+}
+// keys: which monthly series to draw ('u' Ungraded, 'g7' Grade 7, 'g9' Grade 9, 'p10' PSA 10).
+function pcChart(h, k, keys = ['u']) {
+  const it = h && h.items && h.items[k];
+  const NAME = {u: 'Ungraded', g7: 'Grade 7', g9: 'Grade 9', p10: 'PSA 10'};
+  const COLOR = {u: 'var(--ar)', g7: 'var(--chr)', g9: 'var(--sar)', p10: 'var(--csr)'};
+  const series = keys.map(key => ({label: NAME[key] + ' (monthly)', short: NAME[key], color: COLOR[key],
+    points: ((it && it[key]) || []).map(([m, v]) => [m + '-15', v])}));
+  const days = (h && h.days) || [], d = (h && h.d && h.d[k]) || [];
+  series.push({label: 'Ungraded (daily)', short: 'Today', color: 'var(--ok)',
+    points: d.map((v, i) => (v == null ? null : [days[i], v])).filter(Boolean)});
+  return lineChart(series, {fmt: v => v < 20 ? money(v) : money0(v)});
 }
 
 function stampText(iso) {
