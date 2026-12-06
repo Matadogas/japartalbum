@@ -1,5 +1,6 @@
 // Shared by the home page and the album.
-const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare'};
+const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare',
+  UR: 'Gold Ultra Rare', SA: 'Alt Art (Sword & Shield)'};
 const KEY = 'jp-art-album-owned-v1';
 let owned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const $ = id => document.getElementById(id);

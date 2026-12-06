@@ -3,6 +3,7 @@
   --text:#ecebe7; --muted:#969cab; --dim:#6b7180;
   --sar:#f2c45c; --sar-bg:rgba(242,196,92,.12); --ar:#71c6ea; --ar-bg:rgba(113,198,234,.12);
   --csr:#f593c9; --csr-bg:rgba(245,147,201,.12); --chr:#b4a2ff; --chr-bg:rgba(180,162,255,.13);
+  --ur:#f0a020; --ur-bg:rgba(240,160,32,.15); --sa:#c3e25a; --sa-bg:rgba(195,226,90,.12);
   --ok:#5fd896; --ok-bg:rgba(95,216,150,.14); --warn:#f08a6c;
   --r:10px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -37,6 +38,8 @@ h1{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:700}
 .seg button[data-v=AR][aria-pressed=true]{background:var(--ar-bg);color:var(--ar)}
 .seg button[data-v=CSR][aria-pressed=true]{background:var(--csr-bg);color:var(--csr)}
 .seg button[data-v=CHR][aria-pressed=true]{background:var(--chr-bg);color:var(--chr)}
+.seg button[data-v=UR][aria-pressed=true]{background:var(--ur-bg);color:var(--ur)}
+.seg button[data-v=SA][aria-pressed=true]{background:var(--sa-bg);color:var(--sa)}
 select{max-width:240px}
 select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;outline:none}
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--ar);outline-offset:1px}
@@ -80,6 +83,8 @@ section.set{margin:26px 0 8px}
 .r-AR .rb{background:var(--ar-bg);color:var(--ar)}
 .r-CSR .rb{background:var(--csr-bg);color:var(--csr)}
 .r-CHR .rb{background:var(--chr-bg);color:var(--chr)}
+.r-UR .rb{background:var(--ur-bg);color:var(--ur)}
+.r-SA .rb{background:var(--sa-bg);color:var(--sa)}
 .px{display:flex;align-items:baseline;gap:6px;margin-top:2px}
 .px b{font-size:16px}
 .cond{font-size:11px;color:var(--muted)}
@@ -197,6 +202,9 @@ details.filters[open] > summary{color:var(--text);border-color:var(--line2)}
 .bd .sm{color:var(--muted);margin:4px 0 12px}
 .bd .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
 .bd tr.best td{color:var(--ok)}
+.bd .cmp td,.bd .cmp th{white-space:normal;vertical-align:top}
+.bd .cmp .pn{display:block;font-size:11px;color:var(--dim);font-weight:400}
+.bd .cmp tr.best .pn{color:var(--ok);opacity:.75}
 .bd details{margin:8px 0;color:var(--muted)}
 .bd details table{margin-top:6px;font-size:13px}
 .bd summary{cursor:pointer}
@@ -267,4 +275,58 @@ details.filters[open] > summary{color:var(--text);border-color:var(--line2)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
+}
+
+/* pokedex */
+.stats.dstats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prog i.ph{background:linear-gradient(90deg,var(--ar),#a9e0f5)}
+.seg.gens button{padding:6px 11px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.dt{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%;padding:6px 6px 8px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;color:inherit;transition:border-color .2s}
+.dt:hover{border-color:var(--line2)}
+.dt.own{border-color:rgba(95,216,150,.45)}
+.dt.none{background:transparent;border-style:dashed;cursor:default}
+.dslot{position:relative;display:block;aspect-ratio:63/88;border-radius:7px;background:var(--pocket);overflow:hidden;margin-bottom:4px}
+.dslot img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .25s}
+.dt.miss .dslot img{filter:grayscale(.85) brightness(.72)}
+.dt.miss:hover .dslot img{filter:grayscale(.25) brightness(.9)}
+.dt.none .dslot{background:rgba(27,30,38,.45)}
+.dt .check{width:20px;height:20px;top:5px;right:5px;font-size:11px}
+.dt:not(.own) .check{display:none}
+.dcount{position:absolute;top:5px;left:5px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:700;background:rgba(13,14,18,.78);color:var(--text);border:1px solid var(--line2)}
+.dn{display:block;font-size:11px;color:var(--dim)}
+.dname{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt.none .dname{color:var(--dim);font-weight:500}
+.dt.miss .dname{color:var(--muted)}
+.dbar{position:relative;display:inline-block;width:110px;height:6px;border-radius:6px;background:var(--pocket);overflow:hidden}
+.dbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.dbar i.h{background:var(--ar);opacity:.55}
+.dbar i.o{background:var(--ok)}
+.dd{position:relative;padding:22px}
+.dd h3{margin:0;font-size:20px;padding-right:28px}
+.dd h3 .num{color:var(--dim);font-weight:600}
+.dd .sm{color:var(--muted);margin:4px 0 14px}
+.dd .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.dlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:min(70vh,640px);overflow:auto}
+.drow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pocket);border:1px solid var(--line);border-radius:10px;padding:8px}
+.drow.own{border-color:rgba(95,216,150,.45)}
+.drow img{width:64px;aspect-ratio:63/88;object-fit:cover;border-radius:6px;display:block;background:var(--panel)}
+.di{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dp b{font-size:15px}
+:where(.dexdlg) .rb{background:var(--line);color:var(--muted)}
+.da{display:flex;flex-direction:column;gap:6px;width:116px}
+.da button,.da a{padding:7px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;font-size:13px;cursor:pointer}
+.da button:hover,.da a:hover{color:var(--text)}
+.da button[aria-pressed=true]{background:var(--ok-bg);border-color:rgba(95,216,150,.5);color:var(--ok)}
+@media (max-width:600px){
+  .stats.dstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stats.dstats .big{grid-column:1 / -1}
+  .seg.gens button{padding:6px 8px}
+  .dgrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+  .dex .sethead .right{margin-left:0;gap:10px;flex-wrap:wrap}
+  .dd{padding:18px 14px}
+  .drow{grid-template-columns:56px minmax(0,1fr)}
+  .drow img{width:56px}
+  .da{grid-column:1 / -1;flex-direction:row;width:auto}
+  .da button,.da a{flex:1}
 }
