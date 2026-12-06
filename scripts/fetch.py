@@ -93,8 +93,7 @@ if __name__ == "__main__":
     # Sword & Shield era: the trainer-and-Pokemon art cards (CSR and CHR).
     save("raw_csr.json", *pull("Character Super Rare"))
     save("raw_chr.json", *pull("Character Rare"))
-    # Gold cards: TCGplayer files them as Ultra Rare.
-    save("raw_ur.json", *pull("Ultra Rare"))
+    # Gold cards (Ultra Rare) are not pulled: they are not art cards.
     # Sword & Shield alt arts have no rarity of their own: TCGplayer files V alt arts
     # as Super Rare and VMAX alt arts as Hyper Rare, next to the regular full arts
     # and rainbows. build.py picks the alt arts out of these two pulls.
