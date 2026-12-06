@@ -3,7 +3,9 @@
 Fails (non-zero exit) when the pull looks broken, so a bad day never
 replaces good prices.
 """
-import json, pathlib, collections, sys
+import json, os, pathlib, collections, sys
+
+import history
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA, SITE = ROOT / "data", ROOT / "site"
@@ -26,8 +28,10 @@ def is_trainer(p):
 def card(p, rarity):
     a = p["customAttributes"]
     market = p.get("marketPrice")
+    # sku + sellerKey + price is what TCGplayer's cart needs to add this exact copy.
     listings = [{"price": l["price"], "ship": l["shippingPrice"], "cond": l["condition"],
-                 "seller": l["sellerName"], "sellerKey": l["sellerKey"], "qty": int(l["quantity"])}
+                 "seller": l["sellerName"], "sellerKey": l["sellerKey"], "qty": int(l["quantity"]),
+                 "sku": int(l["productConditionId"]), "direct": bool(l.get("directListing"))}
                 for l in p.get("listings", [])]
     # Only cards worth $10+ get the mislisting check; cheap cards really do sell for cents.
     valid = [l for l in listings if not market or market < 10 or l["price"] >= SUSPECT * market]
@@ -76,9 +80,30 @@ if __name__ == "__main__":
                          for code, name, _, _ in RARITIES],
             "sar_trainers": trainers["SAR"],
             "totals": dict({code: totals(g) for code, g in groups.items()}, ALL=totals(cards))}
+    # Price history: yesterday's file (from the data branch in CI), plus the
+    # one-time TCGplayer sales backfill when it is present, plus today.
+    prev = DATA / "history_prev.json"
+    hist = history.load(prev if prev.exists() else SITE / "history.json")
+    if (DATA / "backfill.json").exists():
+        history.merge_backfill(hist, json.loads((DATA / "backfill.json").read_text()))
+    today = meta["fetched"][:10]
+    history.add_day(hist, today, cards)
+    lows = history.derive(hist, cards)
+    meta["history"] = {"weeks": len(hist["weeks"]), "days": len(hist["days"]),
+                       "first_day": hist["days"][0], "first_week": (hist["weeks"] or [None])[0],
+                       "lows": len(lows)}
+    site_url = os.environ.get("SITE_URL", "https://matadogas.github.io/japartalbum/")
+    owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "Matadogas")
+    note = history.lows_markdown(lows, site_url, owner, today)
+    (DATA / "lows.md").write_text(note)
+
     SITE.mkdir(exist_ok=True)
     (SITE / "cards.json").write_text(json.dumps({"meta": meta, "cards": cards}, separators=(",", ":")))
+    (SITE / "history.json").write_text(json.dumps(hist, separators=(",", ":")))
     print(json.dumps(meta["totals"]["ALL"]), "fetched", meta["fetched"])
+    print("history:", meta["history"])
+    for c in lows[:10]:
+        print("new low:", c["name"], c["num"], c["set"], c["buy"]["price"], "old", c["newLow"])
     for c in cards:
         if c["skipped"]:
             print("skipped suspect:", c["name"], c["num"], c["set"], "market", c["market"],
