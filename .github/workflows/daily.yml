@@ -27,15 +27,17 @@ jobs:
         run: python3 scripts/build.py
 
       # The page reads prices from this branch, so Netlify never needs a new deploy.
+      # GitHub Pages also serves this branch as a full copy of the site.
       # One commit, replaced every day, keeps the repo small.
       - name: Publish to the data branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git worktree add --orphan -b data "$RUNNER_TEMP/pub"
-          cp site/cards.json "$RUNNER_TEMP/pub/cards.json"
+          cp site/cards.json site/index.html "$RUNNER_TEMP/pub/"
+          touch "$RUNNER_TEMP/pub/.nojekyll"
           cd "$RUNNER_TEMP/pub"
-          git add cards.json
+          git add cards.json index.html .nojekyll
           git commit -q -m "Prices $(date -u +%Y-%m-%d)"
           git push -f origin data
 
