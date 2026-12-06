@@ -9,6 +9,10 @@ on:
         description: "Post a test alert even if there are no new lows"
         type: boolean
         default: false
+      skip_alerts:
+        description: "Do not post new lows (for a second run on the same day)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # push the day's files to the data branch
@@ -88,6 +92,7 @@ jobs:
 
       # Each comment on the "New low prices" issue mentions you, so GitHub emails it.
       - name: Post new lows
+        if: ${{ !inputs.skip_alerts }}
         env:
           GH_TOKEN: ${{ github.token }}
           TEST_ALERT: ${{ inputs.test_alert }}
