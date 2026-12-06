@@ -22,7 +22,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -33,6 +33,7 @@ jobs:
           if git fetch -q --depth=1 origin data:refs/remotes/origin/data; then
             git worktree add -q -B data "$RUNNER_TEMP/pub" origin/data
             if [ -f "$RUNNER_TEMP/pub/history.json" ]; then cp "$RUNNER_TEMP/pub/history.json" data/history_prev.json; fi
+            if [ -f "$RUNNER_TEMP/pub/vintage-history.json" ]; then cp "$RUNNER_TEMP/pub/vintage-history.json" data/vintage_history_prev.json; fi
           else
             git worktree add -q --orphan -b data "$RUNNER_TEMP/pub"
           fi
@@ -53,12 +54,31 @@ jobs:
         env:
           SITE_URL: https://matadogas.github.io/japartalbum/
 
+      # The vintage binder (English ex, Gold Star, LV.X, Crystal, World Championship Decks).
+      # A bad day keeps yesterday's vintage files and never stops the Japanese album.
+      - name: Build vintage.json and vintage-history.json
+        id: vintage
+        run: python3 scripts/vintage.py
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          SITE_URL: https://matadogas.github.io/japartalbum/
+
       # GitHub Pages serves this branch. Netlify reads cards.json and history.json from it.
       - name: Publish to the data branch
+        env:
+          VINTAGE_OK: ${{ steps.vintage.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp site/*.html site/*.js site/*.css site/*.json site/*.zip "$RUNNER_TEMP/pub/"
+          cp site/*.html site/*.js site/*.css site/*.zip "$RUNNER_TEMP/pub/"
+          for f in site/*.json; do
+            case "$f" in
+              site/vintage*.json)   # stale copies from main only when the branch has none yet
+                if [ "$VINTAGE_OK" != success ] && [ -f "$RUNNER_TEMP/pub/${f#site/}" ]; then continue; fi ;;
+            esac
+            cp "$f" "$RUNNER_TEMP/pub/"
+          done
           touch "$RUNNER_TEMP/pub/.nojekyll"
           cd "$RUNNER_TEMP/pub"
           git add -A
@@ -74,13 +94,15 @@ jobs:
           if [ ! -s data/lows.md ] && [ "$TEST_ALERT" = "true" ]; then
             printf '@%s Test alert from the daily job. New lows will show up like this.\n' "$GITHUB_REPOSITORY_OWNER" > data/lows.md
           fi
-          if [ ! -s data/lows.md ]; then echo "No new lows today."; exit 0; fi
+          if [ ! -s data/lows.md ] && [ ! -s data/lows_vintage.md ]; then echo "No new lows today."; exit 0; fi
           n=$(gh issue list --state open --search 'in:title "New low prices"' --json number -q '.[0].number')
           if [ -z "$n" ]; then
             gh issue create --title "New low prices" --body "The daily job posts new low prices here every morning." > issue_url.txt
             n=$(grep -o '[0-9]*$' issue_url.txt)
           fi
-          gh issue comment "$n" --body-file data/lows.md
+          for f in data/lows.md data/lows_vintage.md; do   # Japanese album, then the vintage binder
+            if [ -s "$f" ]; then gh issue comment "$n" --body-file "$f"; fi
+          done
 
       # GitHub turns off schedules in public repos after 60 days with no activity.
       - name: Keep the daily schedule switched on

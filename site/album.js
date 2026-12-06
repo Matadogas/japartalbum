@@ -2,7 +2,7 @@
 let M, CARDS, byId;
 // sets: empty = every set. grades: grade of the cheapest copy. trend: any | low | fall | rise.
 // group: 'set' = a section per set, 'all' = one grid of every card.
-const GKEY = 'jp-art-album-group';
+const GKEY = VINTAGE ? 'vintage-binder-group' : 'jp-art-album-group';
 const KINDS = ['REG', 'EX', 'MEGA', 'V'];
 const KIND_NAME = {REG: 'Regular', EX: 'ex', MEGA: 'Mega ex', V: 'V'};
 // One type per card: "Mega Charizard X ex" counts as Mega.
@@ -13,7 +13,8 @@ function kindOf(name) {
   if (/ ex$/.test(n)) return 'EX';
   return 'REG';
 }
-const S = {rarity:'ALL', era:'ALL', kinds: new Set(KINDS), show:'all', sets: new Set(), sort:'album', basis:'buy', q:'',
+// The vintage binder reads like a binder: oldest set first.
+const S = {rarity:'ALL', era:'ALL', kinds: new Set(KINDS), show:'all', sets: new Set(), sort: VINTAGE ? 'albumOld' : 'album', basis:'buy', q:'',
            pmin: null, pmax: null, grades: new Set(['NM', 'LP']), trend: 'any',
            group: localStorage.getItem(GKEY) === 'all' ? 'all' : 'set', ctCheaper: false};
 const price = (c, basis = S.basis) => priceOf(c, basis);
@@ -26,8 +27,10 @@ const ctSaving = c => c.ct && c.buy ? c.buy.price - c.ct.price : null;
 const ctCheaper = c => ctSaving(c) > 0;
 const budget = (cards, basis = S.basis) => budgetOf(cards, basis);
 // Era from the TCGplayer set code: SV.. Scarlet & Violet, S1..S12a Sword & Shield,
-// SM.. Sun & Moon, M1..M7 and MB.. Mega.
-function eraKey(code) {
+// SM.. Sun & Moon, M1..M7 and MB.. Mega. Vintage cards carry their era (c.era).
+function eraKey(c) {
+  if (VINTAGE) return c.era;
+  const code = c.code;
   if (/^SV/i.test(code)) return 'SV';
   if (/^SM/i.test(code)) return 'SM';
   if (/^S\d/i.test(code)) return 'SWSH';
@@ -36,7 +39,7 @@ function eraKey(code) {
 }
 function inScope(c) {
   if (S.rarity !== 'ALL' && c.rarity !== S.rarity) return false;
-  if (S.era !== 'ALL' && eraKey(c.code) !== S.era) return false;
+  if (S.era !== 'ALL' && eraKey(c) !== S.era) return false;
   if (S.kinds.size < KINDS.length && !S.kinds.has(kindOf(c.name))) return false;
   if (S.sets.size && !S.sets.has(c.set)) return false;
   if (S.q && !(c.name + ' ' + c.num + ' ' + c.set).toLowerCase().includes(S.q)) return false;
@@ -65,19 +68,28 @@ function tile(c) {
   const cond = S.basis === 'buy' && c.buy ? COND[c.buy.cond] || c.buy.cond : '';
   return `<article class="tile r-${c.rarity}${own ? ' own' : ''}" data-id="${c.id}">
     <button class="pocket" aria-pressed="${own}" aria-label="${own ? 'Owned' : 'Missing'}: ${esc(c.name)} ${esc(c.num)}. Click to change.">
-      <img loading="lazy" decoding="async" src="${img(c.id, 200)}" srcset="${img(c.id, 200)} 1x, ${img(c.id, 400)} 2x" alt="">
+      <img loading="lazy" decoding="async" src="${pic(c, 200)}" srcset="${pic(c, 200)} 1x, ${pic(c, 400)} 2x" alt="">
       <span class="check">✓</span><span class="hint">${own ? 'Owned' : 'Mark owned'}</span>
     </button>
     <div class="meta">
       <div class="nm" title="${esc(c.name)}">${esc(c.name)}</div>
-      <div class="sub"><span class="rb">${c.rarity}</span><span class="num">${esc(c.num)}</span></div>
-      <div class="px num">${p != null ? `<b>${money(p)}</b>` : '<b class="flag">No listings</b>'}<span class="cond">${cond}</span>${c.skipped ? '<span class="cond flag" title="Cheaper listings far below market were skipped">*</span>' : ''}</div>
+      <div class="sub"><span class="rb">${RSHORT[c.rarity] || c.rarity}</span><span class="num">${esc(c.num)}</span></div>
+      <div class="px num">${p != null ? `<b>${money(p)}</b>` : `<b class="flag">${noPrice(c)}</b>`}<span class="cond">${cond}</span>${c.skipped ? '<span class="cond flag" title="Cheaper listings far below market were skipped">*</span>' : ''}</div>
       ${c.ct ? `<div class="ctl num${ctCheaper(c) ? ' win' : ''}">CardTrader ${money(c.ct.price)}${ctCheaper(c) ? '<span class="tag">Cheaper</span>' : ''}</div>` : ''}
       <div class="mk num">${alt}${c.t30 != null ? ' · ' + pctHtml(c.t30, ' 30d') : ''}</div>
       ${c.newLow ? '<div class="nl">New low</div>' : ''}
       <div class="acts"><button data-act="info">Details</button><a href="${c.url}" target="_blank" rel="noopener">Buy</a></div>
     </div>
   </article>`;
+}
+
+// Why a card has no price: nothing for sale, only far-off asking prices, or an old
+// World Championship Deck that TCGplayer sells only as single cards.
+const RSHORT = {STAR: 'Gold Star', CRYSTAL: 'Crystal', WCD: 'Worlds', EX: 'ex', LVX: 'LV.X'};
+function noPrice(c) {
+  if (c.over) return 'No fair copy';
+  if (c.id < 0) return 'Singles only';
+  return 'No listings';
 }
 
 function sorted(list) {
@@ -115,7 +127,7 @@ function render() {
         <div class="sethead">
           <div><h2>${esc(name)}</h2><div class="sm">${d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month:'short', year:'numeric'}) : ''} · ${all.length} cards</div></div>
           <div class="right num"><span>${have}/${all.length}</span><span class="mini"><i style="width:${pct}%"></i></span>
-          <span>${left.sub ? money0(left.sub) + ' left' : 'Complete'}</span>
+          <span>${have === all.length ? 'Complete' : left.sub ? money0(left.sub) + ' left' : 'No prices'}</span>
           <button class="link" data-setall="${esc(name)}">${have === all.length ? 'Clear set' : 'Own all'}</button></div>
         </div>
         <div class="grid">${sorted(sets.get(name)).map(tile).join('')}</div>
@@ -133,7 +145,8 @@ function summary() {
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
   const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL' || S.kinds.size < KINDS.length;
-  const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts'};
+  const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts', EX: 'Pokémon-ex', STAR: 'Gold Stars',
+                  LVX: 'LV.X cards', CRYSTAL: 'Crystal cards', WCD: 'World Championship Decks'};
   const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
   chips();
   $('scopeK').textContent = label;
@@ -155,7 +168,7 @@ function totals() {
   };
   const miss = CARDS.filter(c => !owned.has(c.id));
   $('tot').innerHTML = `<tr><th>Set of cards</th><th>Cards</th><th>Cheapest copies</th><th>Shipping</th><th>Total</th><th>Market</th></tr>`
-    + rows.map(r => row(...r)).join('') + row('Both', CARDS, 'grand')
+    + rows.map(r => row(...r)).join('') + row(VINTAGE ? 'All' : 'Both', CARDS, 'grand')
     + (owned.size ? row('Still to buy', miss, 'mine') : '');
 }
 
@@ -163,14 +176,32 @@ function staticText() {
   const T = M.totals;
   const when = new Date(M.fetched);
   const stamp = isNaN(when) ? M.fetched : when.toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
-  const counts = M.rarities.map(r => `${r.cards} ${r.code}`).join(', ');
-  $('lede').textContent = `${T.ALL.cards} Japanese art cards from TCGplayer (${counts}). Pokémon only. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
+  const VPL = {EX: 'Pokémon-ex', STAR: 'Gold Stars', LVX: 'LV.X', CRYSTAL: 'Crystal', WCD: 'World Championship Decks'};
+  const counts = M.rarities.map(r => `${r.cards} ${VINTAGE ? VPL[r.code] || r.name : r.code}`).join(', ');
+  $('lede').textContent = VINTAGE
+    ? `${T.ALL.cards} English cards and decks from TCGplayer (${counts}). Prices are the cheapest English Near Mint or Lightly Played copy, or a sealed deck, updated ${stamp}. Click a card to mark it owned.`
+    : `${T.ALL.cards} Japanese art cards from TCGplayer (${counts}). Pokémon only. Prices are the cheapest Japanese Near Mint or Lightly Played copy, updated ${stamp}. Click a card to mark it owned.`;
   $('ship').innerHTML = `<h3>Is shipping combined?</h3>
     <p><b>Yes, per seller.</b> Each seller charges one flat fee per order, however many cards you buy from them (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996807-How-is-shipping-applied-to-marketplace-orders" target="_blank" rel="noopener">TCGplayer help</a>).</p>
     <p><b>Not across sellers.</b> The cheapest copies come from <b>${T.ALL.sellers} sellers</b>, so you pay up to ${T.ALL.sellers} fees: about <b>${money(T.ALL.ship_combined)}</b>. With no combining at all it would be ${money(T.ALL.ship_separate)}.</p>
     <p>TCGplayer Direct packs many sellers into one box and ships free over $50 (<a href="https://help.tcgplayer.com/hc/en-us/articles/201996857-Buying-from-TCGplayer-Direct" target="_blank" rel="noopener">help</a>). None of the cheapest copies here are Direct listings.</p>
     <p>Sales tax is not included.</p>`;
   const skipped = CARDS.filter(c => c.skipped).length, nop = CARDS.filter(c => !c.buy).length;
+  if (VINTAGE) {
+    const over = CARDS.filter(c => c.over).length, singles = CARDS.filter(c => c.id < 0).length;
+    $('notes').innerHTML = [
+      'English cards only. Pokémon-ex from the EX sets, POP Series and Nintendo promos (2003 to 2007), Gold Stars, LV.X from the Diamond & Pearl and Platinum sets and promos, and the 9 Crystal cards from Aquapolis and Skyridge.',
+      'World Championship Decks: one entry per deck, 2004 to 2025 (none were made for 2020 and 2021). Decks TCGplayer sells sealed have a price. Older decks are sold only as single cards, so they have no price here: use eBay in the card details.',
+      'TCGplayer has no "Excellent" grade. Near Mint and Lightly Played count here. Lightly Played is about the same as Excellent.',
+      `On cards worth $10 or more, listings under 40% of market price look like mistakes and are skipped (${skipped} ${skipped === 1 ? 'card' : 'cards'}, marked *).`,
+      over ? `${over} cards have only asking prices over 3 times market price. Those copies are left out, and the card shows "No fair copy".` : '',
+      nop ? `${nop} cards and decks have no fair copy for sale and are not in the budget${singles ? ` (${singles} of them are decks sold only as singles)` : ''}. Market value left still counts their market price.` : '',
+      M.ct ? `CardTrader: English copies only, Near Mint or Slightly Played, ungraded. Decks are not compared. Updated ${stampText(M.ct.fetched)}.` : '',
+      'The cheapest price uses one copy per card from the cheapest seller. Buying more from the same sellers can cut shipping.',
+      'Your binder is saved in this browser, apart from the Japanese album. Use Export to keep a backup.'
+    ].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
+    return;
+  }
   $('notes').innerHTML = [
     'TCGplayer has no "Excellent" grade. Near Mint and Lightly Played count here. Lightly Played is about the same as Excellent.',
     `${M.sar_trainers} Special Art Rare trainer cards are left out.`,
@@ -183,7 +214,9 @@ function staticText() {
   ].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
 }
 
-const ERAS = ['Mega', 'Scarlet & Violet', 'Sword & Shield', 'Sun & Moon'];
+const VERA = {ECARD: 'e-Card', EX: 'EX era', DP: 'Diamond & Pearl', WCD: 'World Championships'};
+const ERAS = VINTAGE ? Object.values(VERA) : ['Mega', 'Scarlet & Violet', 'Sword & Shield', 'Sun & Moon'];
+const eraOfCard = c => (VINTAGE ? VERA[c.era] : eraOf(c.code));
 function eraOf(code) {
   if (/^SM/i.test(code)) return 'Sun & Moon';
   if (/^SV/i.test(code)) return 'Scarlet & Violet';
@@ -192,11 +225,11 @@ function eraOf(code) {
 }
 // The set list in the Filters panel, grouped by era, newest first.
 function options() {
-  const sets = [...new Set(CARDS.map(c => c.set))].sort((a, b) => byDate(b).localeCompare(byDate(a)));
-  const code = new Map(CARDS.map(c => [c.set, c.code]));
+  const sets = [...new Set(CARDS.map(c => c.set))].sort((a, b) => VINTAGE ? byDate(a).localeCompare(byDate(b)) : byDate(b).localeCompare(byDate(a)));
+  const first = new Map(); CARDS.forEach(c => { if (!first.has(c.set)) first.set(c.set, c); });
   const count = new Map(); CARDS.forEach(c => count.set(c.set, (count.get(c.set) || 0) + 1));
   $('setList').innerHTML = ERAS.map(era => {
-    const mine = sets.filter(s => eraOf(code.get(s)) === era);
+    const mine = sets.filter(s => eraOfCard(first.get(s)) === era);
     if (!mine.length) return '';
     const allOn = mine.every(s => S.sets.has(s));
     return `<div class="era"><label class="ck era-h"><input type="checkbox" data-era="${esc(era)}"${allOn ? ' checked' : ''}> ${esc(era)}</label>
@@ -265,7 +298,7 @@ $('trendSeg').addEventListener('click', e => { const b = e.target.closest('butto
 $('setList').addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.set) t.checked ? S.sets.add(t.dataset.set) : S.sets.delete(t.dataset.set);
-  if (t.dataset.era) CARDS.filter(c => eraOf(c.code) === t.dataset.era).forEach(c => t.checked ? S.sets.add(c.set) : S.sets.delete(c.set));
+  if (t.dataset.era) CARDS.filter(c => eraOfCard(c) === t.dataset.era).forEach(c => t.checked ? S.sets.add(c.set) : S.sets.delete(c.set));
   options(); render();
 });
 $('setsAll').onclick = () => { S.sets.clear(); options(); render(); };
@@ -273,6 +306,7 @@ $('setsNone').onclick = () => { S.sets = new Set(['(none)']); options(); render(
 document.addEventListener('click', e => { const f = $('filters'); if (f.open && !f.contains(e.target)) f.open = false; });
 
 function seg(id, key, after) {
+  if (!$(id)) return;  // the vintage binder has no era control
   $(id).addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S[key] = b.dataset.v;
@@ -304,11 +338,14 @@ $('album').addEventListener('click', e => {
   if (e.target.closest('.pocket')) toggle(id);
 });
 
-// eBay search: ungraded Japanese auctions, ending soonest first.
+// eBay search: ungraded Japanese auctions (English in the vintage binder), ending soonest first.
 // The query is the card name and number, without variant text like "(Jumbo)".
+// World Championship Decks search by year and player, with no card filters.
 function ebayUrl(c) {
+  const base = 'https://www.ebay.com/sch/i.html?_sacat=0&_from=R40&LH_Auction=1&_sop=1&_nkw=';
+  if (c.ebay) return base + encodeURIComponent(c.ebay);
   const q = `${c.name.replace(/\s*\([^)]*\)/g, '')} ${c.num}`.replace(/\s+/g, ' ').trim();
-  return `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(q)}&_sacat=0&_from=R40&LH_Auction=1&Graded=No&Language=Japanese&_sop=1`;
+  return base + encodeURIComponent(q) + `&Graded=No&Language=${VINTAGE ? 'English' : 'Japanese'}`;
 }
 // TCGplayer's cheapest copy next to CardTrader's, for the details dialog.
 function compare(c) {
@@ -328,10 +365,12 @@ function details(id) {
   const c = byId.get(id), own = owned.has(id), d = $('dlg');
   const rows = c.listings.map(l => `<tr${c.buy && l.sellerKey === c.buy.sellerKey && l.price === c.buy.price ? ' style="color:var(--ok)"' : ''}><td>${esc(l.seller)}</td><td>${COND[l.cond] || esc(l.cond)}</td><td>${money(l.price)}</td><td>${l.ship ? money(l.ship) : 'Free'}</td></tr>`).join('');
   d.innerHTML = `<div class="dlg" style="position:relative"><button class="x" aria-label="Close">×</button>
-    <img src="${img(c.id, 400)}" alt="${esc(c.name)}">
+    <img src="${pic(c, 400)}" alt="${esc(c.name)}">
     <div><h3>${esc(c.name)}</h3><div class="sm">${esc(c.num)} · ${esc(c.set)} · ${RNAME[c.rarity] || c.rarity}</div>
       <table class="num"><tr><td>Market price</td><td>${c.market != null ? money(c.market) : '—'}</td></tr>
-      <tr><td>Cheapest NM/LP</td><td>${c.buy ? money(c.buy.price) : '—'}</td></tr></table>
+      <tr><td>${c.rarity === 'WCD' ? 'Cheapest sealed' : 'Cheapest NM/LP'}</td><td>${c.buy ? money(c.buy.price) : '—'}</td></tr></table>
+      ${c.over ? `<p class="sm flag">The cheapest copy for sale asks ${money(c.over)}, over 3 times market price. It is left out of the budget.</p>` : ''}
+      ${c.id < 0 ? `<p class="sm">TCGplayer sells this deck only as single cards (${c.singles || 'some'} listed). The picture is its most valuable card.</p>` : ''}
       ${compare(c)}
       <h3 style="font-size:14px;margin:16px 0 4px">Cheapest listings</h3>
       <table class="num"><tr><th>Seller</th><th>Grade</th><th>Price</th><th>Ship</th></tr>${rows || '<tr><td colspan="4">None</td></tr>'}</table>
@@ -367,7 +406,7 @@ $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').cl
 
 $('exp').onclick = () => {
   const blob = new Blob([JSON.stringify({owned: [...owned], saved: new Date().toISOString()}, null, 1)], {type: 'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'art-rare-album.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = VINTAGE ? 'vintage-binder.json' : 'art-rare-album.json'; a.click();
 };
 $('imp').onclick = () => $('file').click();
 $('file').onchange = async e => {
@@ -688,8 +727,8 @@ function cartUrl(items, total) {
 // html, js and css, so the zip downloads from the repo.
 const EXT_ZIP = 'https://github.com/Matadogas/japartalbum/raw/main/site/japartalbum-cart.zip';
 function fillPayload(items, optimize, replace) {
-  return {optimize, replace, cards: items.map(it => ({
-    id: it.c.id, n: `${it.c.name} ${it.c.num}`, m: it.c.market ?? 0,
+  return {optimize, replace, lang: VINTAGE ? 'English' : 'Japanese', cards: items.map(it => ({
+    id: it.c.id, n: `${it.c.name} ${it.c.num}`, m: it.c.market ?? 0, s: it.c.rarity === 'WCD',
     o: [it.pick, ...it.opts.filter(l => l !== it.pick)].filter(l => l.sku).map(l => [l.sku, l.sellerKey, l.price, l.ship, l.seller]),
   })).filter(c => c.o.length)};
 }

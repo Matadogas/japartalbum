@@ -1,14 +1,20 @@
-// Shared by the home page and the album.
+// Shared by the home page, the album and the vintage binder.
+// <meta name="binder" content="vintage"> switches a page to the vintage files and its own owned list.
+const BINDER = document.querySelector('meta[name=binder]')?.content || 'jp';
+const VINTAGE = BINDER === 'vintage';
+const FILES = VINTAGE ? {cards: 'vintage.json', history: 'vintage-history.json'} : {cards: 'cards.json', history: 'history.json'};
 const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare',
-  UR: 'Gold Ultra Rare', SA: 'Alt Art (Sword & Shield)'};
-const KEY = 'jp-art-album-owned-v1';
+  UR: 'Gold Ultra Rare', SA: 'Alt Art (Sword & Shield)',
+  EX: 'Pokémon-ex', STAR: 'Gold Star', LVX: 'LV.X', CRYSTAL: 'Crystal', WCD: 'World Championship Deck'};
+const KEY = VINTAGE ? 'vintage-binder-owned-v1' : 'jp-art-album-owned-v1';
 let owned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
 const $ = id => document.getElementById(id);
 const money = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const money0 = n => '$' + Math.round(n).toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[m]));
-const COND = {'Near Mint': 'NM', 'Lightly Played': 'LP'};
+const COND = {'Near Mint': 'NM', 'Lightly Played': 'LP', Unopened: 'Sealed'};
 const img = (id, w) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_${w}w.jpg`;
+const pic = (c, w) => img(c.img || c.id, w);  // old World Championship Decks show their best card
 const numKey = c => parseInt(c.num, 10) || 0;
 const save = () => localStorage.setItem(KEY, JSON.stringify([...owned]));
 
@@ -41,7 +47,7 @@ async function getData(file) {
   return getJSON(file);
 }
 async function loadCards() {
-  const data = await getData('cards.json');
+  const data = await getData(FILES.cards);
   const M = data.meta;
   // Older price files have no rarity list; rebuild it from the totals.
   M.rarities ||= Object.keys(M.totals).filter(k => k !== 'ALL')
@@ -50,7 +56,7 @@ async function loadCards() {
 }
 let HIST_P = null;
 function loadHistory() {
-  HIST_P ||= getData('history.json').catch(() => null);
+  HIST_P ||= getData(FILES.history).catch(() => null);
   return HIST_P;
 }
 

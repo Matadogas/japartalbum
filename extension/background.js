@@ -36,12 +36,15 @@ function clean(p) {
     id: Math.trunc(Number(c && c.id)) || 0,
     n: String(c && c.n || '').slice(0, 120),
     m: Number(c && c.m) || 0,
+    s: !!(c && c.s),   // sealed product (World Championship Deck): Unopened listings
     o: (Array.isArray(c && c.o) ? c.o : []).slice(0, 25)
       .filter(o => Array.isArray(o) && Number(o[0]) > 0 && /^[0-9a-z]{1,16}$/i.test(String(o[1])) && Number(o[2]) >= 0)
       .map(o => [Math.trunc(Number(o[0])), String(o[1]), Number(o[2]), Number(o[3]) || 0, String(o[4] || '').slice(0, 80)]),
   })).filter(c => c.id > 0);
   if (!cards.length) throw new Error('No cards to add.');
-  return {optimize: !!p.optimize, replace: !!p.replace, cards};
+  // Japanese album or English vintage binder. Older site pages send no lang.
+  const lang = p.lang === 'English' ? 'English' : 'Japanese';
+  return {optimize: !!p.optimize, replace: !!p.replace, lang, cards};
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -317,13 +320,15 @@ async function runOnTcgplayer(payload) {
     const offers = cards.map(fallback);
     let live = 0;
     if (payload.optimize) {
-      const body = JSON.stringify({
-        filters: {term: {sellerStatus: 'Live', channelId: 0, condition: ['Near Mint', 'Lightly Played'], language: ['Japanese'], listingType: ['standard']},
+      const bodyFor = c => JSON.stringify({
+        filters: {term: {sellerStatus: 'Live', channelId: 0, condition: c.s ? ['Unopened'] : ['Near Mint', 'Lightly Played'],
+                         language: [payload.lang || 'Japanese'], listingType: ['standard']},
                   range: {quantity: {gte: 1}}, exclude: {channelExclusion: 0}},
         from: 0, size: 50, sort: {field: 'price+shipping', order: 'asc'},
         context: {shippingCountry: 'US', cart: {}}, aggregations: ['listingType'],
       });
       const listings = async c => {
+        const body = bodyFor(c);
         for (let a = 0; a < 3; a++) {
           try {
             const r = await fetch('https://mp-search-api.tcgplayer.com/v1/product/' + c.id + '/listings',

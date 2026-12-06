@@ -23,10 +23,12 @@ GAP = 0.6              # seconds between calls, so under 2 calls a second
 BUDGET = 300           # stop after 5 minutes so the daily job keeps its time
 MIN_MATCHED = 0.5      # fewer matched cards than this share means the pull is broken
 JAPANESE = "jp"        # CardTrader's pokemon_language value for Japanese prints
+ENGLISH = "en"         # ... and for English prints (the vintage binder, scripts/vintage.py)
 KEEP_COND = ("Mint", "Near Mint", "Slightly Played")   # Excellent or better
 # Seller notes that contradict the listing's own fields.
 NOTE_LANG = re.compile(r"chinese|chinois|cinese|chino\b|simplified|traditional|korea|corean|cor[ée]en|\bkor\b|\bkr\b"
                        r"|\bzh\b|\bcn\b|\btw\b|taiwan|中文|简体|繁體|繁体|韓|한국|한글", re.I)
+NOTE_NOT_EN = re.compile(r"japan|\bjpn?\b|giappon|japonais|japon[eé]s|日本", re.I)   # English listing, Japanese card
 NOTE_GRADED = re.compile(r"\b(psa|bgs|cgc|graad|beckett|sgc|pca|ags|ace)\s*[-:]?\s*(gem\s*m(in)?t\s*)?\d|\bgraded\b|\bslab", re.I)
 NOTE_FAKE = re.compile(r"misprint|miscut|proxy|fake|replica|custom|orica|fan.?art|altered", re.I)
 NOTE_WEAR = re.compile(r"(?<!slightly )(?<!lightly )(?<!never )played|poor|damag|crease|bent\b|indent|\bdent|scratch", re.I)
@@ -131,14 +133,14 @@ def match(cards, blueprints):
     return found, left
 
 
-def why_dropped(p):
+def why_dropped(p, lang=JAPANESE):
     """None when the product counts, else the reason it does not."""
     ph = p.get("properties_hash") or {}
     note = p.get("description") or ""
-    if ph.get("pokemon_language") != JAPANESE:
+    if ph.get("pokemon_language") != lang:
         return "language"
-    if NOTE_LANG.search(note):
-        return "seller note says not Japanese"
+    if NOTE_LANG.search(note) or (lang == ENGLISH and NOTE_NOT_EN.search(note)):
+        return "seller note says another language"
     if ph.get("condition") not in KEEP_COND:
         return "condition"
     if p.get("graded") or NOTE_GRADED.search(note):
@@ -165,17 +167,21 @@ def to_usd(cents, currency, fx):
     return None
 
 
-def run():
+def run(cards=None, out_file=OUT, lang=JAPANESE, expansions_by_set=None, budget=BUDGET):
+    """Japanese album by default. The vintage binder passes its own cards, English,
+    and a {TCGplayer set name: CardTrader expansion id} map, since its set codes repeat
+    (RR is both Team Rocket Returns and Rising Rivals)."""
+    word = "English" if lang == ENGLISH else "Japanese"
     tok = token()
     if not tok:
         print("CardTrader: no token (CARDTRADER_TOKEN or .secrets/cardtrader_token); skipped, file unchanged.")
         return
     try:
-        cards = our_cards()
+        cards = our_cards() if cards is None else cards
     except (FileNotFoundError, ValueError, KeyError) as e:
         print("CardTrader: no TCGplayer pull to match against (%s); skipped, file unchanged." % e)
         return
-    deadline = time.time() + BUDGET
+    deadline = time.time() + budget
     head = {"Authorization": "Bearer " + tok, "User-Agent": "Mozilla/5.0 (japartalbum price album)",
             "Accept": "application/json"}
     try:
@@ -188,17 +194,21 @@ def run():
     try:
         get(API + "/info", head, deadline)
         expansions = get(API + "/expansions", head, deadline)
-        by_code = collections.defaultdict(list)
+        by_code, by_id = collections.defaultdict(list), {}
         for x in expansions:
             if x.get("game_id") == POKEMON:
                 by_code[(x.get("code") or "").lower()].append(x)
+                by_id[x["id"]] = x
         sets = collections.OrderedDict()
         for c in cards:
-            sets.setdefault(c["code"], []).append(c)
+            sets.setdefault(c["set"] if expansions_by_set else c["code"], []).append(c)
         found, left, unmatched_sets = {}, [], []
         products, used = {}, []
         for code, group in sets.items():
-            exp = by_code.get(code.lower(), [])
+            if expansions_by_set:
+                exp = [by_id[expansions_by_set[code]]] if expansions_by_set.get(code) in by_id else []
+            else:
+                exp = by_code.get(code.lower(), [])
             if len(exp) != 1:
                 unmatched_sets.append({"code": code, "set": group[0]["set"], "cards": len(group),
                                        "why": "no CardTrader Pokemon expansion" if not exp else
@@ -226,8 +236,8 @@ def run():
         b, how = found[c["id"]]
         kept = []
         for p in products.get(b["id"], []):
-            lang = str((p.get("properties_hash") or {}).get("pokemon_language"))
-            reason = why_dropped(p)
+            plang = str((p.get("properties_hash") or {}).get("pokemon_language"))
+            reason = why_dropped(p, lang)
             price = p.get("price") or {}
             cents, cur = price.get("cents", p.get("price_cents")), price.get("currency", p.get("price_currency"))
             usd = to_usd(cents, cur, fx) if reason is None and cents is not None else None
@@ -235,13 +245,13 @@ def run():
                 reason = "no exchange rate" if cents is not None else "no price"
             if reason:
                 dropped[reason] += 1
-                langs[lang]["dropped"] += 1
+                langs[plang]["dropped"] += 1
                 continue
-            langs[lang]["kept"] += 1
+            langs[plang]["kept"] += 1
             currencies[cur] += 1
             u = p.get("user") or {}
             kept.append({"price_usd": usd, "price_orig": round(cents / 100, 2), "currency": cur,
-                         "condition": p["properties_hash"]["condition"], "language": lang,
+                         "condition": p["properties_hash"]["condition"], "language": plang,
                          "seller": u.get("username"), "country": u.get("country_code"),
                          "ct_zero": bool(u.get("can_sell_via_hub")), "quantity": p.get("quantity"),
                          "product_id": p.get("id")})
@@ -270,11 +280,12 @@ def run():
             "languages": dict(sorted(langs.items())), "dropped": dict(dropped.most_common()),
             "currencies": dict(currencies), "expansions": used}
     DATA.mkdir(exist_ok=True)
-    tmp = OUT.with_suffix(".tmp")
+    meta["language"] = lang
+    tmp = out_file.with_suffix(".tmp")
     tmp.write_text(json.dumps({"meta": meta, "cards": out}, separators=(",", ":")))
-    os.replace(tmp, OUT)
-    print("CardTrader: saved %s, %d of %d cards matched, %d with a Japanese offer, %s"
-          % (OUT.name, len(out), len(cards), offered, stamp))
+    os.replace(tmp, out_file)
+    print("CardTrader: saved %s, %d of %d cards matched, %d with a %s offer, %s"
+          % (out_file.name, len(out), len(cards), offered, word, stamp))
     print("languages kept/dropped:", json.dumps(meta["languages"]))
     print("dropped:", json.dumps(meta["dropped"]))
     for s in unmatched_sets:

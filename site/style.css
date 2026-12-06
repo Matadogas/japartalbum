@@ -40,6 +40,11 @@ h1{margin:0;font-size:28px;letter-spacing:-.02em;font-weight:700}
 .seg button[data-v=CHR][aria-pressed=true]{background:var(--chr-bg);color:var(--chr)}
 .seg button[data-v=UR][aria-pressed=true]{background:var(--ur-bg);color:var(--ur)}
 .seg button[data-v=SA][aria-pressed=true]{background:var(--sa-bg);color:var(--sa)}
+.seg button[data-v=EX][aria-pressed=true]{background:var(--ar-bg);color:var(--ar)}
+.seg button[data-v=STAR][aria-pressed=true]{background:var(--sar-bg);color:var(--sar)}
+.seg button[data-v=LVX][aria-pressed=true]{background:var(--chr-bg);color:var(--chr)}
+.seg button[data-v=CRYSTAL][aria-pressed=true]{background:var(--csr-bg);color:var(--csr)}
+.seg button[data-v=WCD][aria-pressed=true]{background:var(--sa-bg);color:var(--sa)}
 select{max-width:240px}
 select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px;outline:none}
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--ar);outline-offset:1px}
@@ -85,6 +90,12 @@ section.set{margin:26px 0 8px}
 .r-CHR .rb{background:var(--chr-bg);color:var(--chr)}
 .r-UR .rb{background:var(--ur-bg);color:var(--ur)}
 .r-SA .rb{background:var(--sa-bg);color:var(--sa)}
+/* vintage binder */
+.r-EX .rb{background:var(--ar-bg);color:var(--ar)}
+.r-STAR .rb{background:var(--sar-bg);color:var(--sar)}
+.r-LVX .rb{background:var(--chr-bg);color:var(--chr)}
+.r-CRYSTAL .rb{background:var(--csr-bg);color:var(--csr)}
+.r-WCD .rb{background:var(--sa-bg);color:var(--sa)}
 .px{display:flex;align-items:baseline;gap:6px;margin-top:2px}
 .px b{font-size:16px}
 .cond{font-size:11px;color:var(--muted)}

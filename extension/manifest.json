@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "japartalbum cart",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fills your TCGplayer cart with the cards you pick on japartalbum.",
   "permissions": ["scripting", "tabs"],
   "host_permissions": ["https://www.tcgplayer.com/*"],
