@@ -60,9 +60,10 @@ jobs:
         id: vintage
         run: python3 scripts/vintage.py
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 10
         env:
           SITE_URL: https://matadogas.github.io/japartalbum/
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
 
       # GitHub Pages serves this branch. Netlify reads cards.json and history.json from it.
       - name: Publish to the data branch
