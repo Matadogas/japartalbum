@@ -139,6 +139,7 @@ function staticText() {
     'TCGplayer has no "Excellent" grade. Near Mint and Lightly Played count here. Lightly Played is about the same as Excellent.',
     `${M.sar_trainers} Special Art Rare trainer cards are left out.`,
     `On cards worth $10 or more, listings under 40% of market price look like mistakes and are skipped (${skipped} ${skipped === 1 ? 'card' : 'cards'}, marked *).`,
+    'Listings with seller photos are left out. Many are other prints, such as Chinese cards, filed under the Japanese card.',
     nop ? `${nop} card has no listing or price and is not in the totals.` : '',
     'The cheapest price uses one copy per card from the cheapest seller. Buying more from the same sellers can cut shipping.',
     'Your collection is saved in this browser. Use Export to keep a backup.'
