@@ -71,7 +71,10 @@ function cardSeries(h, id) {
   return {market: pts(h.weeks, row.w).concat(pts(h.days, row.m)), cheapest: pts(h.days, row.d)};
 }
 
-// A small line chart. series: [{label, color, points: [[YYYY-MM-DD, value], ...]}]
+// A small line chart. series: [{label, short?, color, points: [[YYYY-MM-DD, value], ...]}]
+// Hovering (or arrow keys when focused) shows the date and each series' value.
+const CHARTS = new Map();
+let chartN = 0;
 function lineChart(series, {height = 180, width = 640, fmt = money0} = {}) {
   const all = series.flatMap(s => s.points);
   if (all.length < 2) return '';
@@ -87,14 +90,93 @@ function lineChart(series, {height = 180, width = 640, fmt = money0} = {}) {
   const label = d => new Date(d).toLocaleDateString('en-US', {month: 'short', year: 'numeric', timeZone: 'UTC'});
   const grid = [y0, (y0 + y1) / 2, y1].map(v =>
     `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 8}" y="${Y(v) + 4}" class="ax" text-anchor="end">${fmt(v)}</text>`).join('');
-  const lines = series.filter(s => s.points.length).map(s => {
+  const shown = series.filter(s => s.points.length);
+  const lines = shown.map(s => {
     const d = s.points.map((p, i) => (i ? 'L' : 'M') + X(t(p[0])).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
     const last = s.points[s.points.length - 1];
     const dots = s.points.length === 1 ? `<circle cx="${X(t(last[0]))}" cy="${Y(last[1])}" r="3.5" fill="${s.color}"/>` : '';
-    const tips = s.points.map(p => `<circle cx="${X(t(p[0])).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" class="hit"><title>${s.label} ${p[0]}: ${money(p[1])}</title></circle>`).join('');
-    return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linejoin="round" stroke-linecap="round"/>${dots}${tips}`;
+    return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? 'stroke-dasharray="4 4"' : ''} stroke-linejoin="round" stroke-linecap="round"/>${dots}`;
   }).join('');
   const axis = `<text x="${L}" y="${H - 6}" class="ax">${label(x0)}</text><text x="${W - R}" y="${H - 6}" class="ax" text-anchor="end">${label(x1)}</text>`;
-  const legend = series.filter(s => s.points.length).map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('');
-  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price chart">${grid}${lines}${axis}</svg><div class="legend">${legend}</div></div>`;
+  const legend = shown.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('');
+  // Every date that has a point, with each series' value on it (null if none).
+  const dates = [...new Set(all.map(p => p[0]))].sort();
+  const at = new Map(dates.map((d, k) => [d, k]));
+  const rows = dates.map(() => shown.map(() => null));
+  shown.forEach((s, i) => s.points.forEach(p => { rows[at.get(p[0])][i] = p[1]; }));
+  const id = 'c' + (++chartN);
+  CHARTS.set(id, {W, H, L, R, T, B, X, Y, dates, times: dates.map(t), rows,
+    series: shown.map(s => ({name: s.short || s.label, color: s.color}))});
+  return `<div class="chart" data-chart="${id}" tabindex="0" aria-label="Price chart. Use the arrow keys to read each date."><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price chart">${grid}${lines}${axis}</svg><div class="legend">${legend}</div></div>`;
 }
+
+const chartBox = el => {
+  const box = el && el.closest ? el.closest('.chart[data-chart]') : null;
+  return box && CHARTS.has(box.dataset.chart) ? box : null;
+};
+function hideReadout(box) {
+  const hov = box.querySelector('.hov');
+  if (hov) hov.hidden = true;
+}
+function showReadout(box, k) {
+  const ch = CHARTS.get(box.dataset.chart), svg = box.querySelector('svg');
+  k = Math.max(0, Math.min(ch.dates.length - 1, k));
+  let hov = box.querySelector('.hov');
+  if (!hov) {
+    hov = document.createElement('div');
+    hov.className = 'hov';
+    hov.innerHTML = '<i class="gd"></i><span class="dots"></span><div class="tip" role="status" aria-live="polite"></div>';
+    box.appendChild(hov);
+  }
+  if (!hov.hidden && box.dataset.k === String(k)) return;
+  box.dataset.k = k;
+  hov.hidden = false;
+  const r = svg.getBoundingClientRect(), b = box.getBoundingClientRect(), s = r.width / ch.W;
+  const ox = r.left - b.left, oy = r.top - b.top, x = ox + ch.X(ch.times[k]) * s;
+  const vals = ch.series.map((se, i) => [se, ch.rows[k][i]]).filter(v => v[1] != null);
+  const gd = hov.querySelector('.gd');
+  gd.style.left = x + 'px';
+  gd.style.top = oy + ch.T * s + 'px';
+  gd.style.height = (ch.H - ch.T - ch.B) * s + 'px';
+  hov.querySelector('.dots').innerHTML = vals.map(([se, v]) =>
+    `<i class="dt" style="left:${x}px;top:${oy + ch.Y(v) * s}px;background:${se.color}"></i>`).join('');
+  const day = new Date(ch.times[k]).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
+  const tip = hov.querySelector('.tip');
+  tip.innerHTML = `<div class="d">${day}</div>` + vals.map(([se, v]) =>
+    `<div><i style="background:${se.color}"></i>${esc(se.name)} <b class="num">${money(v)}</b></div>`).join('');
+  // Right of the guide line, or left of it near the right edge; always inside the box.
+  const tw = tip.offsetWidth, bw = box.clientWidth;
+  let left = x + 10 + tw <= bw ? x + 10 : x - 10 - tw;
+  tip.style.left = Math.max(0, Math.min(bw - tw, left)) + 'px';
+  tip.style.top = Math.max(0, oy + 2) + 'px';
+}
+function readoutAt(box, clientX) {
+  const ch = CHARTS.get(box.dataset.chart), r = box.querySelector('svg').getBoundingClientRect();
+  const vx = (clientX - r.left) / (r.width / ch.W);
+  const x0 = ch.times[0], x1 = ch.times[ch.times.length - 1];
+  const tm = x0 + (vx - ch.L) / (ch.W - ch.L - ch.R) * (x1 - x0);
+  let lo = 0, hi = ch.times.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (ch.times[mid] <= tm) lo = mid; else hi = mid; }
+  showReadout(box, Math.abs(ch.times[hi] - tm) < Math.abs(tm - ch.times[lo]) ? hi : lo);
+}
+document.addEventListener('mousemove', e => { const box = chartBox(e.target); if (box) readoutAt(box, e.clientX); });
+['touchstart', 'touchmove'].forEach(ev => document.addEventListener(ev, e => {
+  const box = chartBox(e.target);
+  if (box && e.touches[0]) readoutAt(box, e.touches[0].clientX);
+}, {passive: true}));
+document.addEventListener('mouseleave', e => { if (CHARTS.has(e.target.dataset && e.target.dataset.chart)) hideReadout(e.target); }, true);
+document.addEventListener('keydown', e => {
+  const box = chartBox(e.target);
+  if (!box || e.target !== box) return;
+  const n = CHARTS.get(box.dataset.chart).dates.length, hov = box.querySelector('.hov');
+  let k = hov && !hov.hidden ? +box.dataset.k : n;
+  if (e.key === 'ArrowLeft') k -= 1;
+  else if (e.key === 'ArrowRight') k = hov && !hov.hidden ? k + 1 : n - 1;
+  else if (e.key === 'Home') k = 0;
+  else if (e.key === 'End') k = n - 1;
+  else if (e.key === 'Escape') { hideReadout(box); return; }
+  else return;
+  e.preventDefault();
+  showReadout(box, k);
+});
+document.addEventListener('focusout', e => { const box = chartBox(e.target); if (box && e.target === box) hideReadout(box); });
