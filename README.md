@@ -21,12 +21,11 @@ month and a deploy costs 15, so only page changes deploy there.
 
 ## Set up
 
-1. Push this folder to a new **public** GitHub repo.
-2. In the repo: Actions tab, open "Daily prices", click "Run workflow" once.
+1. The code lives in a **public** GitHub repo (raw files and Actions are free there).
+2. For a refresh right now: Actions tab, "Daily prices", "Run workflow".
 3. The `data-url` meta tag in `site/index.html` points at
-   `https://raw.githubusercontent.com/<user>/<repo>/data/cards.json` and push.
-4. On Netlify: Add new project, Import from GitHub, pick the repo. `netlify.toml`
-   sets everything else.
+   `https://raw.githubusercontent.com/Matadogas/jp-art-rare-album/data/cards.json`.
+4. Netlify imports the repo from GitHub. `netlify.toml` sets everything else.
 
 ## Run it on your Mac
 
