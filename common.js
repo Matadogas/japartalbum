@@ -1,13 +1,16 @@
 // Shared by the home page, the album and the vintage binder.
 // <meta name="binder" content="vintage"> switches a page to the vintage files and its own owned list.
 const BINDER = document.querySelector('meta[name=binder]')?.content || 'jp';
-const VINTAGE = BINDER === 'vintage';
-const FILES = VINTAGE ? {cards: 'vintage.json', history: 'vintage-history.json'} : {cards: 'cards.json', history: 'history.json'};
+// binder "wcd" is the World Championship Decks page: vintage files and the vintage owned list.
+const WCD = BINDER === 'wcd';
+const VINTAGE = BINDER === 'vintage' || WCD;
+const FILES = WCD ? {cards: 'wcd.json', history: 'vintage-history.json'}
+  : VINTAGE ? {cards: 'vintage.json', history: 'vintage-history.json'} : {cards: 'cards.json', history: 'history.json'};
 const RNAME = {SAR: 'Special Art Rare', AR: 'Art Rare', CSR: 'Character Super Rare', CHR: 'Character Rare',
-  UR: 'Gold Ultra Rare', SA: 'Alt Art (Sword & Shield)',
+  UR: 'Gold Ultra Rare', SA: 'Alt Art (Sun & Moon, Sword & Shield)',
   EX: 'Pokémon-ex', STAR: 'Gold Star', LVX: 'LV.X', CRYSTAL: 'Crystal', WCD: 'World Championship Deck'};
 // Each binder keeps its own owned list in this browser. The goals pages read all three.
-const OWN_KEYS = {jp: 'jp-art-album-owned-v1', vintage: 'vintage-binder-owned-v1', goals: 'goals-owned-v1'};
+const OWN_KEYS = {jp: 'jp-art-album-owned-v1', vintage: 'vintage-binder-owned-v1', wcd: 'vintage-binder-owned-v1', goals: 'goals-owned-v1'};
 const KEY = OWN_KEYS[BINDER] || OWN_KEYS.jp;
 const readSet = k => new Set(JSON.parse(localStorage.getItem(k) || '[]'));
 let owned = readSet(KEY);
@@ -30,9 +33,12 @@ const pic = (c, w) => img(c.img || c.id, w);  // old World Championship Decks sh
 const numKey = c => parseInt(c.num, 10) || 0;
 const save = () => localStorage.setItem(KEY, JSON.stringify([...owned]));
 
+// No copy for sale: the PriceCharting guide stands in. Cards use the PSA 6 (Grade 6) guide,
+// sealed decks the sealed guide.
+const guideOf = c => (c.pc ? (c.rarity === 'WCD' ? c.pc.u : c.pc.g6) ?? null : null);
 function priceOf(c, basis) {
-  if (basis === 'market') return c.market ?? (c.buy ? c.buy.price : null);
-  return c.buy ? c.buy.price : null;
+  if (basis === 'market') return c.market ?? (c.buy ? c.buy.price : null) ?? guideOf(c);
+  return c.buy ? c.buy.price : guideOf(c);
 }
 // Shipping is one flat fee per seller, so group the cheapest copies by seller.
 function budgetOf(cards, basis) {
@@ -78,17 +84,18 @@ function loadPcHistory() {
   PC_P ||= getData('pc-history.json').catch(() => null);
   return PC_P;
 }
-// keys: which monthly series to draw ('u' Ungraded, 'g7' Grade 7, 'g9' Grade 9, 'p10' PSA 10).
-function pcChart(h, k, keys = ['u']) {
-  const it = h && h.items && h.items[k];
-  const NAME = {u: 'Ungraded', g7: 'Grade 7', g9: 'Grade 9', p10: 'PSA 10'};
-  const COLOR = {u: 'var(--ar)', g7: 'var(--chr)', g9: 'var(--sar)', p10: 'var(--csr)'};
-  const series = keys.map(key => ({label: NAME[key] + ' (monthly)', short: NAME[key], color: COLOR[key],
-    points: ((it && it[key]) || []).map(([m, v]) => [m + '-15', v])}));
+// Three lines: Ungraded (PriceCharting chart, plus this job's daily point), PSA 6 and PSA 5
+// (monthly from PriceCharting's recent graded sales; this month is the guide).
+function pcChart(h, k) {
+  const it = (h && h.items && h.items[k]) || {};
   const days = (h && h.days) || [], d = (h && h.d && h.d[k]) || [];
-  series.push({label: 'Ungraded (daily)', short: 'Today', color: 'var(--ok)',
-    points: d.map((v, i) => (v == null ? null : [days[i], v])).filter(Boolean)});
-  return lineChart(series, {fmt: v => v < 20 ? money(v) : money0(v)});
+  const mon = key => (it[key] || []).map(([m, v]) => [m + '-15', v]);
+  const daily = d.map((v, i) => (v == null ? null : [days[i], v])).filter(Boolean);
+  return lineChart([
+    {label: 'Ungraded', short: 'Ungraded', color: 'var(--ar)', points: mon('u').concat(daily).sort((a, b) => a[0].localeCompare(b[0]))},
+    {label: 'PSA 6', short: 'PSA 6', color: 'var(--sar)', points: mon('g6')},
+    {label: 'PSA 5', short: 'PSA 5', color: 'var(--csr)', points: mon('g5')},
+  ], {fmt: v => v < 20 ? money(v) : money0(v)});
 }
 
 function stampText(iso) {
