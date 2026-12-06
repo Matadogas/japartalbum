@@ -342,25 +342,35 @@ function fewerSellers(cards) {
 // own sellers. So the plan goes to TCGplayer in the link's #hash, and a bookmark
 // ("Fill TCGplayer cart") run on tcgplayer.com adds each exact copy through the
 // same cart call the site uses. If a copy has sold, it tries the next one.
+// Opening the cart link alone adds nothing: the bookmark does the adding.
+// If the cart already holds cards, it offers to clear them first, so the
+// cart matches the plan instead of plan + old cards.
 const FILL = `(async()=>{const m=location.hash.match(/jpa=([^&]+)/);
 if(!/(^|\\.)tcgplayer\\.com$/.test(location.hostname)||!m){alert('In japartalbum, click Buy these, then Open TCGplayer cart. On that page, click this bookmark.');return}
-const plan=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+const p=JSON.parse(decodeURIComponent(escape(atob(m[1]))));const plan=Array.isArray(p)?p:p.items;
 const ck=(document.cookie.match(/StoreCart_PRODUCTION=CK=([^&;]+)/)||[])[1];
 if(!ck){alert('TCGplayer cart not found. Reload the page and click the bookmark again.');return}
-const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;top:16px;right:16px;max-width:380px;background:#111;color:#fff;padding:14px 18px;border-radius:10px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';document.body.appendChild(box);
+const api='https://mpgateway.tcgplayer.com/v1/cart/'+ck;
+const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;top:16px;right:16px;max-width:380px;background:#111;color:#fff;padding:14px 18px;border-radius:10px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+if(!/Your cart is empty/.test(document.body.innerText)&&confirm('Your TCGplayer cart already has cards. Remove them first, so the cart matches your japartalbum plan?\\n\\nOK: replace them. Cancel: add the plan to them.')){await fetch(api+'/items/all',{method:'DELETE',credentials:'include'})}
+document.body.appendChild(box);
 let ok=0;const miss=[];
 for(let i=0;i<plan.length;i++){const it=plan[i];box.textContent='japartalbum: adding '+(i+1)+' of '+plan.length;let done=false;
-for(const o of it.o){try{const r=await fetch('https://mpgateway.tcgplayer.com/v1/cart/'+ck+'/item/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({sku:o[0],sellerKey:o[1],channelId:0,requestedQuantity:1,price:o[2],isDirect:false,countryCode:'US'})});const j=await r.json().catch(()=>({}));if(r.ok&&!(j.errors||[]).length&&j.results&&j.results[0]&&j.results[0].status===0){done=true;break}}catch(e){}}
+for(const o of it.o){try{const r=await fetch(api+'/item/add',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({sku:o[0],sellerKey:o[1],channelId:0,requestedQuantity:1,price:o[2],isDirect:false,countryCode:'US'})});const j=await r.json().catch(()=>({}));if(r.ok&&!(j.errors||[]).length&&j.results&&j.results[0]&&j.results[0].status===0){done=true;break}}catch(e){}}
 done?ok++:miss.push(it.n)}
-box.textContent='japartalbum: added '+ok+' of '+plan.length+' cards.'+(miss.length?' Sold out: '+miss.join(', ')+'.':'')+' Reloading the cart...';
-history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),4000)})()`;
+box.textContent='japartalbum: added '+ok+' of '+plan.length+' cards.'+(p.t?' Plan total $'+p.t+'.':'')+(miss.length?' Sold out: '+miss.join(', ')+'.':'')+' Reloading the cart...';
+history.replaceState(null,'',location.pathname);setTimeout(()=>location.reload(),5000)})()`;
 const BOOKMARKLET = 'javascript:' + encodeURIComponent(FILL.replace(/\n/g, ''));
-function cartUrl(items) {
-  const plan = items.map(it => ({
-    n: `${it.c.name} ${it.c.num}`,
-    o: [it.pick, ...it.opts.filter(l => l !== it.pick).sort((a, b) => a.price - b.price)].filter(l => l.sku).map(l => [l.sku, l.sellerKey, l.price]),
-  })).filter(p => p.o.length);
-  return 'https://www.tcgplayer.com/cart#jpa=' + btoa(unescape(encodeURIComponent(JSON.stringify(plan))));
+function cartUrl(items, total) {
+  const plan = items.map(it => {
+    const seen = new Set();
+    const o = [it.pick, ...it.opts.slice().sort((a, b) => a.price - b.price)]
+      .filter(l => l.sku && !seen.has(l.sku + l.sellerKey) && seen.add(l.sku + l.sellerKey))
+      .map(l => [l.sku, l.sellerKey, l.price]);
+    return {n: `${it.c.name} ${it.c.num}`, o};
+  }).filter(p => p.o.length);
+  const payload = {t: total.toFixed(2), items: plan};
+  return 'https://www.tcgplayer.com/cart#jpa=' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 }
 function buyDialog() {
   const cards = CARDS.filter(c => inScope(c) && !owned.has(c.id));
@@ -374,7 +384,7 @@ function buyDialog() {
     const by = new Map();
     items.forEach(it => { const k = it.pick.sellerKey; if (!by.has(k)) by.set(k, {name: it.pick.seller, n: 0, sum: 0, ship: 0}); const s = by.get(k); s.n++; s.sum += it.pick.price; s.ship = Math.max(s.ship, it.pick.ship); });
     const sellers = [...by.values()].sort((a, b) => b.n - a.n || b.sum - a.sum);
-    const url = cartUrl(items);
+    const url = cartUrl(items, few.total);
     const row = (label, p, cls = '') => `<tr class="${cls}"><td>${label}</td><td>${money(p.cards)}</td><td>${money(p.ship)}</td><td>${p.sellers}</td><td><b>${money(p.total)}</b></td></tr>`;
     d.innerHTML = `<div class="bd"><button class="x" aria-label="Close">×</button>
       <h3>Buy ${priced.length} card${priced.length === 1 ? '' : 's'}</h3>
@@ -389,10 +399,11 @@ function buyDialog() {
       <ol class="steps">
         <li>Once: drag <a class="bm" href="${BOOKMARKLET}" title="Drag me to your bookmarks bar">Fill TCGplayer cart</a> to your bookmarks bar.</li>
         <li>Click <b>Open TCGplayer cart</b>.</li>
-        <li>On that page, click the <b>Fill TCGplayer cart</b> bookmark. It adds the exact copies in the fewer-sellers plan.</li>
+        <li>On that page, click the <b>Fill TCGplayer cart</b> bookmark. The link alone adds nothing.</li>
+        <li>If your cart already has cards, click <b>OK</b> to replace them.</li>
         <li>Check out on TCGplayer.</li>
       </ol>
-      <p class="sm">Prices change. If a copy has sold, the bookmark adds the next cheapest one we know.</p>
+      <p class="sm">The TCGplayer total can differ a little. Prices move, and some sellers ship free over a set amount. If a copy has sold, the bookmark adds the next cheapest one.</p>
       <div class="row"><a class="primary" href="${url}" target="_blank" rel="noopener">Open TCGplayer cart</a></div>
     </div>`;
   }
