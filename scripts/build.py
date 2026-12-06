@@ -81,6 +81,19 @@ if __name__ == "__main__":
                          for code, name, _, _ in RARITIES],
             "sar_trainers": trainers["SAR"],
             "totals": dict({code: totals(g) for code, g in groups.items()}, ALL=totals(cards))}
+    # CardTrader: cheapest Japanese copy per card, when scripts/cardtrader.py has run.
+    try:
+        ct = json.loads((DATA / "raw_cardtrader.json").read_text())
+    except (FileNotFoundError, ValueError):
+        ct = None
+    if ct:
+        for c in cards:
+            e = ct["cards"].get(str(c["id"]))
+            b = (e or {}).get("best") or {}
+            c["ct"] = {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
+                       "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"],
+                       "url": e["url"]} if e else None
+        meta["ct"] = {"fetched": ct["meta"]["fetched"], "fx": ct["meta"]["fx"], "matched": ct["meta"]["matched"]}
     # Price history: yesterday's file (from the data branch in CI), plus the
     # one-time TCGplayer sales backfill when it is present, plus today.
     prev = DATA / "history_prev.json"

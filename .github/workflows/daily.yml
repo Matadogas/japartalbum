@@ -40,6 +40,14 @@ jobs:
       - name: Get prices from TCGplayer
         run: python3 scripts/fetch.py
 
+      # Extra source: never stops the job. Without the secret it skips itself.
+      - name: Get prices from CardTrader
+        run: python3 scripts/cardtrader.py
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
+
       - name: Build cards.json and history.json
         run: python3 scripts/build.py
         env:
