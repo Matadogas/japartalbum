@@ -1,4 +1,6 @@
-# Japanese Art Rare Album
+# japartalbum
+
+Live: https://matadogas.github.io/japartalbum/
 
 A collection tracker for every Japanese Special Art Rare (Pokémon only) and Art Rare
 card on TCGplayer. Mark the cards you own and see what the rest would cost.
@@ -24,7 +26,7 @@ month and a deploy costs 15, so only page changes deploy there.
 1. The code lives in a **public** GitHub repo (raw files and Actions are free there).
 2. For a refresh right now: Actions tab, "Daily prices", "Run workflow".
 3. The `data-url` meta tag in `site/index.html` points at
-   `https://raw.githubusercontent.com/Matadogas/jp-art-rare-album/data/cards.json`.
+   `https://raw.githubusercontent.com/Matadogas/japartalbum/data/cards.json`.
 4. Netlify imports the repo from GitHub. `netlify.toml` sets everything else.
 
 ## Run it on your Mac
