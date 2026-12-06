@@ -61,27 +61,34 @@ function sets() {
   }).join('');
 }
 
-// Sum one price row over a fixed set of cards. A card with no price yet on a
-// date (not released) counts at its first known price, so new sets don't show as jumps.
-function sumRow(h, ids, dates, key) {
+// Sum one price row over a fixed set of cards. Every card counts on every date:
+// before its first known price (not released yet, or no sales history) it counts
+// at that first price, so new sets and newly added cards don't show as jumps.
+function sumRow(h, ids, dates, rowOf) {
   const out = new Array(dates.length).fill(0);
   let any = false;
   for (const id of ids) {
-    const arr = h.cards[id] && h.cards[id][key]; if (!arr) continue;
+    const arr = h.cards[id] ? rowOf(h.cards[id]) : null; if (!arr) continue;
     let last = arr.find(v => v != null); if (last == null) continue;
     any = true;
     for (let i = 0; i < dates.length; i++) { if (arr[i] != null) last = arr[i]; out[i] += last; }
   }
   return any ? dates.map((d, i) => [d, out[i] / 100]) : [];
 }
+const pad = (arr, n) => Array.from({length: n}, (_, i) => (arr && arr[i] != null ? arr[i] : null));
 
 async function trend() {
   const h = await loadHistory();
   const el = $('trend');
   if (!h) { el.innerHTML = '<div class="sm">No price history yet.</div>'; return; }
   const ids = CARDS.filter(c => !owned.has(c.id)).map(c => String(c.id));
-  const market = sumRow(h, ids, h.weeks, 'w').concat(sumRow(h, ids, h.days, 'm'));
-  const cheapest = sumRow(h, ids, h.days, 'd');
+  // One row per card: weekly sales history, then the daily market price (or the
+  // cheapest copy on days with no market price), the same rule as "Market value left".
+  const dates = h.weeks.concat(h.days);
+  const daily = r => pad(r.m, h.days.length).map((v, i) => (v != null ? v : pad(r.d, h.days.length)[i]));
+  const valued = CARDS.filter(c => !owned.has(c.id) && (c.market != null || c.buy)).map(c => String(c.id));
+  const market = sumRow(h, valued, dates, r => pad(r.w, h.weeks.length).concat(daily(r)));
+  const cheapest = sumRow(h, ids, h.days, r => r.d);
   el.innerHTML = lineChart([
     {label: 'Market price', short: 'Market', color: 'var(--ar)', points: market},
     {label: 'Cheapest copies', short: 'Cheapest', color: 'var(--ok)', points: cheapest},

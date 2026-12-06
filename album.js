@@ -3,17 +3,30 @@ let M, CARDS, byId;
 // sets: empty = every set. grades: grade of the cheapest copy. trend: any | low | fall | rise.
 // group: 'set' = a section per set, 'all' = one grid of every card.
 const GKEY = 'jp-art-album-group';
-const S = {rarity:'ALL', show:'all', sets: new Set(), sort:'album', basis:'buy', q:'',
+const S = {rarity:'ALL', era:'ALL', show:'all', sets: new Set(), sort:'album', basis:'buy', q:'',
            pmin: null, pmax: null, grades: new Set(['NM', 'LP']), trend: 'any',
            group: localStorage.getItem(GKEY) === 'all' ? 'all' : 'set', ctCheaper: false};
 const price = (c, basis = S.basis) => priceOf(c, basis);
 // CardTrader (c.ct) has the card price only. TCGplayer is compared with shipping.
 const CTCOND = {'Near Mint': 'NM', 'Slightly Played': 'SP', 'Mint': 'Mint'};
-const ctSaving = c => c.ct && c.buy ? c.buy.price + c.buy.ship - c.ct.price : null;
+// Card price against card price. Shipping is paid once per seller (TCGplayer)
+// or once per box (CardTrader Zero), so it only makes sense for a whole basket:
+// "Buy these" compares full baskets with shipping.
+const ctSaving = c => c.ct && c.buy ? c.buy.price - c.ct.price : null;
 const ctCheaper = c => ctSaving(c) > 0;
 const budget = (cards, basis = S.basis) => budgetOf(cards, basis);
+// Era from the TCGplayer set code: SV.. Scarlet & Violet, S1..S12a Sword & Shield,
+// SM.. Sun & Moon, M1..M7 and MB.. Mega.
+function eraKey(code) {
+  if (/^SV/i.test(code)) return 'SV';
+  if (/^SM/i.test(code)) return 'SM';
+  if (/^S\d/i.test(code)) return 'SWSH';
+  if (/^M(\d|B)/i.test(code)) return 'MEGA';
+  return 'OLD';
+}
 function inScope(c) {
   if (S.rarity !== 'ALL' && c.rarity !== S.rarity) return false;
+  if (S.era !== 'ALL' && eraKey(c.code) !== S.era) return false;
   if (S.sets.size && !S.sets.has(c.set)) return false;
   if (S.q && !(c.name + ' ' + c.num + ' ' + c.set).toLowerCase().includes(S.q)) return false;
   if (S.pmin != null || S.pmax != null) {
@@ -108,7 +121,7 @@ function summary() {
   const have = scope.filter(c => owned.has(c.id));
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
-  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper;
+  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL';
   const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts'};
   const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
   chips();
@@ -249,7 +262,7 @@ function seg(id, key, after) {
     render();
   });
 }
-seg('rarity', 'rarity'); seg('show', 'show'); seg('basis', 'basis');
+seg('rarity', 'rarity'); seg('era', 'era'); seg('show', 'show'); seg('basis', 'basis');
 seg('group', 'group', () => localStorage.setItem(GKEY, S.group));
 $('sort').onchange = e => { S.sort = e.target.value; render(); };
 let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim().toLowerCase(); render(); }, 150); };
@@ -283,13 +296,13 @@ function compare(c) {
   if (!c.ct) return '';
   const b = c.buy, t = c.ct, win = ctCheaper(c);
   const tcg = b ? `<tr${b && !win ? ' class="win"' : ''}><td><b>TCGplayer</b><div class="sm2">${COND[b.cond] || esc(b.cond)} · ${esc(b.seller)}</div></td>
-      <td>${money(b.price + b.ship)}<div class="sm2">${b.ship ? money(b.price) + ' + ' + money(b.ship) + ' ship' : 'Free shipping'}</div></td></tr>`
+      <td>${money(b.price)}<div class="sm2">${b.ship ? '+ ' + money(b.ship) + ' ship per seller' : 'Free shipping'}</div></td></tr>`
     : '<tr><td><b>TCGplayer</b><div class="sm2">No listings</div></td><td>—</td></tr>';
   const ct = `<tr${win ? ' class="win"' : ''}><td><b>CardTrader</b><div class="sm2">${CTCOND[t.cond] || esc(t.cond)} · ${esc(t.seller)}${t.country ? ', ' + esc(t.country) : ''}${t.zero ? ' <span class="tag">Zero</span>' : ''} · ${t.n} offer${t.n === 1 ? '' : 's'}</div></td>
-      <td>${money(t.price)}<div class="sm2">Card only</div></td></tr>`;
+      <td>${money(t.price)}<div class="sm2">${t.zero ? '+ one box for all CT cards' : '+ ship per seller'}</div></td></tr>`;
   return `<h3 style="font-size:14px;margin:16px 0 4px">Compare stores</h3>
     <table class="num cmp">${tcg}${ct}</table>
-    <p class="sm2">CardTrader price is the card only. Shipping and fees are extra.</p>
+    <p class="sm2">Card prices only. Shipping is shared across a basket, so Buy these compares totals with shipping.</p>
     <p class="sm2"><a href="${esc(t.url)}" target="_blank" rel="noopener">Open on CardTrader</a></p>`;
 }
 function details(id) {
@@ -781,6 +794,7 @@ function applyParams() {
     S[key] = val; $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   };
   pick('rarity', 'rarity', p.get('rarity'));
+  pick('era', 'era', p.get('era'));
   pick('show', 'show', p.get('show'));
   pick('group', 'group', p.get('group'));
   p.getAll('set').forEach(s => S.sets.add(s));
