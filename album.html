@@ -41,7 +41,6 @@
         <button data-v="AR" aria-pressed="false" title="Art Rare">AR</button>
         <button data-v="CSR" aria-pressed="false" title="Character Super Rare (Sword &amp; Shield)">CSR</button>
         <button data-v="CHR" aria-pressed="false" title="Character Rare (Sword &amp; Shield, Sun &amp; Moon)">CHR</button>
-        <button data-v="UR" aria-pressed="false" title="Gold Ultra Rare">UR</button>
         <button data-v="SA" aria-pressed="false" title="Alt Art (Sword &amp; Shield)">SA</button>
       </div>
       <div class="seg" id="era" role="group" aria-label="Era">
@@ -74,6 +73,13 @@
           <div class="fg" id="storeGroup">
             <h4>Store</h4>
             <label class="ck"><input type="checkbox" id="ctCheap"> Cheaper on CardTrader</label>
+          </div>
+          <div class="fg">
+            <h4>Card type</h4>
+            <label class="ck"><input type="checkbox" class="kind" value="REG" checked> Regular Pokémon</label>
+            <label class="ck"><input type="checkbox" class="kind" value="EX" checked> ex</label>
+            <label class="ck"><input type="checkbox" class="kind" value="MEGA" checked> Mega ex</label>
+            <label class="ck"><input type="checkbox" class="kind" value="V" checked> V, VMAX, VSTAR</label>
           </div>
           <div class="fg">
             <h4>Trend</h4>
