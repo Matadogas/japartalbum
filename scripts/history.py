@@ -41,6 +41,35 @@ def merge_backfill(h, backfill):
     h["backfilled"] = backfill.get("fetched")
 
 
+def merge_weekly(h, backfill):
+    """Add TCGplayer weekly sales history for cards that have none yet.
+    Keeps every week already in h: the week list becomes the union, and all
+    rows are re-aligned to it, so older and newer backfills can be mixed."""
+    new_weeks = {b[0] for v in backfill["cards"].values() for b in v["b"]}
+    weeks = sorted(set(h["weeks"]) | new_weeks)
+    if weeks != h["weeks"]:
+        old = h["weeks"]
+        for row in h["cards"].values():
+            for key, empty in (("w", None), ("q", 0), ("l", None)):
+                if key in row:
+                    by_date = dict(zip(old, row[key]))
+                    row[key] = [by_date.get(wk, empty) for wk in weeks]
+        h["weeks"] = weeks
+    idx = {d: i for i, d in enumerate(weeks)}
+    added = 0
+    for cid, v in backfill["cards"].items():
+        row = h["cards"].setdefault(str(cid), {})
+        if any(x is not None for x in row.get("w", [])) or not v["b"]:
+            continue
+        w, q, l = [None] * len(weeks), [0] * len(weeks), [None] * len(weeks)
+        for date, market, sold, low, _high in v["b"]:
+            i = idx[date]
+            w[i], q[i], l[i] = cents(market), int(sold or 0), cents(low)
+        row["w"], row["q"], row["l"] = w, q, l
+        added += 1
+    return added
+
+
 def add_day(h, today, cards):
     """Add (or, on a re-run the same day, replace) today's daily prices."""
     days = h["days"]

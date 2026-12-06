@@ -20,14 +20,16 @@ RARITIES = [
     ("AR", "Art Rare", "raw_ar.json", 550),
     ("CSR", "Character Super Rare", "raw_csr.json", 40),
     ("CHR", "Character Rare", "raw_chr.json", 50),
-    ("UR", "Gold Ultra Rare", "raw_ur.json", 128),            # 142 on 2026-12-06
+    ("UR", "Gold Ultra Rare", "raw_ur.json", 74),             # 82 on 2026-12-06 (SWSH and SV only)
     ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json"), 57),  # 63 on 2026-12-06
 ]
-# Many old gold cards and some alt arts have no Near Mint or Lightly Played Japanese
-# listing at all, so these groups get their own lower bar instead of MIN_PRICED
-# (priced on 2026-12-06: UR 94 of 142, SA 50 of 63).
+# Some gold cards and alt arts have no Near Mint or Lightly Played Japanese
+# listing at all, so these groups get their own lower bar instead of MIN_PRICED.
 MIN_PRICED_GROUP = {"UR": 0.60, "SA": 0.70}
 SWSH_SET = re.compile(r"^S\d")   # S1a ... S12a, S6a, S7R, S8b; not SV, SM or S-P promos
+# The owner collects the modern eras only. Older gold cards (BW, XY, SM, Platinum)
+# are plain gold reprints, not art cards, so UR keeps Sword & Shield onward.
+MODERN_SET = re.compile(r"^(S\d|SV|M\d|MB)", re.I)
 
 
 def is_trainer(p):
@@ -73,6 +75,8 @@ def load_group(code, path):
     else:
         picked = [p for p in products if not is_trainer(p)]
         trainers = len(products) - len(picked)
+        if code == "UR":
+            picked = [p for p in picked if MODERN_SET.match(p.get("setCode") or "")]
     return [card(p, code) for p in picked], trainers, [r["fetched"] for r in raws]
 
 
@@ -167,6 +171,11 @@ if __name__ == "__main__":
     hist = history.load(prev if prev.exists() else SITE / "history.json")
     if (DATA / "backfill.json").exists():
         history.merge_backfill(hist, json.loads((DATA / "backfill.json").read_text()))
+    # Weekly history for cards added later (committed, so the daily job has it too).
+    for f in sorted((ROOT / "history").glob("backfill-*.json")):
+        n = history.merge_weekly(hist, json.loads(f.read_text()))
+        if n:
+            print("history: weekly sales added for %d cards from %s" % (n, f.name))
     today = meta["fetched"][:10]
     history.add_day(hist, today, cards)
     lows = history.derive(hist, cards)
