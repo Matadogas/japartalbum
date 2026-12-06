@@ -61,6 +61,10 @@
             <label class="ck"><input type="checkbox" id="gNM" checked> Near Mint</label>
             <label class="ck"><input type="checkbox" id="gLP" checked> Lightly Played</label>
           </div>
+          <div class="fg" id="storeGroup">
+            <h4>Store</h4>
+            <label class="ck"><input type="checkbox" id="ctCheap"> Cheaper on CardTrader</label>
+          </div>
           <div class="fg">
             <h4>Trend</h4>
             <div class="seg" id="trendSeg" role="group" aria-label="Trend">
@@ -76,6 +80,10 @@
           </div>
         </div>
       </details>
+      <div class="seg" id="group" role="group" aria-label="Group">
+        <button data-v="set" aria-pressed="true">By set</button>
+        <button data-v="all" aria-pressed="false">All cards</button>
+      </div>
       <select id="sort" aria-label="Sort">
         <option value="album">Newest set first</option>
         <option value="albumOld">Oldest set first</option>
@@ -84,6 +92,7 @@
         <option value="name">Name</option>
         <option value="drop">Falling most (30 days)</option>
         <option value="rise">Rising most (30 days)</option>
+        <option value="ctSave">Biggest CardTrader saving</option>
       </select>
       <div class="seg" id="basis" role="group" aria-label="Price">
         <button data-v="buy" aria-pressed="true" title="Cheapest Near Mint or Lightly Played listing">Cheapest</button>

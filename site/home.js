@@ -83,8 +83,8 @@ async function trend() {
   const market = sumRow(h, ids, h.weeks, 'w').concat(sumRow(h, ids, h.days, 'm'));
   const cheapest = sumRow(h, ids, h.days, 'd');
   el.innerHTML = lineChart([
-    {label: 'Market price', color: 'var(--ar)', points: market},
-    {label: 'Cheapest copies', color: 'var(--ok)', points: cheapest},
+    {label: 'Market price', short: 'Market', color: 'var(--ar)', points: market},
+    {label: 'Cheapest copies', short: 'Cheapest', color: 'var(--ok)', points: cheapest},
   ], {height: 300, width: 1100}) || '<div class="sm">No price history yet.</div>';
 }
 

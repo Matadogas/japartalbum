@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "japartalbum cart",
+  "version": "1.0.0",
+  "description": "Fills your TCGplayer cart with the cards you pick on japartalbum.",
+  "permissions": ["scripting", "tabs"],
+  "host_permissions": ["https://www.tcgplayer.com/*"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://matadogas.github.io/japartalbum/*", "http://127.0.0.1:8787/*"],
+      "js": ["site.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
