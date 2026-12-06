@@ -82,7 +82,7 @@ def our_cards():
     cards = []
     for code, _name, path, _floor in build.RARITIES:
         cards += build.load_group(code, path)[0]
-    return cards
+    return cards + build.secret_cards()
 
 
 def match(cards, blueprints):
@@ -96,7 +96,7 @@ def match(cards, blueprints):
         by_num[norm_num(b["fixed_properties"]["collector_number"])].append(b)
     found, left, pending = {}, [], collections.defaultdict(list)
     for c in cards:
-        hits = by_tcg.get(c["id"], [])
+        hits = by_tcg.get(c["id"], []) if isinstance(c["id"], int) else []
         if len(hits) == 1:
             found[c["id"]] = (hits[0], "tcgplayer id")
         elif hits:
@@ -108,8 +108,11 @@ def match(cards, blueprints):
         base, _, variant = c["name"].partition(" (")
         mine = norm_name(base)
         cands = [b for b in by_num.get(norm_num(c["num"]), []) if b["id"] not in taken]
-        other = [b for b in cands if b.get("tcg_player_id")]  # linked to a different TCGplayer product
-        cands = [b for b in cands if not b.get("tcg_player_id")
+        # A blueprint linked to another TCGplayer product is a different card, unless this card has no
+        # TCGplayer id at all (the goals checklist), where only the set, number and name count.
+        tcg = isinstance(c["id"], int)
+        other = [b for b in cands if b.get("tcg_player_id")] if tcg else []
+        cands = [b for b in cands if (not tcg or not b.get("tcg_player_id"))
                  and (mine.startswith(norm_name(b["name"])) or norm_name(b["name"]).startswith(mine))]
         if variant:  # e.g. "(Jumbo)": only a blueprint that names the variant counts
             v = norm_name(variant.rstrip(")"))
@@ -154,6 +157,23 @@ def why_dropped(p, lang=JAPANESE):
     return None
 
 
+def site_fields(e):
+    """The c.ct object the site reads, from one entry of raw_cardtrader*.json.
+    None when the card has no copy for sale (the site reads c.ct as "has a price")."""
+    b = (e or {}).get("best") or {}
+    if not b:
+        return None
+    z = (e.get("zero") or [{}])[0]
+    top = e.get("top") or [b]
+    return {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
+            "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"], "url": e["url"],
+            # cheapest CardTrader Zero copy and how many there are, for a Zero basket
+            "z": z.get("price_usd"), "zn": e.get("n_zero"),
+            # [seller, country, condition, price, CT Zero] for the 3 cheapest copies
+            "top": [[k.get("seller"), k.get("country"), k.get("condition"), k.get("price_usd"), bool(k.get("ct_zero"))]
+                    for k in top[:3]]}
+
+
 def to_usd(cents, currency, fx):
     if currency == "USD":
         return round(cents / 100, 2)
@@ -171,7 +191,7 @@ def run(cards=None, out_file=OUT, lang=JAPANESE, expansions_by_set=None, budget=
     """Japanese album by default. The vintage binder passes its own cards, English,
     and a {TCGplayer set name: CardTrader expansion id} map, since its set codes repeat
     (RR is both Team Rocket Returns and Rising Rivals)."""
-    word = "English" if lang == ENGLISH else "Japanese"
+    word = {ENGLISH: "English", JAPANESE: "Japanese", "it": "Italian"}.get(lang, lang)
     tok = token()
     if not tok:
         print("CardTrader: no token (CARDTRADER_TOKEN or .secrets/cardtrader_token); skipped, file unchanged.")
@@ -238,6 +258,8 @@ def run(cards=None, out_file=OUT, lang=JAPANESE, expansions_by_set=None, budget=
         for p in products.get(b["id"], []):
             plang = str((p.get("properties_hash") or {}).get("pokemon_language"))
             reason = why_dropped(p, lang)
+            if reason is None and c.get("first_edition") and not (p.get("properties_hash") or {}).get("first_edition"):
+                reason = "not 1st Edition"
             price = p.get("price") or {}
             cents, cur = price.get("cents", p.get("price_cents")), price.get("currency", p.get("price_currency"))
             usd = to_usd(cents, cur, fx) if reason is None and cents is not None else None
@@ -260,7 +282,9 @@ def run(cards=None, out_file=OUT, lang=JAPANESE, expansions_by_set=None, budget=
         out[str(c["id"])] = {"blueprint_id": b["id"], "url": "https://www.cardtrader.com/en/cards/%d" % b["id"],
                              "match": how, "n": len(kept), "best": kept[0] if kept else None,
                              # cheapest CardTrader Zero copies: one shipment from the hub for the whole cart
-                             "zero": zero[:5], "n_zero": len(zero)}
+                             "zero": zero[:5], "n_zero": len(zero),
+                             # the 3 cheapest copies, so the site can say which seller to look for
+                             "top": kept[:3]}
 
     offered = sum(1 for e in out.values() if e["best"])
     if len(out) < MIN_MATCHED * len(cards) or not offered:

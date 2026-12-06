@@ -16,7 +16,11 @@ function kindOf(name) {
 // The vintage binder reads like a binder: oldest set first.
 const S = {rarity:'ALL', era:'ALL', kinds: new Set(KINDS), show:'all', sets: new Set(), sort: VINTAGE ? 'albumOld' : 'album', basis:'buy', q:'',
            pmin: null, pmax: null, grades: new Set(['NM', 'LP']), trend: 'any',
-           group: localStorage.getItem(GKEY) === 'all' ? 'all' : 'set', ctCheaper: false};
+           group: localStorage.getItem(GKEY) === 'all' ? 'all' : 'set', ctCheaper: false,
+           starOnly: false, changes: false};
+// 30-day price change: TCGplayer market, else PriceCharting (vintage ex, Gold Star, Crystal).
+const chg = c => c.t30 ?? (c.pc ? c.pc.t30 : null);
+const sk = c => 'v:' + c.id;   // priority list key (stars exist in the vintage binder only)
 const price = (c, basis = S.basis) => priceOf(c, basis);
 // CardTrader (c.ct) has the card price only. TCGplayer is compared with shipping.
 const CTCOND = {'Near Mint': 'NM', 'Slightly Played': 'SP', 'Mint': 'Mint'};
@@ -36,8 +40,8 @@ function eraKey(c) {
   const code = c.code;
   if (/^SV/i.test(code)) return 'SV';
   if (/^SM/i.test(code)) return 'SM';
-  if (/^S\d/i.test(code)) return 'SWSH';
-  if (/^M(\d|B)/i.test(code)) return 'MEGA';
+  if (/^S(\d|-P)/i.test(code)) return 'SWSH';
+  if (/^M(\d|B|C|G)/i.test(code)) return 'MEGA';
   return 'OLD';
 }
 function inScope(c) {
@@ -52,8 +56,9 @@ function inScope(c) {
   }
   if (S.grades.size < 2 && !(c.buy && S.grades.has(COND[c.buy.cond]))) return false;
   if (S.trend === 'low' && !c.newLow) return false;
-  if (S.trend === 'fall' && !(c.t30 < 0)) return false;
-  if (S.trend === 'rise' && !(c.t30 > 0)) return false;
+  if (S.trend === 'fall' && !(chg(c) < 0)) return false;
+  if (S.trend === 'rise' && !(chg(c) > 0)) return false;
+  if (S.starOnly && !starred.has(sk(c))) return false;
   if (S.ctCheaper && !ctCheaper(c)) return false;
   return true;
 }
@@ -69,7 +74,10 @@ function tile(c) {
   const alt = S.basis === 'buy' ? (c.market != null ? 'Market ' + money(c.market) : 'No market price')
                                 : (c.buy ? 'Cheapest ' + money(c.buy.price) : 'No listings');
   const cond = S.basis === 'buy' && c.buy ? COND[c.buy.cond] || c.buy.cond : '';
-  return `<article class="tile r-${c.rarity}${own ? ' own' : ''}" data-id="${c.id}">
+  const t = chg(c), move = S.changes && t != null && Math.abs(t) >= BIG_MOVE ? (t < 0 ? ' mv-down' : ' mv-up') : '';
+  return `<article class="tile r-${c.rarity}${own ? ' own' : ''}${move}" data-id="${c.id}">
+    ${VINTAGE ? starBtn(sk(c), c.name + ' ' + c.num) : ''}
+    ${S.changes ? `<div class="mvchip num">${t != null ? pctHtml(t, ' 30d') : '<span class="tr">No trend</span>'}</div>` : ''}
     <button class="pocket" aria-pressed="${own}" aria-label="${own ? 'Owned' : 'Missing'}: ${esc(c.name)} ${esc(c.num)}. Click to change.">
       <img loading="lazy" decoding="async" src="${pic(c, 200)}" srcset="${pic(c, 200)} 1x, ${pic(c, 400)} 2x" alt="">
       <span class="check">✓</span><span class="hint">${own ? 'Owned' : 'Mark owned'}</span>
@@ -79,7 +87,8 @@ function tile(c) {
       <div class="sub"><span class="rb">${RSHORT[c.rarity] || c.rarity}</span><span class="num">${esc(c.num)}</span></div>
       <div class="px num">${p != null ? `<b>${money(p)}</b>` : `<b class="flag">${noPrice(c)}</b>`}<span class="cond">${cond}</span>${c.skipped ? '<span class="cond flag" title="Cheaper listings far below market were skipped">*</span>' : ''}</div>
       ${c.ct ? `<div class="ctl num${ctCheaper(c) ? ' win' : ''}">CardTrader ${money(c.ct.price)}${ctCheaper(c) ? '<span class="tag">Cheaper</span>' : ''}</div>` : ''}
-      <div class="mk num">${alt}${c.t30 != null ? ' · ' + pctHtml(c.t30, ' 30d') : ''}</div>
+      ${c.pc && c.pc.u != null ? `<div class="mk num">PriceCharting ${money(c.pc.u)}</div>` : ''}
+      <div class="mk num">${alt}${t != null ? ' · ' + pctHtml(t, ' 30d') : ''}</div>
       ${c.newLow ? '<div class="nl">New low</div>' : ''}
       <div class="acts"><button data-act="info">Details</button><a href="${c.url}" target="_blank" rel="noopener">Buy</a></div>
     </div>
@@ -101,8 +110,9 @@ function sorted(list) {
     case 'priceDesc': return list.sort((a, b) => pv(b) - pv(a));
     case 'priceAsc': return list.sort((a, b) => pv(a) - pv(b));
     case 'name': return list.sort((a, b) => a.name.localeCompare(b.name) || numKey(a) - numKey(b));
-    case 'drop': return list.sort((a, b) => (a.t30 ?? 999) - (b.t30 ?? 999));
-    case 'rise': return list.sort((a, b) => (b.t30 ?? -999) - (a.t30 ?? -999));
+    case 'drop': return list.sort((a, b) => (chg(a) ?? 999) - (chg(b) ?? 999));
+    case 'rise': return list.sort((a, b) => (chg(b) ?? -999) - (chg(a) ?? -999));
+    case 'move': return list.sort((a, b) => Math.abs(chg(b) ?? 0) - Math.abs(chg(a) ?? 0));
     case 'ctSave': return list.sort((a, b) => (ctSaving(b) ?? -1e9) - (ctSaving(a) ?? -1e9));
     case 'albumOld': return list.sort((a, b) => a.date.localeCompare(b.date) || a.set.localeCompare(b.set) || numKey(a) - numKey(b));
     default: return list.sort((a, b) => b.date.localeCompare(a.date) || a.set.localeCompare(b.set) || numKey(a) - numKey(b));
@@ -147,7 +157,7 @@ function summary() {
   const have = scope.filter(c => owned.has(c.id));
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
-  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL' || S.kinds.size < KINDS.length;
+  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL' || S.kinds.size < KINDS.length || S.starOnly;
   const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts', EX: 'Pokémon-ex', STAR: 'Gold Stars',
                   LVX: 'LV.X cards', CRYSTAL: 'Crystal cards', WCD: 'World Championship Decks'};
   const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
@@ -223,7 +233,7 @@ const eraOfCard = c => (VINTAGE ? VERA[vEra(c)] : eraOf(c.code));
 function eraOf(code) {
   if (/^SM/i.test(code)) return 'Sun & Moon';
   if (/^SV/i.test(code)) return 'Scarlet & Violet';
-  if (/^S\d/i.test(code)) return 'Sword & Shield';
+  if (/^S(\d|-P)/i.test(code)) return 'Sword & Shield';
   return 'Mega';
 }
 // The set list in the Filters panel, grouped by era, newest first.
@@ -319,6 +329,11 @@ function seg(id, key, after) {
   });
 }
 seg('rarity', 'rarity'); seg('era', 'era'); seg('show', 'show'); seg('basis', 'basis');
+// "Starred" shows only the priority list; "Price changes" colours 10%+ moves and shows each 30-day change.
+[['starOnly', 'starOnly'], ['changes', 'changes']].forEach(([id, key]) => {
+  const b = $(id); if (!b) return;
+  b.onclick = () => { S[key] = !S[key]; b.setAttribute('aria-pressed', S[key]); render(); };
+});
 seg('group', 'group', () => localStorage.setItem(GKEY, S.group));
 $('sort').onchange = e => { S.sort = e.target.value; render(); };
 let qt; $('q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim().toLowerCase(); render(); }, 150); };
@@ -329,6 +344,12 @@ function toggle(id) {
   else { const el = document.querySelector(`.tile[data-id="${id}"]`); if (el) el.outerHTML = tile(byId.get(id)); summary(); }
 }
 $('album').addEventListener('click', e => {
+  const st = e.target.closest('[data-star]');
+  if (st) {
+    toggleStar(st.dataset.star);
+    if (S.starOnly) render(); else { const c = byId.get(+st.closest('.tile').dataset.id); st.outerHTML = starBtn(sk(c), c.name + ' ' + c.num); summary(); }
+    return;
+  }
   const setBtn = e.target.closest('[data-setall]');
   if (setBtn) {
     const cards = CARDS.filter(c => c.set === setBtn.dataset.setall && inScope(c));
@@ -344,8 +365,9 @@ $('album').addEventListener('click', e => {
 // eBay search: ungraded Japanese auctions (English in the vintage binder), ending soonest first.
 // The query is the card name and number, without variant text like "(Jumbo)".
 // World Championship Decks search by year and player, with no card filters.
-function ebayUrl(c) {
-  const base = 'https://www.ebay.com/sch/i.html?_sacat=0&_from=R40&LH_Auction=1&_sop=1&_nkw=';
+// auctions = false: every listing (Buy It Now too), lowest price plus shipping first.
+function ebayUrl(c, auctions = true) {
+  const base = 'https://www.ebay.com/sch/i.html?_sacat=0&_from=R40' + (auctions ? '&LH_Auction=1&_sop=1' : '&_sop=15') + '&_nkw=';
   if (c.ebay) return base + encodeURIComponent(c.ebay);
   const q = `${c.name.replace(/\s*\([^)]*\)/g, '')} ${c.num}`.replace(/\s+/g, ' ').trim();
   return base + encodeURIComponent(q) + `&Graded=No&Language=${VINTAGE ? 'English' : 'Japanese'}`;
@@ -359,10 +381,16 @@ function compare(c) {
     : '<tr><td><b>TCGplayer</b><div class="sm2">No listings</div></td><td>—</td></tr>';
   const ct = `<tr${win ? ' class="win"' : ''}><td><b>CardTrader</b><div class="sm2">${CTCOND[t.cond] || esc(t.cond)} · ${esc(t.seller)}${t.country ? ', ' + esc(t.country) : ''}${t.zero ? ' <span class="tag">Zero</span>' : ''} · ${t.n} offer${t.n === 1 ? '' : 's'}</div></td>
       <td>${money(t.price)}<div class="sm2">${t.zero ? '+ one box for all CT cards' : '+ ship per seller'}</div></td></tr>`;
+  // CardTrader's card page lists every language, graded copies too, so name the copies to look for.
+  const lang = VINTAGE ? 'EN' : 'JP';
+  const top = (t.top || [[t.seller, t.country, t.cond, t.price, t.zero]]).map(([s, co, cd, p, z]) =>
+    `<tr><td>${esc(s)}${co ? ', ' + esc(co) : ''}${z ? ' <span class="tag">Zero</span>' : ''}</td><td>${CTCOND[cd] || esc(cd)}</td><td>${money(p)}</td></tr>`).join('');
   return `<h3 style="font-size:14px;margin:16px 0 4px">Compare stores</h3>
     <table class="num cmp">${tcg}${ct}</table>
     <p class="sm2">Card prices only. Shipping is shared across a basket, so Buy these compares totals with shipping.</p>
-    <p class="sm2"><a href="${esc(t.url)}" target="_blank" rel="noopener">Open on CardTrader</a></p>`;
+    <h3 style="font-size:14px;margin:12px 0 4px">CardTrader copies (${VINTAGE ? 'English' : 'Japanese'}, ungraded)</h3>
+    <table class="num"><tr><th>Seller</th><th>Grade</th><th>Price</th></tr>${top}</table>
+    <p class="sm2">CardTrader shows every language first. Under Language, tick <b>${lang}</b> to see these copies.</p>`;
 }
 function details(id) {
   const c = byId.get(id), own = owned.has(id), d = $('dlg');
@@ -374,11 +402,15 @@ function details(id) {
       <tr><td>${c.rarity === 'WCD' ? 'Cheapest sealed' : 'Cheapest NM/LP'}</td><td>${c.buy ? money(c.buy.price) : '—'}</td></tr></table>
       ${c.over ? `<p class="sm flag">The cheapest copy for sale asks ${money(c.over)}, over 3 times market price. It is left out of the budget.</p>` : ''}
       ${c.id < 0 ? `<p class="sm">TCGplayer sells this deck only as single cards (${c.singles || 'some'} listed). The picture is its most valuable card.</p>` : ''}
+      ${c.pc ? `<h3 style="font-size:14px;margin:16px 0 4px">PriceCharting guide</h3>
+      <table class="num"><tr><td>Ungraded</td><td>${c.pc.u != null ? money(c.pc.u) : '—'}</td></tr>
+      <tr><td>Grade 9</td><td>${c.pc.g9 != null ? money(c.pc.g9) : '—'}</td></tr>
+      <tr><td>PSA 10</td><td>${c.pc.p10 != null ? money(c.pc.p10) : '—'}</td></tr></table>` : ''}
       ${compare(c)}
       <h3 style="font-size:14px;margin:16px 0 4px">Cheapest listings</h3>
       <table class="num"><tr><th>Seller</th><th>Grade</th><th>Price</th><th>Ship</th></tr>${rows || '<tr><td colspan="4">None</td></tr>'}</table>
       ${c.skipped ? '<p class="sm flag">Listings far below market price were skipped.</p>' : ''}
-      <div class="row"><button class="primary" data-own>${own ? 'Mark missing' : 'Mark owned'}</button><a href="${c.url}" target="_blank" rel="noopener">Open on TCGplayer</a><a href="${esc(ebayUrl(c))}" target="_blank" rel="noopener">eBay auctions</a></div>
+      <div class="row"><button class="primary" data-own>${own ? 'Mark missing' : 'Mark owned'}</button><a href="${c.url}" target="_blank" rel="noopener">Open on TCGplayer</a>${c.ct ? `<a href="${esc(c.ct.url)}" target="_blank" rel="noopener">Open on CardTrader</a>` : ''}<a href="${esc(ebayUrl(c))}" target="_blank" rel="noopener">eBay auctions</a><a href="${esc(ebayUrl(c, false))}" target="_blank" rel="noopener">eBay listings</a>${c.pc ? `<a href="${esc(c.pc.url)}" target="_blank" rel="noopener">PriceCharting</a>` : ''}</div>
     </div>
     <div class="trend">
       <h3>Price trend</h3>
@@ -391,6 +423,7 @@ function details(id) {
       </div>
       ${c.newLow ? `<p class="newlow">New low today: ${money(c.buy.price)}, old low ${money(c.newLow)}</p>` : ''}
       <div id="dlgChart"><div class="sm">Loading chart…</div></div>
+      ${c.pc ? '<h3 style="font-size:14px;margin:14px 0 4px">PriceCharting, monthly</h3><div id="pcChart"><div class="sm">Loading chart…</div></div>' : ''}
     </div></div>`;
   d.querySelector('.x').onclick = () => d.close();
   d.querySelector('[data-own]').onclick = () => { toggle(id); d.close(); };
@@ -403,6 +436,10 @@ function details(id) {
       {label: 'Cheapest NM/LP', short: 'Cheapest', color: 'var(--ok)', points: s.cheapest},
     ], {fmt: v => v < 20 ? money(v) : money0(v)});
     el.innerHTML = chart || '<div class="sm">No price history yet.</div>';
+  });
+  if (c.pc) loadPcHistory().then(h => {
+    const el = d.querySelector('#pcChart'); if (!el) return;
+    el.innerHTML = pcChart(h, c.pc.k) || '<div class="sm">No PriceCharting history yet.</div>';
   });
 }
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
@@ -680,6 +717,13 @@ function mixBasket(items, start) {
   }
   return {side, pick, cost: basketCost(items, side, pick)};
 }
+// The site has no CardTrader key, so the CardTrader cart is filled by a GitHub job
+// (.github/workflows/ct-cart.yml) that reads this prefilled issue. It runs only for the owner.
+function ctCartUrl(cards) {
+  const ids = cards.map(c => ((c.ct && c.ct.url) || '').match(/cards\/(\d+)/)).filter(Boolean).map(m => m[1]);
+  const body = `Fill my CardTrader cart from japartalbum (${ids.length} cards).\n\nlang: ${VINTAGE ? 'en' : 'jp'}\nreplace: yes\ncards: ${ids.join(' ')}\n`;
+  return 'https://github.com/Matadogas/japartalbum/issues/new?title=' + encodeURIComponent('Fill CardTrader cart') + '&body=' + encodeURIComponent(body);
+}
 function comparePlans(items) {
   const allT = items.map(() => 'T');
   const tcgOnly = {side: allT, pick: items.map(it => it.pick), cost: basketCost(items, allT, items.map(it => it.pick))};
@@ -795,7 +839,16 @@ function buyDialog() {
           US import fees may apply and are not included.</p>
         ${ct.n ? `<details><summary>Cards for CardTrader (${ct.n}, ${money(ct.cards)})</summary>
           <table class="num">${ctCards.map(c => `<tr><td>${esc(c.name)} ${esc(c.num)}</td><td>${esc(c.set.replace(/:.*/, ''))}</td><td>${money(ctz(c))}</td><td><a href="${c.ct.url}" target="_blank" rel="noopener">Open</a></td></tr>`).join('')}</table>
-          <div class="row"><button type="button" id="ctCopy">Copy list</button></div></details>` : ''}`;
+          <div class="row"><button type="button" id="ctCopy">Copy list</button></div></details>
+        <h4>Fill your CardTrader cart (${ct.n} cards)</h4>
+        <ol class="steps">
+          <li>Click <b>Fill my CardTrader cart</b>. GitHub opens with the card list.</li>
+          <li>On GitHub, click <b>Create</b>. About a minute later the cards are in your CardTrader cart, and GitHub replies with what it added.</li>
+          <li>Click <b>Open CardTrader cart</b> and check out. Sign in with Google if CardTrader asks.</li>
+        </ol>
+        <div class="row"><a class="primary" href="${esc(ctCartUrl(ctCards))}" target="_blank" rel="noopener">Fill my CardTrader cart</a>
+          <a href="https://www.cardtrader.com/en/cart/edit" target="_blank" rel="noopener">Open CardTrader cart</a></div>
+        <p class="sm">It takes the cheapest CardTrader Zero copy of each card at that moment, so the total can differ a little. It empties the CardTrader cart first.</p>` : ''}`;
     })() : `<table class="num"><tr><th>Plan</th><th>Cards</th><th>Shipping</th><th>Sellers</th><th>Total</th></tr>
         ${row('Cheapest copies', cheap)}${row('Lowest total', best, 'best')}</table>
       <p class="sm">Shipping is one fee per seller. Sales tax not included.</p>`;

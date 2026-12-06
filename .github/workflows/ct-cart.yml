@@ -1,0 +1,43 @@
+name: Fill CardTrader cart
+
+# "Buy these" on the site opens a GitHub issue titled "Fill CardTrader cart" with the card list.
+# This job puts those cards in the japartalbum CardTrader cart, replies on the issue and closes it.
+# It runs only for issues the repo owner opened, and it never buys anything.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ct-cart
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    if: startsWith(github.event.issue.title, 'Fill CardTrader cart') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Put the cards in the CardTrader cart
+        run: python3 scripts/ct_cart.py
+        env:
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
+          BODY: ${{ github.event.issue.body }}
+
+      - name: Reply and close the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          if [ -s data/ct_cart.md ]; then
+            gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body-file data/ct_cart.md
+          else
+            gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body "The cart job stopped before it could fill the cart. The Actions run log says why."
+          fi
+          gh issue close "$N" -R "$GITHUB_REPOSITORY"

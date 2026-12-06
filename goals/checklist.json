@@ -1,0 +1,9167 @@
+{
+ "source": "Pokemon.xlsx",
+ "cards": [
+  {
+   "key": "1e07b0e49a",
+   "theme": "Team Rocket",
+   "name": "Dark Alakazam",
+   "set": "Team Rocket",
+   "num": "1",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "b1c38bfc41",
+   "theme": "Team Rocket",
+   "name": "Dark Arbok",
+   "set": "Team Rocket",
+   "num": "2",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "9d7b0eef8d",
+   "theme": "Team Rocket",
+   "name": "Dark Blastoise",
+   "set": "Team Rocket",
+   "num": "3",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1943ae34c1",
+   "theme": "Team Rocket",
+   "name": "Dark Charizard",
+   "set": "Team Rocket",
+   "num": "4",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "791756a2f1",
+   "theme": "Team Rocket",
+   "name": "Dark Dragonite",
+   "set": "Team Rocket",
+   "num": "5",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "0a325322e9",
+   "theme": "Team Rocket",
+   "name": "Dark Dugtrio",
+   "set": "Team Rocket",
+   "num": "6",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "685cb6b00b",
+   "theme": "Team Rocket",
+   "name": "Dark Golbat",
+   "set": "Team Rocket",
+   "num": "7",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "e33bd2f384",
+   "theme": "Team Rocket",
+   "name": "Dark Gyarados",
+   "set": "Team Rocket",
+   "num": "8",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1e5d25c8db",
+   "theme": "Team Rocket",
+   "name": "Dark Hypno",
+   "set": "Team Rocket",
+   "num": "9",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "81c28620bb",
+   "theme": "Team Rocket",
+   "name": "Dark Machamp",
+   "set": "Team Rocket",
+   "num": "10",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "8dd3e2ef91",
+   "theme": "Team Rocket",
+   "name": "Dark Magneton",
+   "set": "Team Rocket",
+   "num": "11",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "2f3a74317d",
+   "theme": "Team Rocket",
+   "name": "Dark Slowbro",
+   "set": "Team Rocket",
+   "num": "12",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "cae579c47a",
+   "theme": "Team Rocket",
+   "name": "Dark Vileplume",
+   "set": "Team Rocket",
+   "num": "13",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "f953fd4ec1",
+   "theme": "Team Rocket",
+   "name": "Dark Weezing",
+   "set": "Team Rocket",
+   "num": "14",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1effe98382",
+   "theme": "Team Rocket",
+   "name": "Here Comes Team Rocket!",
+   "set": "Team Rocket",
+   "num": "15",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "f63ef77eb3",
+   "theme": "Team Rocket",
+   "name": "Rocket's Sneak Attack",
+   "set": "Team Rocket",
+   "num": "16",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1f1d4c898a",
+   "theme": "Team Rocket",
+   "name": "Rainbow Energy",
+   "set": "Team Rocket",
+   "num": "17",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "727bade1fa",
+   "theme": "Team Rocket",
+   "name": "Dark Alakazam",
+   "set": "Team Rocket",
+   "num": "18",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "0e42cb2044",
+   "theme": "Team Rocket",
+   "name": "Dark Arbok",
+   "set": "Team Rocket",
+   "num": "19",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "8939742fdb",
+   "theme": "Team Rocket",
+   "name": "Dark Blastoise",
+   "set": "Team Rocket",
+   "num": "20",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "469aa512a3",
+   "theme": "Team Rocket",
+   "name": "Dark Charizard",
+   "set": "Team Rocket",
+   "num": "21",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "d8288c5565",
+   "theme": "Team Rocket",
+   "name": "Dark Dragonite",
+   "set": "Team Rocket",
+   "num": "22",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "f59098bc17",
+   "theme": "Team Rocket",
+   "name": "Dark Dugtrio",
+   "set": "Team Rocket",
+   "num": "23",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "46d8b1802e",
+   "theme": "Team Rocket",
+   "name": "Dark Golbat",
+   "set": "Team Rocket",
+   "num": "24",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "fc6910b5b2",
+   "theme": "Team Rocket",
+   "name": "Dark Gyarados",
+   "set": "Team Rocket",
+   "num": "25",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "3a2c01fc52",
+   "theme": "Team Rocket",
+   "name": "Dark Hypno",
+   "set": "Team Rocket",
+   "num": "26",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "ad5dc5893d",
+   "theme": "Team Rocket",
+   "name": "Dark Machamp",
+   "set": "Team Rocket",
+   "num": "27",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "d5f5c2415b",
+   "theme": "Team Rocket",
+   "name": "Dark Magneton",
+   "set": "Team Rocket",
+   "num": "28",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "5054acfabb",
+   "theme": "Team Rocket",
+   "name": "Dark Slowbro",
+   "set": "Team Rocket",
+   "num": "29",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "890ef83cd2",
+   "theme": "Team Rocket",
+   "name": "Dark Vileplume",
+   "set": "Team Rocket",
+   "num": "30",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "a0853194f8",
+   "theme": "Team Rocket",
+   "name": "Dark Weezing",
+   "set": "Team Rocket",
+   "num": "31",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "4c371636de",
+   "theme": "Team Rocket",
+   "name": "Dark Charmeleon",
+   "set": "Team Rocket",
+   "num": "32",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "7ce2a847a5",
+   "theme": "Team Rocket",
+   "name": "Dark Dragonair",
+   "set": "Team Rocket",
+   "num": "33",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "ca959fe00c",
+   "theme": "Team Rocket",
+   "name": "Dark Electrode",
+   "set": "Team Rocket",
+   "num": "34",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "b1ae4b3c1d",
+   "theme": "Team Rocket",
+   "name": "Dark Flareon",
+   "set": "Team Rocket",
+   "num": "35",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "5d65acce38",
+   "theme": "Team Rocket",
+   "name": "Dark Gloom",
+   "set": "Team Rocket",
+   "num": "36",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "ddeb763019",
+   "theme": "Team Rocket",
+   "name": "Dark Golduck",
+   "set": "Team Rocket",
+   "num": "37",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "2c3395eccf",
+   "theme": "Team Rocket",
+   "name": "Dark Jolteon",
+   "set": "Team Rocket",
+   "num": "38",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "5b067c70b9",
+   "theme": "Team Rocket",
+   "name": "Dark Kadabra",
+   "set": "Team Rocket",
+   "num": "39",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "e4635d400f",
+   "theme": "Team Rocket",
+   "name": "Dark Machoke",
+   "set": "Team Rocket",
+   "num": "40",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "de1b023b39",
+   "theme": "Team Rocket",
+   "name": "Dark Muk",
+   "set": "Team Rocket",
+   "num": "41",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "f0c617fba7",
+   "theme": "Team Rocket",
+   "name": "Dark Persian",
+   "set": "Team Rocket",
+   "num": "42",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "5cb67c967d",
+   "theme": "Team Rocket",
+   "name": "Dark Primeape",
+   "set": "Team Rocket",
+   "num": "43",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "30558bc5a2",
+   "theme": "Team Rocket",
+   "name": "Dark Rapidash",
+   "set": "Team Rocket",
+   "num": "44",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "e4f5e88cae",
+   "theme": "Team Rocket",
+   "name": "Dark Vaporeon",
+   "set": "Team Rocket",
+   "num": "45",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "a3173df27e",
+   "theme": "Team Rocket",
+   "name": "Dark Wartortle",
+   "set": "Team Rocket",
+   "num": "46",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "d230668ccd",
+   "theme": "Team Rocket",
+   "name": "Magikarp",
+   "set": "Team Rocket",
+   "num": "47",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "9f9d7ea208",
+   "theme": "Team Rocket",
+   "name": "Porygon",
+   "set": "Team Rocket",
+   "num": "48",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "7725ad647f",
+   "theme": "Team Rocket",
+   "name": "Abra",
+   "set": "Team Rocket",
+   "num": "49",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "a7a057505a",
+   "theme": "Team Rocket",
+   "name": "Charmander",
+   "set": "Team Rocket",
+   "num": "50",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "87923b7798",
+   "theme": "Team Rocket",
+   "name": "Dark Raticate",
+   "set": "Team Rocket",
+   "num": "51",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "14fff6e14f",
+   "theme": "Team Rocket",
+   "name": "Diglett",
+   "set": "Team Rocket",
+   "num": "52",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "0026bcd693",
+   "theme": "Team Rocket",
+   "name": "Dratini",
+   "set": "Team Rocket",
+   "num": "53",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "23e900dfd8",
+   "theme": "Team Rocket",
+   "name": "Drowzee",
+   "set": "Team Rocket",
+   "num": "54",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "ed9c870bc6",
+   "theme": "Team Rocket",
+   "name": "Eevee",
+   "set": "Team Rocket",
+   "num": "55",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "c21718e196",
+   "theme": "Team Rocket",
+   "name": "Ekans",
+   "set": "Team Rocket",
+   "num": "56",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1d7f3a4494",
+   "theme": "Team Rocket",
+   "name": "Grimer",
+   "set": "Team Rocket",
+   "num": "57",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "175e7e2b0e",
+   "theme": "Team Rocket",
+   "name": "Koffing",
+   "set": "Team Rocket",
+   "num": "58",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "5b6a8418d0",
+   "theme": "Team Rocket",
+   "name": "Machop",
+   "set": "Team Rocket",
+   "num": "59",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "e147ce2197",
+   "theme": "Team Rocket",
+   "name": "Magnemite",
+   "set": "Team Rocket",
+   "num": "60",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "6d0af3a367",
+   "theme": "Team Rocket",
+   "name": "Mankey",
+   "set": "Team Rocket",
+   "num": "61",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "fde599ea36",
+   "theme": "Team Rocket",
+   "name": "Meowth",
+   "set": "Team Rocket",
+   "num": "62",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "cd39a6c258",
+   "theme": "Team Rocket",
+   "name": "Oddish",
+   "set": "Team Rocket",
+   "num": "63",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "44b18385de",
+   "theme": "Team Rocket",
+   "name": "Ponyta",
+   "set": "Team Rocket",
+   "num": "64",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "6023570fc3",
+   "theme": "Team Rocket",
+   "name": "Psyduck",
+   "set": "Team Rocket",
+   "num": "65",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "72b5c9bae0",
+   "theme": "Team Rocket",
+   "name": "Rattata",
+   "set": "Team Rocket",
+   "num": "66",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "1c80069ca5",
+   "theme": "Team Rocket",
+   "name": "Slowpoke",
+   "set": "Team Rocket",
+   "num": "67",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "acaa192b6f",
+   "theme": "Team Rocket",
+   "name": "Squirtle",
+   "set": "Team Rocket",
+   "num": "68",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "821540e066",
+   "theme": "Team Rocket",
+   "name": "Voltorb",
+   "set": "Team Rocket",
+   "num": "69",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "a5875a07fc",
+   "theme": "Team Rocket",
+   "name": "Zubat",
+   "set": "Team Rocket",
+   "num": "70",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "0f749fbdbe",
+   "theme": "Team Rocket",
+   "name": "Here Comes Team Rocket!",
+   "set": "Team Rocket",
+   "num": "71",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "be75026562",
+   "theme": "Team Rocket",
+   "name": "Rocket's Sneak Attack",
+   "set": "Team Rocket",
+   "num": "72",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "da55c136bb",
+   "theme": "Team Rocket",
+   "name": "The Boss's Way",
+   "set": "Team Rocket",
+   "num": "73",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "e51651b32d",
+   "theme": "Team Rocket",
+   "name": "Challenge!",
+   "set": "Team Rocket",
+   "num": "74",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "f41f14617c",
+   "theme": "Team Rocket",
+   "name": "Digger",
+   "set": "Team Rocket",
+   "num": "75",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "7775c2d909",
+   "theme": "Team Rocket",
+   "name": "Imposter Oak's Revenge",
+   "set": "Team Rocket",
+   "num": "76",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "d969a75e00",
+   "theme": "Team Rocket",
+   "name": "Nightly Garbage Run",
+   "set": "Team Rocket",
+   "num": "77",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "934beaf731",
+   "theme": "Team Rocket",
+   "name": "Goop Gas Attack",
+   "set": "Team Rocket",
+   "num": "78",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "0ae137c05b",
+   "theme": "Team Rocket",
+   "name": "Sleep!",
+   "set": "Team Rocket",
+   "num": "79",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "33500f308f",
+   "theme": "Team Rocket",
+   "name": "Rainbow Energy",
+   "set": "Team Rocket",
+   "num": "80",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "46df2b982c",
+   "theme": "Team Rocket",
+   "name": "Full Heal Energy",
+   "set": "Team Rocket",
+   "num": "81",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "b0360c43cd",
+   "theme": "Team Rocket",
+   "name": "Potion Energy",
+   "set": "Team Rocket",
+   "num": "82",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "9206a761ba",
+   "theme": "Team Rocket",
+   "name": "Dark Raichu",
+   "set": "Team Rocket",
+   "num": "83",
+   "lang": "Italian",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "bb093dab4a",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Moltres",
+   "set": "Gym Heroes",
+   "num": "1",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b40656bc9f",
+   "theme": "Gym Heroes",
+   "name": "Brock's Rhydon",
+   "set": "Gym Heroes",
+   "num": "2",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c5f7bd39ab",
+   "theme": "Gym Heroes",
+   "name": "Erika's Clefable",
+   "set": "Gym Heroes",
+   "num": "3",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9b95562ec8",
+   "theme": "Gym Heroes",
+   "name": "Erika's Dragonair",
+   "set": "Gym Heroes",
+   "num": "4",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8833733d89",
+   "theme": "Gym Heroes",
+   "name": "Erika's Vileplume",
+   "set": "Gym Heroes",
+   "num": "5",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "bcbdb839d6",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Electabuzz",
+   "set": "Gym Heroes",
+   "num": "6",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4236e980f0",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Fearow",
+   "set": "Gym Heroes",
+   "num": "7",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "2452baae4e",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Magneton",
+   "set": "Gym Heroes",
+   "num": "8",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "feda8c5145",
+   "theme": "Gym Heroes",
+   "name": "Misty's Seadra",
+   "set": "Gym Heroes",
+   "num": "9",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "82607b7103",
+   "theme": "Gym Heroes",
+   "name": "Misty's Tentacruel",
+   "set": "Gym Heroes",
+   "num": "10",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "2012ec5371",
+   "theme": "Gym Heroes",
+   "name": "Rocket's Hitmonchan",
+   "set": "Gym Heroes",
+   "num": "11",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c0675ec50a",
+   "theme": "Gym Heroes",
+   "name": "Rocket's Moltres",
+   "set": "Gym Heroes",
+   "num": "12",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0b79c659e9",
+   "theme": "Gym Heroes",
+   "name": "Rocket's Scyther",
+   "set": "Gym Heroes",
+   "num": "13",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0274c8f410",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Gengar",
+   "set": "Gym Heroes",
+   "num": "14",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f6f4b1d6fa",
+   "theme": "Gym Heroes",
+   "name": "Brock",
+   "set": "Gym Heroes",
+   "num": "15",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e48df81378",
+   "theme": "Gym Heroes",
+   "name": "Erika",
+   "set": "Gym Heroes",
+   "num": "16",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9d6c7ebfa1",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge",
+   "set": "Gym Heroes",
+   "num": "17",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a7c24f4b1e",
+   "theme": "Gym Heroes",
+   "name": "Misty",
+   "set": "Gym Heroes",
+   "num": "18",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a35fb1b58f",
+   "theme": "Gym Heroes",
+   "name": "The Rocket's Trap",
+   "set": "Gym Heroes",
+   "num": "19",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8c22c124d6",
+   "theme": "Gym Heroes",
+   "name": "Brock's Golem",
+   "set": "Gym Heroes",
+   "num": "20",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "23927cd181",
+   "theme": "Gym Heroes",
+   "name": "Brock's Onix",
+   "set": "Gym Heroes",
+   "num": "21",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "240950eed6",
+   "theme": "Gym Heroes",
+   "name": "Brock's Rhyhorn",
+   "set": "Gym Heroes",
+   "num": "22",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4ab2d305af",
+   "theme": "Gym Heroes",
+   "name": "Brock's Sandslash",
+   "set": "Gym Heroes",
+   "num": "23",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6404f40433",
+   "theme": "Gym Heroes",
+   "name": "Brock's Zubat",
+   "set": "Gym Heroes",
+   "num": "24",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4529c97b0c",
+   "theme": "Gym Heroes",
+   "name": "Erika's Clefairy",
+   "set": "Gym Heroes",
+   "num": "25",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a87e248544",
+   "theme": "Gym Heroes",
+   "name": "Erika's Victreebel",
+   "set": "Gym Heroes",
+   "num": "26",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c049110d66",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Electabuzz",
+   "set": "Gym Heroes",
+   "num": "27",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8355d92526",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Raichu",
+   "set": "Gym Heroes",
+   "num": "28",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ccb2a4b691",
+   "theme": "Gym Heroes",
+   "name": "Misty's Cloyster",
+   "set": "Gym Heroes",
+   "num": "29",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ca18c77188",
+   "theme": "Gym Heroes",
+   "name": "Misty's Goldeen",
+   "set": "Gym Heroes",
+   "num": "30",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "87f7282e14",
+   "theme": "Gym Heroes",
+   "name": "Misty's Poliwrath",
+   "set": "Gym Heroes",
+   "num": "31",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3883cbda51",
+   "theme": "Gym Heroes",
+   "name": "Misty's Tentacool",
+   "set": "Gym Heroes",
+   "num": "32",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6e86876c09",
+   "theme": "Gym Heroes",
+   "name": "Rocket's Snorlax",
+   "set": "Gym Heroes",
+   "num": "33",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0d768e9ba9",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Venomoth",
+   "set": "Gym Heroes",
+   "num": "34",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5a2f1ac545",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Growlithe",
+   "set": "Gym Heroes",
+   "num": "35",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b4430b0a0c",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Kangaskhan",
+   "set": "Gym Heroes",
+   "num": "36",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c289d66fc1",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Magmar",
+   "set": "Gym Heroes",
+   "num": "37",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6368b49ee1",
+   "theme": "Gym Heroes",
+   "name": "Brock's Geodude",
+   "set": "Gym Heroes",
+   "num": "38",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b833dc7d5c",
+   "theme": "Gym Heroes",
+   "name": "Brock's Golbat",
+   "set": "Gym Heroes",
+   "num": "39",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "26cf26100c",
+   "theme": "Gym Heroes",
+   "name": "Brock's Graveler",
+   "set": "Gym Heroes",
+   "num": "40",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "81fe1800dc",
+   "theme": "Gym Heroes",
+   "name": "Brock's Lickitung",
+   "set": "Gym Heroes",
+   "num": "41",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "29c05f9a39",
+   "theme": "Gym Heroes",
+   "name": "Erika's Dratini",
+   "set": "Gym Heroes",
+   "num": "42",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "14c27afe11",
+   "theme": "Gym Heroes",
+   "name": "Erika's Exeggcute",
+   "set": "Gym Heroes",
+   "num": "43",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8281447864",
+   "theme": "Gym Heroes",
+   "name": "Erika's Exeggutor",
+   "set": "Gym Heroes",
+   "num": "44",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0f3ca80511",
+   "theme": "Gym Heroes",
+   "name": "Erika's Gloom",
+   "set": "Gym Heroes",
+   "num": "45",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dd712d0cc7",
+   "theme": "Gym Heroes",
+   "name": "Erika's Gloom",
+   "set": "Gym Heroes",
+   "num": "46",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dce05de0e3",
+   "theme": "Gym Heroes",
+   "name": "Erika's Oddish",
+   "set": "Gym Heroes",
+   "num": "47",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "697c559366",
+   "theme": "Gym Heroes",
+   "name": "Erika's Weepinbell",
+   "set": "Gym Heroes",
+   "num": "48",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f70aa3b1be",
+   "theme": "Gym Heroes",
+   "name": "Erika's Weepinbell",
+   "set": "Gym Heroes",
+   "num": "49",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7bb30e5d14",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Magnemite",
+   "set": "Gym Heroes",
+   "num": "50",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b067159604",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Raticate",
+   "set": "Gym Heroes",
+   "num": "51",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c26500948c",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Spearow",
+   "set": "Gym Heroes",
+   "num": "52",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "45573d8c09",
+   "theme": "Gym Heroes",
+   "name": "Misty's Poliwhirl",
+   "set": "Gym Heroes",
+   "num": "53",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c229d5094c",
+   "theme": "Gym Heroes",
+   "name": "Misty's Psyduck",
+   "set": "Gym Heroes",
+   "num": "54",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a7745a8a79",
+   "theme": "Gym Heroes",
+   "name": "Misty's Seaking",
+   "set": "Gym Heroes",
+   "num": "55",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a2a0607b60",
+   "theme": "Gym Heroes",
+   "name": "Misty's Starmie",
+   "set": "Gym Heroes",
+   "num": "56",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6180d9429a",
+   "theme": "Gym Heroes",
+   "name": "Misty's Tentacool",
+   "set": "Gym Heroes",
+   "num": "57",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e3a5f68c45",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Haunter",
+   "set": "Gym Heroes",
+   "num": "58",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "95ed4ca193",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Jynx",
+   "set": "Gym Heroes",
+   "num": "59",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c773fe95cc",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Slowbro",
+   "set": "Gym Heroes",
+   "num": "60",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "01df275baf",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Charmander",
+   "set": "Gym Heroes",
+   "num": "61",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6f4bed4d47",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Growlithe",
+   "set": "Gym Heroes",
+   "num": "62",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a88b3c4689",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Ponyta",
+   "set": "Gym Heroes",
+   "num": "63",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "df598df9d0",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Tauros",
+   "set": "Gym Heroes",
+   "num": "64",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6768783018",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Vulpix",
+   "set": "Gym Heroes",
+   "num": "65",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7423637508",
+   "theme": "Gym Heroes",
+   "name": "Brock's Geodude",
+   "set": "Gym Heroes",
+   "num": "66",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3def57e6a1",
+   "theme": "Gym Heroes",
+   "name": "Brock's Mankey",
+   "set": "Gym Heroes",
+   "num": "67",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dcbc68a502",
+   "theme": "Gym Heroes",
+   "name": "Brock's Mankey",
+   "set": "Gym Heroes",
+   "num": "68",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "04d05e2ddd",
+   "theme": "Gym Heroes",
+   "name": "Brock's Onix",
+   "set": "Gym Heroes",
+   "num": "69",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "bd5e2b63fd",
+   "theme": "Gym Heroes",
+   "name": "Brock's Rhyhorn",
+   "set": "Gym Heroes",
+   "num": "70",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4e5b36eb0b",
+   "theme": "Gym Heroes",
+   "name": "Brock's Sandshrew",
+   "set": "Gym Heroes",
+   "num": "71",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "104b569841",
+   "theme": "Gym Heroes",
+   "name": "Brock's Sandshrew",
+   "set": "Gym Heroes",
+   "num": "72",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7d6b1fd2c1",
+   "theme": "Gym Heroes",
+   "name": "Brock's Vulpix",
+   "set": "Gym Heroes",
+   "num": "73",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "79f280ef93",
+   "theme": "Gym Heroes",
+   "name": "Brock's Zubat",
+   "set": "Gym Heroes",
+   "num": "74",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "25384fa4be",
+   "theme": "Gym Heroes",
+   "name": "Erika's Bellsprout",
+   "set": "Gym Heroes",
+   "num": "75",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9e4046e24f",
+   "theme": "Gym Heroes",
+   "name": "Erika's Bellsprout",
+   "set": "Gym Heroes",
+   "num": "76",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "121a566792",
+   "theme": "Gym Heroes",
+   "name": "Erika's Exeggcute",
+   "set": "Gym Heroes",
+   "num": "77",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "74f65187c7",
+   "theme": "Gym Heroes",
+   "name": "Erika's Oddish",
+   "set": "Gym Heroes",
+   "num": "78",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c407ea4f31",
+   "theme": "Gym Heroes",
+   "name": "Erika's Tangela",
+   "set": "Gym Heroes",
+   "num": "79",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f910421e96",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Magnemite",
+   "set": "Gym Heroes",
+   "num": "80",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "2db4d98f4b",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Pikachu",
+   "set": "Gym Heroes",
+   "num": "81",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "97ed7aaedd",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Rattata",
+   "set": "Gym Heroes",
+   "num": "82",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8fce6cc3d2",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Spearow",
+   "set": "Gym Heroes",
+   "num": "83",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4ce8272a1e",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Voltorb",
+   "set": "Gym Heroes",
+   "num": "84",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8f9c0e8fc2",
+   "theme": "Gym Heroes",
+   "name": "Misty's Goldeen",
+   "set": "Gym Heroes",
+   "num": "85",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d623193225",
+   "theme": "Gym Heroes",
+   "name": "Misty's Horsea",
+   "set": "Gym Heroes",
+   "num": "86",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d615ecdde9",
+   "theme": "Gym Heroes",
+   "name": "Misty's Poliwag",
+   "set": "Gym Heroes",
+   "num": "87",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "fa44d608c9",
+   "theme": "Gym Heroes",
+   "name": "Misty's Seel",
+   "set": "Gym Heroes",
+   "num": "88",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "384f22c60c",
+   "theme": "Gym Heroes",
+   "name": "Misty's Shellder",
+   "set": "Gym Heroes",
+   "num": "89",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "523ae78142",
+   "theme": "Gym Heroes",
+   "name": "Misty's Staryu",
+   "set": "Gym Heroes",
+   "num": "90",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "92ec576b53",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Abra",
+   "set": "Gym Heroes",
+   "num": "91",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3855bb703f",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Drowzee",
+   "set": "Gym Heroes",
+   "num": "92",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ae87abd7c5",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Gastly",
+   "set": "Gym Heroes",
+   "num": "93",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f5ae8ae9bc",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Mr. Mime",
+   "set": "Gym Heroes",
+   "num": "94",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b5e3781ff2",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Slowpoke",
+   "set": "Gym Heroes",
+   "num": "95",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0368eee7b4",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Venonat",
+   "set": "Gym Heroes",
+   "num": "96",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c05739a3e2",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Quiz #1",
+   "set": "Gym Heroes",
+   "num": "97",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "052bf0d834",
+   "theme": "Gym Heroes",
+   "name": "Brock",
+   "set": "Gym Heroes",
+   "num": "98",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4f744bb575",
+   "theme": "Gym Heroes",
+   "name": "Charity",
+   "set": "Gym Heroes",
+   "num": "99",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "faa912705f",
+   "theme": "Gym Heroes",
+   "name": "Erika",
+   "set": "Gym Heroes",
+   "num": "100",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7341d5e01e",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge",
+   "set": "Gym Heroes",
+   "num": "101",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "1e7b1c25b7",
+   "theme": "Gym Heroes",
+   "name": "Misty",
+   "set": "Gym Heroes",
+   "num": "102",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f67cd1520e",
+   "theme": "Gym Heroes",
+   "name": "No Removal Gym",
+   "set": "Gym Heroes",
+   "num": "103",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ca4e6387a5",
+   "theme": "Gym Heroes",
+   "name": "The Rocket's Training Gym",
+   "set": "Gym Heroes",
+   "num": "104",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d20e55fa2c",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Last Resort",
+   "set": "Gym Heroes",
+   "num": "105",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b3f33b9683",
+   "theme": "Gym Heroes",
+   "name": "Brock's Training Method",
+   "set": "Gym Heroes",
+   "num": "106",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "fa821f11f6",
+   "theme": "Gym Heroes",
+   "name": "Celadon City Gym",
+   "set": "Gym Heroes",
+   "num": "107",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d8b7bcba2f",
+   "theme": "Gym Heroes",
+   "name": "Cerulean City Gym",
+   "set": "Gym Heroes",
+   "num": "108",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dc87f66375",
+   "theme": "Gym Heroes",
+   "name": "Erika's Maids",
+   "set": "Gym Heroes",
+   "num": "109",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "81145cbff5",
+   "theme": "Gym Heroes",
+   "name": "Erika's Perfume",
+   "set": "Gym Heroes",
+   "num": "110",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9904f30d44",
+   "theme": "Gym Heroes",
+   "name": "Good Manners",
+   "set": "Gym Heroes",
+   "num": "111",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9e66b4659f",
+   "theme": "Gym Heroes",
+   "name": "Lt. Surge's Treaty",
+   "set": "Gym Heroes",
+   "num": "112",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d4d20e9563",
+   "theme": "Gym Heroes",
+   "name": "Minion of Team Rocket",
+   "set": "Gym Heroes",
+   "num": "113",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d8233802ec",
+   "theme": "Gym Heroes",
+   "name": "Misty's Wrath",
+   "set": "Gym Heroes",
+   "num": "114",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "edbb090ad5",
+   "theme": "Gym Heroes",
+   "name": "Pewter City Gym",
+   "set": "Gym Heroes",
+   "num": "115",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0c096edf9f",
+   "theme": "Gym Heroes",
+   "name": "Recall",
+   "set": "Gym Heroes",
+   "num": "116",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "cd3b7ce671",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's ESP",
+   "set": "Gym Heroes",
+   "num": "117",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f349b26fe6",
+   "theme": "Gym Heroes",
+   "name": "Secret Mission",
+   "set": "Gym Heroes",
+   "num": "118",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "62690c8138",
+   "theme": "Gym Heroes",
+   "name": "Tickling Machine",
+   "set": "Gym Heroes",
+   "num": "119",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0c33b0f855",
+   "theme": "Gym Heroes",
+   "name": "Vermilion City Gym",
+   "set": "Gym Heroes",
+   "num": "120",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0631056d86",
+   "theme": "Gym Heroes",
+   "name": "Blaine's Gamble",
+   "set": "Gym Heroes",
+   "num": "121",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "330a11462b",
+   "theme": "Gym Heroes",
+   "name": "Energy Flow",
+   "set": "Gym Heroes",
+   "num": "122",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "19282b4b26",
+   "theme": "Gym Heroes",
+   "name": "Misty's Duel",
+   "set": "Gym Heroes",
+   "num": "123",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "14fe21e532",
+   "theme": "Gym Heroes",
+   "name": "Narrow Gym",
+   "set": "Gym Heroes",
+   "num": "124",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a106b8dbfd",
+   "theme": "Gym Heroes",
+   "name": "Sabrina's Gaze",
+   "set": "Gym Heroes",
+   "num": "125",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5661781e6f",
+   "theme": "Gym Heroes",
+   "name": "Trash Exchange",
+   "set": "Gym Heroes",
+   "num": "126",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "cbf7a496bd",
+   "theme": "Gym Heroes",
+   "name": "Fighting Energy",
+   "set": "Gym Heroes",
+   "num": "127",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b1a6f5fa08",
+   "theme": "Gym Heroes",
+   "name": "Fire Energy",
+   "set": "Gym Heroes",
+   "num": "128",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "2393a91504",
+   "theme": "Gym Heroes",
+   "name": "Grass Energy",
+   "set": "Gym Heroes",
+   "num": "129",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6748c2a421",
+   "theme": "Gym Heroes",
+   "name": "Lightning Energy",
+   "set": "Gym Heroes",
+   "num": "130",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3649e84ee5",
+   "theme": "Gym Heroes",
+   "name": "Psychic Energy",
+   "set": "Gym Heroes",
+   "num": "131",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c3b25faf52",
+   "theme": "Gym Heroes",
+   "name": "Water Energy",
+   "set": "Gym Heroes",
+   "num": "132",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a657e18251",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Arcanine",
+   "set": "Gym Challenge",
+   "num": "1",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a6a2fab02d",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Charizard",
+   "set": "Gym Challenge",
+   "num": "2",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "17f0d5626d",
+   "theme": "Gym Challenge",
+   "name": "Brock's Ninetales",
+   "set": "Gym Challenge",
+   "num": "3",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3f39c08a37",
+   "theme": "Gym Challenge",
+   "name": "Erika's Venusaur",
+   "set": "Gym Challenge",
+   "num": "4",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8dbbb23e13",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Gyarados",
+   "set": "Gym Challenge",
+   "num": "5",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "cf6b997f57",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Machamp",
+   "set": "Gym Challenge",
+   "num": "6",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d48c4e9866",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidoking",
+   "set": "Gym Challenge",
+   "num": "7",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "951bb17c9d",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Persian",
+   "set": "Gym Challenge",
+   "num": "8",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f38a95db15",
+   "theme": "Gym Challenge",
+   "name": "Koga's Beedrill",
+   "set": "Gym Challenge",
+   "num": "9",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7b9af4c121",
+   "theme": "Gym Challenge",
+   "name": "Koga's Ditto",
+   "set": "Gym Challenge",
+   "num": "10",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a8f7908266",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Raichu",
+   "set": "Gym Challenge",
+   "num": "11",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8c247404f8",
+   "theme": "Gym Challenge",
+   "name": "Misty's Golduck",
+   "set": "Gym Challenge",
+   "num": "12",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "51e7673ad3",
+   "theme": "Gym Challenge",
+   "name": "Misty's Gyarados",
+   "set": "Gym Challenge",
+   "num": "13",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "82fd01510e",
+   "theme": "Gym Challenge",
+   "name": "Rocket's Mewtwo",
+   "set": "Gym Challenge",
+   "num": "14",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3337bb1159",
+   "theme": "Gym Challenge",
+   "name": "Rocket's Zapdos",
+   "set": "Gym Challenge",
+   "num": "15",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "03ee5421dc",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Alakazam",
+   "set": "Gym Challenge",
+   "num": "16",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d1be9ffb9d",
+   "theme": "Gym Challenge",
+   "name": "Blaine",
+   "set": "Gym Challenge",
+   "num": "17",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "251ea36c97",
+   "theme": "Gym Challenge",
+   "name": "Giovanni",
+   "set": "Gym Challenge",
+   "num": "18",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "02f5522aca",
+   "theme": "Gym Challenge",
+   "name": "Koga",
+   "set": "Gym Challenge",
+   "num": "19",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ec2cab8558",
+   "theme": "Gym Challenge",
+   "name": "Sabrina",
+   "set": "Gym Challenge",
+   "num": "20",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "46b998bc5e",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Ninetales",
+   "set": "Gym Challenge",
+   "num": "21",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "114c7f2dd8",
+   "theme": "Gym Challenge",
+   "name": "Brock's Dugtrio",
+   "set": "Gym Challenge",
+   "num": "22",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d50ec2a090",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidoqueen",
+   "set": "Gym Challenge",
+   "num": "23",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5f58f08bc9",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Pinsir",
+   "set": "Gym Challenge",
+   "num": "24",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "852502118e",
+   "theme": "Gym Challenge",
+   "name": "Koga's Arbok",
+   "set": "Gym Challenge",
+   "num": "25",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "18f105b2c9",
+   "theme": "Gym Challenge",
+   "name": "Koga's Muk",
+   "set": "Gym Challenge",
+   "num": "26",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dfc7f29617",
+   "theme": "Gym Challenge",
+   "name": "Koga's Pidgeotto",
+   "set": "Gym Challenge",
+   "num": "27",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c02f4b7830",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Jolteon",
+   "set": "Gym Challenge",
+   "num": "28",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b9977dd534",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Gengar",
+   "set": "Gym Challenge",
+   "num": "29",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b0d276b41a",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Golduck",
+   "set": "Gym Challenge",
+   "num": "30",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c8c4ffcdb8",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Charmeleon",
+   "set": "Gym Challenge",
+   "num": "31",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5bedcf9957",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Dodrio",
+   "set": "Gym Challenge",
+   "num": "32",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ce4442b9d6",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Rapidash",
+   "set": "Gym Challenge",
+   "num": "33",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "58a68d4e6a",
+   "theme": "Gym Challenge",
+   "name": "Brock's Graveler",
+   "set": "Gym Challenge",
+   "num": "34",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "754bcaedc5",
+   "theme": "Gym Challenge",
+   "name": "Brock's Primeape",
+   "set": "Gym Challenge",
+   "num": "35",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "32484f04d7",
+   "theme": "Gym Challenge",
+   "name": "Brock's Sandslash",
+   "set": "Gym Challenge",
+   "num": "36",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4145c3e440",
+   "theme": "Gym Challenge",
+   "name": "Brock's Vulpix",
+   "set": "Gym Challenge",
+   "num": "37",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9fbb5616b4",
+   "theme": "Gym Challenge",
+   "name": "Erika's Bellsprout",
+   "set": "Gym Challenge",
+   "num": "38",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a51762608b",
+   "theme": "Gym Challenge",
+   "name": "Erika's Bulbasaur",
+   "set": "Gym Challenge",
+   "num": "39",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e12ce8d212",
+   "theme": "Gym Challenge",
+   "name": "Erika's Clefairy",
+   "set": "Gym Challenge",
+   "num": "40",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "07c965a92c",
+   "theme": "Gym Challenge",
+   "name": "Erika's Ivysaur",
+   "set": "Gym Challenge",
+   "num": "41",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f90564b1b0",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Machoke",
+   "set": "Gym Challenge",
+   "num": "42",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "fbf3a2e388",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Meowth",
+   "set": "Gym Challenge",
+   "num": "43",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "653e6ad7ae",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidorina",
+   "set": "Gym Challenge",
+   "num": "44",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7980d7a552",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidorino",
+   "set": "Gym Challenge",
+   "num": "45",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ac1eb3c8ee",
+   "theme": "Gym Challenge",
+   "name": "Koga's Golbat",
+   "set": "Gym Challenge",
+   "num": "46",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c43337bc49",
+   "theme": "Gym Challenge",
+   "name": "Koga's Kakuna",
+   "set": "Gym Challenge",
+   "num": "47",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "591329ba39",
+   "theme": "Gym Challenge",
+   "name": "Koga's Koffing",
+   "set": "Gym Challenge",
+   "num": "48",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3a94357654",
+   "theme": "Gym Challenge",
+   "name": "Koga's Pidgey",
+   "set": "Gym Challenge",
+   "num": "49",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dddd549e73",
+   "theme": "Gym Challenge",
+   "name": "Koga's Weezing",
+   "set": "Gym Challenge",
+   "num": "50",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9a929a6999",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Eevee",
+   "set": "Gym Challenge",
+   "num": "51",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "2a34a85d0c",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Electrode",
+   "set": "Gym Challenge",
+   "num": "52",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6aa580850c",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Raticate",
+   "set": "Gym Challenge",
+   "num": "53",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9ae29cfdef",
+   "theme": "Gym Challenge",
+   "name": "Misty's Dewgong",
+   "set": "Gym Challenge",
+   "num": "54",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c061f3af74",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Haunter",
+   "set": "Gym Challenge",
+   "num": "55",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a6ec21d561",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Hypno",
+   "set": "Gym Challenge",
+   "num": "56",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "239ee0923d",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Jynx",
+   "set": "Gym Challenge",
+   "num": "57",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f48e58cd54",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Kadabra",
+   "set": "Gym Challenge",
+   "num": "58",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e8cb0d7d53",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Mr. Mime",
+   "set": "Gym Challenge",
+   "num": "59",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ceec0966d7",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Charmander",
+   "set": "Gym Challenge",
+   "num": "60",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b80d124fba",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Doduo",
+   "set": "Gym Challenge",
+   "num": "61",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e2c00a87e7",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Growlithe",
+   "set": "Gym Challenge",
+   "num": "62",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "52d85ba5fd",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Mankey",
+   "set": "Gym Challenge",
+   "num": "63",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "26a2eb7c11",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Ponyta",
+   "set": "Gym Challenge",
+   "num": "64",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5be3701614",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Rhyhorn",
+   "set": "Gym Challenge",
+   "num": "65",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "f2f4b63ac0",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Vulpix",
+   "set": "Gym Challenge",
+   "num": "66",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "5d47ea0a5c",
+   "theme": "Gym Challenge",
+   "name": "Brock's Diglett",
+   "set": "Gym Challenge",
+   "num": "67",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b833b19515",
+   "theme": "Gym Challenge",
+   "name": "Brock's Geodude",
+   "set": "Gym Challenge",
+   "num": "68",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "af730b2f20",
+   "theme": "Gym Challenge",
+   "name": "Erika's Jigglypuff",
+   "set": "Gym Challenge",
+   "num": "69",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ca51e98b17",
+   "theme": "Gym Challenge",
+   "name": "Erika's Oddish",
+   "set": "Gym Challenge",
+   "num": "70",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "77520888f4",
+   "theme": "Gym Challenge",
+   "name": "Erika's Paras",
+   "set": "Gym Challenge",
+   "num": "71",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b919479120",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Machop",
+   "set": "Gym Challenge",
+   "num": "72",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e94880d25e",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Magikarp",
+   "set": "Gym Challenge",
+   "num": "73",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ac291d01e8",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Meowth",
+   "set": "Gym Challenge",
+   "num": "74",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "cf09349227",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidoran ♀",
+   "set": "Gym Challenge",
+   "num": "75",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8372a10feb",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Nidoran ♂",
+   "set": "Gym Challenge",
+   "num": "76",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "1bd75208f0",
+   "theme": "Gym Challenge",
+   "name": "Koga's Ekans",
+   "set": "Gym Challenge",
+   "num": "77",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "19fc196abf",
+   "theme": "Gym Challenge",
+   "name": "Koga's Grimer",
+   "set": "Gym Challenge",
+   "num": "78",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4f3658b0a0",
+   "theme": "Gym Challenge",
+   "name": "Koga's Koffing",
+   "set": "Gym Challenge",
+   "num": "79",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9f67f516b6",
+   "theme": "Gym Challenge",
+   "name": "Koga's Pidgey",
+   "set": "Gym Challenge",
+   "num": "80",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "492fb81cf2",
+   "theme": "Gym Challenge",
+   "name": "Koga's Tangela",
+   "set": "Gym Challenge",
+   "num": "81",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "ffba7e9ec9",
+   "theme": "Gym Challenge",
+   "name": "Koga's Weedle",
+   "set": "Gym Challenge",
+   "num": "82",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "a052ee4c92",
+   "theme": "Gym Challenge",
+   "name": "Koga's Zubat",
+   "set": "Gym Challenge",
+   "num": "83",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "4b5878eb84",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Pikachu",
+   "set": "Gym Challenge",
+   "num": "84",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "646fc4b4d5",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Rattata",
+   "set": "Gym Challenge",
+   "num": "85",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3b82f08020",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Voltorb",
+   "set": "Gym Challenge",
+   "num": "86",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9c773cec00",
+   "theme": "Gym Challenge",
+   "name": "Misty's Horsea",
+   "set": "Gym Challenge",
+   "num": "87",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d3fe716a27",
+   "theme": "Gym Challenge",
+   "name": "Misty's Magikarp",
+   "set": "Gym Challenge",
+   "num": "88",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "7cf80cc273",
+   "theme": "Gym Challenge",
+   "name": "Misty's Poliwag",
+   "set": "Gym Challenge",
+   "num": "89",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "16040a712c",
+   "theme": "Gym Challenge",
+   "name": "Misty's Psyduck",
+   "set": "Gym Challenge",
+   "num": "90",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b2b1119343",
+   "theme": "Gym Challenge",
+   "name": "Misty's Seel",
+   "set": "Gym Challenge",
+   "num": "91",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e54a3d60c7",
+   "theme": "Gym Challenge",
+   "name": "Misty's Staryu",
+   "set": "Gym Challenge",
+   "num": "92",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "70b568cd53",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Abra",
+   "set": "Gym Challenge",
+   "num": "93",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "05d6e6d639",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Abra",
+   "set": "Gym Challenge",
+   "num": "94",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e0cc2a06ce",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Drowzee",
+   "set": "Gym Challenge",
+   "num": "95",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6f28c96d10",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Gastly",
+   "set": "Gym Challenge",
+   "num": "96",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e364469ad9",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Gastly",
+   "set": "Gym Challenge",
+   "num": "97",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "167cec6d90",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Porygon",
+   "set": "Gym Challenge",
+   "num": "98",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b56c0bd69c",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Psyduck",
+   "set": "Gym Challenge",
+   "num": "99",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "02aeefe9e4",
+   "theme": "Gym Challenge",
+   "name": "Blaine",
+   "set": "Gym Challenge",
+   "num": "100",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "bd3837e2fc",
+   "theme": "Gym Challenge",
+   "name": "Brock's Protection",
+   "set": "Gym Challenge",
+   "num": "101",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "75ada77a56",
+   "theme": "Gym Challenge",
+   "name": "Chaos Gym",
+   "set": "Gym Challenge",
+   "num": "102",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0f5ef3fc58",
+   "theme": "Gym Challenge",
+   "name": "Erika's Kindness",
+   "set": "Gym Challenge",
+   "num": "103",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "6ca3612bc3",
+   "theme": "Gym Challenge",
+   "name": "Giovanni",
+   "set": "Gym Challenge",
+   "num": "104",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "bf69cf5656",
+   "theme": "Gym Challenge",
+   "name": "Giovanni's Last Resort",
+   "set": "Gym Challenge",
+   "num": "105",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "95bb118c1c",
+   "theme": "Gym Challenge",
+   "name": "Koga",
+   "set": "Gym Challenge",
+   "num": "106",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "74d95ec92d",
+   "theme": "Gym Challenge",
+   "name": "Lt. Surge's Secret Plan",
+   "set": "Gym Challenge",
+   "num": "107",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "35d3088c1e",
+   "theme": "Gym Challenge",
+   "name": "Misty's Wish",
+   "set": "Gym Challenge",
+   "num": "108",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "35935ceab1",
+   "theme": "Gym Challenge",
+   "name": "Resistance Gym",
+   "set": "Gym Challenge",
+   "num": "109",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "af876f05bb",
+   "theme": "Gym Challenge",
+   "name": "Sabrina",
+   "set": "Gym Challenge",
+   "num": "110",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0c3803482d",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Quiz #2",
+   "set": "Gym Challenge",
+   "num": "111",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "dc2e66f5ab",
+   "theme": "Gym Challenge",
+   "name": "Blaine's Quiz #3",
+   "set": "Gym Challenge",
+   "num": "112",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8348859993",
+   "theme": "Gym Challenge",
+   "name": "Cinnabar City Gym",
+   "set": "Gym Challenge",
+   "num": "113",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c54d0838e1",
+   "theme": "Gym Challenge",
+   "name": "Fuchsia City Gym",
+   "set": "Gym Challenge",
+   "num": "114",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d636f4b4a4",
+   "theme": "Gym Challenge",
+   "name": "Koga's Ninja Trick",
+   "set": "Gym Challenge",
+   "num": "115",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "0e196fcc27",
+   "theme": "Gym Challenge",
+   "name": "Master Ball",
+   "set": "Gym Challenge",
+   "num": "116",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "e68571a035",
+   "theme": "Gym Challenge",
+   "name": "Max Revive",
+   "set": "Gym Challenge",
+   "num": "117",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "78f8b6fde0",
+   "theme": "Gym Challenge",
+   "name": "Misty's Tears",
+   "set": "Gym Challenge",
+   "num": "118",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "71bb16c5d2",
+   "theme": "Gym Challenge",
+   "name": "Rocket's Minefield Gym",
+   "set": "Gym Challenge",
+   "num": "119",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "1896384e2d",
+   "theme": "Gym Challenge",
+   "name": "Rocket's Secret Experiment",
+   "set": "Gym Challenge",
+   "num": "120",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "613fc6ce46",
+   "theme": "Gym Challenge",
+   "name": "Sabrina's Psychic Control",
+   "set": "Gym Challenge",
+   "num": "121",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "3bfdf4c0be",
+   "theme": "Gym Challenge",
+   "name": "Saffron City Gym",
+   "set": "Gym Challenge",
+   "num": "122",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c7760a1f02",
+   "theme": "Gym Challenge",
+   "name": "Viridian City Gym",
+   "set": "Gym Challenge",
+   "num": "123",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d5317bf764",
+   "theme": "Gym Challenge",
+   "name": "Fervor",
+   "set": "Gym Challenge",
+   "num": "124",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "123934eca7",
+   "theme": "Gym Challenge",
+   "name": "Transparent Walls",
+   "set": "Gym Challenge",
+   "num": "125",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "88a13bc1c8",
+   "theme": "Gym Challenge",
+   "name": "Warp Point",
+   "set": "Gym Challenge",
+   "num": "126",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "394afdaa75",
+   "theme": "Gym Challenge",
+   "name": "Fighting Energy",
+   "set": "Gym Challenge",
+   "num": "127",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "9f9735af51",
+   "theme": "Gym Challenge",
+   "name": "Fire Energy",
+   "set": "Gym Challenge",
+   "num": "128",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "8623297667",
+   "theme": "Gym Challenge",
+   "name": "Grass Energy",
+   "set": "Gym Challenge",
+   "num": "129",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "23b08ee15a",
+   "theme": "Gym Challenge",
+   "name": "Lightning Energy",
+   "set": "Gym Challenge",
+   "num": "130",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "97489b718f",
+   "theme": "Gym Challenge",
+   "name": "Psychic Energy",
+   "set": "Gym Challenge",
+   "num": "131",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "b5cc8f481b",
+   "theme": "Gym Challenge",
+   "name": "Water Energy",
+   "set": "Gym Challenge",
+   "num": "132",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "c0f14a6e67",
+   "theme": "Neo Genesis",
+   "name": "Ampharos",
+   "set": "Neo Genesis",
+   "num": "1",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1974f7cc70",
+   "theme": "Neo Genesis",
+   "name": "Azumarill",
+   "set": "Neo Genesis",
+   "num": "2",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "cf666dc3ea",
+   "theme": "Neo Genesis",
+   "name": "Bellossom",
+   "set": "Neo Genesis",
+   "num": "3",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "33efe4cbad",
+   "theme": "Neo Genesis",
+   "name": "Feraligatr",
+   "set": "Neo Genesis",
+   "num": "4",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ba6a616a1b",
+   "theme": "Neo Genesis",
+   "name": "Feraligatr",
+   "set": "Neo Genesis",
+   "num": "5",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ffe8521d7a",
+   "theme": "Neo Genesis",
+   "name": "Heracross",
+   "set": "Neo Genesis",
+   "num": "6",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "53bf1895a4",
+   "theme": "Neo Genesis",
+   "name": "Jumpluff",
+   "set": "Neo Genesis",
+   "num": "7",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c958ed70ca",
+   "theme": "Neo Genesis",
+   "name": "Kingdra",
+   "set": "Neo Genesis",
+   "num": "8",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "60c85c5546",
+   "theme": "Neo Genesis",
+   "name": "Lugia",
+   "set": "Neo Genesis",
+   "num": "9",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f10a853dc8",
+   "theme": "Neo Genesis",
+   "name": "Meganium",
+   "set": "Neo Genesis",
+   "num": "10",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "63a331cc2f",
+   "theme": "Neo Genesis",
+   "name": "Meganium",
+   "set": "Neo Genesis",
+   "num": "11",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bb5ba208ed",
+   "theme": "Neo Genesis",
+   "name": "Pichu",
+   "set": "Neo Genesis",
+   "num": "12",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c9e47a4293",
+   "theme": "Neo Genesis",
+   "name": "Skarmory",
+   "set": "Neo Genesis",
+   "num": "13",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b79ea3a25d",
+   "theme": "Neo Genesis",
+   "name": "Slowking",
+   "set": "Neo Genesis",
+   "num": "14",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5461539f38",
+   "theme": "Neo Genesis",
+   "name": "Steelix",
+   "set": "Neo Genesis",
+   "num": "15",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "84e0a90ac8",
+   "theme": "Neo Genesis",
+   "name": "Togetic",
+   "set": "Neo Genesis",
+   "num": "16",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "901352be60",
+   "theme": "Neo Genesis",
+   "name": "Typhlosion",
+   "set": "Neo Genesis",
+   "num": "17",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f95b405970",
+   "theme": "Neo Genesis",
+   "name": "Typhlosion",
+   "set": "Neo Genesis",
+   "num": "18",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4bbf862cbd",
+   "theme": "Neo Genesis",
+   "name": "Metal Energy",
+   "set": "Neo Genesis",
+   "num": "19",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b51c67c06d",
+   "theme": "Neo Genesis",
+   "name": "Cleffa",
+   "set": "Neo Genesis",
+   "num": "20",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4ced658dfc",
+   "theme": "Neo Genesis",
+   "name": "Donphan",
+   "set": "Neo Genesis",
+   "num": "21",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1d01979e8c",
+   "theme": "Neo Genesis",
+   "name": "Elekid",
+   "set": "Neo Genesis",
+   "num": "22",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "da5fb22431",
+   "theme": "Neo Genesis",
+   "name": "Magby",
+   "set": "Neo Genesis",
+   "num": "23",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7bfbaac7a0",
+   "theme": "Neo Genesis",
+   "name": "Murkrow",
+   "set": "Neo Genesis",
+   "num": "24",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a73554b439",
+   "theme": "Neo Genesis",
+   "name": "Sneasel",
+   "set": "Neo Genesis",
+   "num": "25",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8407f7e4a3",
+   "theme": "Neo Genesis",
+   "name": "Aipom",
+   "set": "Neo Genesis",
+   "num": "26",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "54fb3417f8",
+   "theme": "Neo Genesis",
+   "name": "Ariados",
+   "set": "Neo Genesis",
+   "num": "27",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ca9a839f7a",
+   "theme": "Neo Genesis",
+   "name": "Bayleef",
+   "set": "Neo Genesis",
+   "num": "28",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d2c1a011bc",
+   "theme": "Neo Genesis",
+   "name": "Bayleef",
+   "set": "Neo Genesis",
+   "num": "29",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "661b7727aa",
+   "theme": "Neo Genesis",
+   "name": "Clefairy",
+   "set": "Neo Genesis",
+   "num": "30",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "cce99936c8",
+   "theme": "Neo Genesis",
+   "name": "Croconaw",
+   "set": "Neo Genesis",
+   "num": "31",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "546e09e904",
+   "theme": "Neo Genesis",
+   "name": "Croconaw",
+   "set": "Neo Genesis",
+   "num": "32",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5c9dfccd71",
+   "theme": "Neo Genesis",
+   "name": "Electabuzz",
+   "set": "Neo Genesis",
+   "num": "33",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e879cfcf25",
+   "theme": "Neo Genesis",
+   "name": "Flaaffy",
+   "set": "Neo Genesis",
+   "num": "34",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e39ae4848e",
+   "theme": "Neo Genesis",
+   "name": "Furret",
+   "set": "Neo Genesis",
+   "num": "35",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9bb8ebbd12",
+   "theme": "Neo Genesis",
+   "name": "Gloom",
+   "set": "Neo Genesis",
+   "num": "36",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "030b10e1b7",
+   "theme": "Neo Genesis",
+   "name": "Granbull",
+   "set": "Neo Genesis",
+   "num": "37",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e9cf1c3f22",
+   "theme": "Neo Genesis",
+   "name": "Lanturn",
+   "set": "Neo Genesis",
+   "num": "38",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1957f44916",
+   "theme": "Neo Genesis",
+   "name": "Ledian",
+   "set": "Neo Genesis",
+   "num": "39",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3b5c1e50ad",
+   "theme": "Neo Genesis",
+   "name": "Magmar",
+   "set": "Neo Genesis",
+   "num": "40",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "588863782c",
+   "theme": "Neo Genesis",
+   "name": "Miltank",
+   "set": "Neo Genesis",
+   "num": "41",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2c1b393ad5",
+   "theme": "Neo Genesis",
+   "name": "Noctowl",
+   "set": "Neo Genesis",
+   "num": "42",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "328ae26af9",
+   "theme": "Neo Genesis",
+   "name": "Phanpy",
+   "set": "Neo Genesis",
+   "num": "43",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "62463fe09c",
+   "theme": "Neo Genesis",
+   "name": "Piloswine",
+   "set": "Neo Genesis",
+   "num": "44",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a66f81255d",
+   "theme": "Neo Genesis",
+   "name": "Quagsire",
+   "set": "Neo Genesis",
+   "num": "45",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e72a4d7bb3",
+   "theme": "Neo Genesis",
+   "name": "Quilava",
+   "set": "Neo Genesis",
+   "num": "46",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7304b8199b",
+   "theme": "Neo Genesis",
+   "name": "Quilava",
+   "set": "Neo Genesis",
+   "num": "47",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bbbbfd2a42",
+   "theme": "Neo Genesis",
+   "name": "Seadra",
+   "set": "Neo Genesis",
+   "num": "48",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fc37507500",
+   "theme": "Neo Genesis",
+   "name": "Skiploom",
+   "set": "Neo Genesis",
+   "num": "49",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fd4026fbb6",
+   "theme": "Neo Genesis",
+   "name": "Sunflora",
+   "set": "Neo Genesis",
+   "num": "50",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3ea3ac6069",
+   "theme": "Neo Genesis",
+   "name": "Togepi",
+   "set": "Neo Genesis",
+   "num": "51",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "83940de6c8",
+   "theme": "Neo Genesis",
+   "name": "Xatu",
+   "set": "Neo Genesis",
+   "num": "52",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e6758396d7",
+   "theme": "Neo Genesis",
+   "name": "Chikorita",
+   "set": "Neo Genesis",
+   "num": "53",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6185d7fd45",
+   "theme": "Neo Genesis",
+   "name": "Chikorita",
+   "set": "Neo Genesis",
+   "num": "54",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "94ee627750",
+   "theme": "Neo Genesis",
+   "name": "Chinchou",
+   "set": "Neo Genesis",
+   "num": "55",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8c6a3e0134",
+   "theme": "Neo Genesis",
+   "name": "Cyndaquil",
+   "set": "Neo Genesis",
+   "num": "56",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c05024f100",
+   "theme": "Neo Genesis",
+   "name": "Cyndaquil",
+   "set": "Neo Genesis",
+   "num": "57",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2563940532",
+   "theme": "Neo Genesis",
+   "name": "Girafarig",
+   "set": "Neo Genesis",
+   "num": "58",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5ebda0252f",
+   "theme": "Neo Genesis",
+   "name": "Gligar",
+   "set": "Neo Genesis",
+   "num": "59",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "434cb47722",
+   "theme": "Neo Genesis",
+   "name": "Hoothoot",
+   "set": "Neo Genesis",
+   "num": "60",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "045908985a",
+   "theme": "Neo Genesis",
+   "name": "Hoppip",
+   "set": "Neo Genesis",
+   "num": "61",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7ad5911807",
+   "theme": "Neo Genesis",
+   "name": "Horsea",
+   "set": "Neo Genesis",
+   "num": "62",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a1f5b3329b",
+   "theme": "Neo Genesis",
+   "name": "Ledyba",
+   "set": "Neo Genesis",
+   "num": "63",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3231288fc8",
+   "theme": "Neo Genesis",
+   "name": "Mantine",
+   "set": "Neo Genesis",
+   "num": "64",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f04749a20f",
+   "theme": "Neo Genesis",
+   "name": "Mareep",
+   "set": "Neo Genesis",
+   "num": "65",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2d2f33db7b",
+   "theme": "Neo Genesis",
+   "name": "Marill",
+   "set": "Neo Genesis",
+   "num": "66",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "167fbfd799",
+   "theme": "Neo Genesis",
+   "name": "Natu",
+   "set": "Neo Genesis",
+   "num": "67",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "41b240cb73",
+   "theme": "Neo Genesis",
+   "name": "Oddish",
+   "set": "Neo Genesis",
+   "num": "68",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9e0d6b5c2f",
+   "theme": "Neo Genesis",
+   "name": "Onix",
+   "set": "Neo Genesis",
+   "num": "69",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6985cee734",
+   "theme": "Neo Genesis",
+   "name": "Pikachu",
+   "set": "Neo Genesis",
+   "num": "70",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "78e218e930",
+   "theme": "Neo Genesis",
+   "name": "Sentret",
+   "set": "Neo Genesis",
+   "num": "71",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fdae896441",
+   "theme": "Neo Genesis",
+   "name": "Shuckle",
+   "set": "Neo Genesis",
+   "num": "72",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7dcef344e2",
+   "theme": "Neo Genesis",
+   "name": "Slowpoke",
+   "set": "Neo Genesis",
+   "num": "73",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b38140ed82",
+   "theme": "Neo Genesis",
+   "name": "Snubbull",
+   "set": "Neo Genesis",
+   "num": "74",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ab9545ebb6",
+   "theme": "Neo Genesis",
+   "name": "Spinarak",
+   "set": "Neo Genesis",
+   "num": "75",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3dc69fbd64",
+   "theme": "Neo Genesis",
+   "name": "Stantler",
+   "set": "Neo Genesis",
+   "num": "76",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "549eb7571f",
+   "theme": "Neo Genesis",
+   "name": "Sudowoodo",
+   "set": "Neo Genesis",
+   "num": "77",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6f89424b02",
+   "theme": "Neo Genesis",
+   "name": "Sunkern",
+   "set": "Neo Genesis",
+   "num": "78",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a0ea7240fd",
+   "theme": "Neo Genesis",
+   "name": "Swinub",
+   "set": "Neo Genesis",
+   "num": "79",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "77cf5000bc",
+   "theme": "Neo Genesis",
+   "name": "Totodile",
+   "set": "Neo Genesis",
+   "num": "80",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2524c9cbd2",
+   "theme": "Neo Genesis",
+   "name": "Totodile",
+   "set": "Neo Genesis",
+   "num": "81",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e9337cc72a",
+   "theme": "Neo Genesis",
+   "name": "Wooper",
+   "set": "Neo Genesis",
+   "num": "82",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "816b97e8d6",
+   "theme": "Neo Genesis",
+   "name": "Arcade Game",
+   "set": "Neo Genesis",
+   "num": "83",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "460d29b918",
+   "theme": "Neo Genesis",
+   "name": "Ecogym",
+   "set": "Neo Genesis",
+   "num": "84",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5301182316",
+   "theme": "Neo Genesis",
+   "name": "Energy Charge",
+   "set": "Neo Genesis",
+   "num": "85",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5b7eba9230",
+   "theme": "Neo Genesis",
+   "name": "Focus Band",
+   "set": "Neo Genesis",
+   "num": "86",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a9eeaf7c48",
+   "theme": "Neo Genesis",
+   "name": "Mary",
+   "set": "Neo Genesis",
+   "num": "87",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1763373bce",
+   "theme": "Neo Genesis",
+   "name": "PokéGear",
+   "set": "Neo Genesis",
+   "num": "88",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c138fda137",
+   "theme": "Neo Genesis",
+   "name": "Super Energy Retrieval",
+   "set": "Neo Genesis",
+   "num": "89",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2f562d758e",
+   "theme": "Neo Genesis",
+   "name": "Time Capsule",
+   "set": "Neo Genesis",
+   "num": "90",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0e7c1d5774",
+   "theme": "Neo Genesis",
+   "name": "Bill's Teleporter",
+   "set": "Neo Genesis",
+   "num": "91",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0279ff77e9",
+   "theme": "Neo Genesis",
+   "name": "Card-Flip Game",
+   "set": "Neo Genesis",
+   "num": "92",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f85e68ab63",
+   "theme": "Neo Genesis",
+   "name": "Gold Berry",
+   "set": "Neo Genesis",
+   "num": "93",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "57d4e6b68b",
+   "theme": "Neo Genesis",
+   "name": "Miracle Berry",
+   "set": "Neo Genesis",
+   "num": "94",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5a2bbb0d17",
+   "theme": "Neo Genesis",
+   "name": "New Pokédex",
+   "set": "Neo Genesis",
+   "num": "95",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "932996e403",
+   "theme": "Neo Genesis",
+   "name": "Professor Elm",
+   "set": "Neo Genesis",
+   "num": "96",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a96d3ea98e",
+   "theme": "Neo Genesis",
+   "name": "Sprout Tower",
+   "set": "Neo Genesis",
+   "num": "97",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "295ddb62ec",
+   "theme": "Neo Genesis",
+   "name": "Super Scoop Up",
+   "set": "Neo Genesis",
+   "num": "98",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "84c788d1b3",
+   "theme": "Neo Genesis",
+   "name": "Berry",
+   "set": "Neo Genesis",
+   "num": "99",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "41b7f7e99b",
+   "theme": "Neo Genesis",
+   "name": "Double Gust",
+   "set": "Neo Genesis",
+   "num": "100",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c0c1e484c2",
+   "theme": "Neo Genesis",
+   "name": "Moo-Moo Milk",
+   "set": "Neo Genesis",
+   "num": "101",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2221eb0a49",
+   "theme": "Neo Genesis",
+   "name": "Pokémon March",
+   "set": "Neo Genesis",
+   "num": "102",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9c28bee30a",
+   "theme": "Neo Genesis",
+   "name": "Super Rod",
+   "set": "Neo Genesis",
+   "num": "103",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ead1c790e9",
+   "theme": "Neo Genesis",
+   "name": "Darkness Energy",
+   "set": "Neo Genesis",
+   "num": "104",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "551fedd0e4",
+   "theme": "Neo Genesis",
+   "name": "Recycle Energy",
+   "set": "Neo Genesis",
+   "num": "105",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "57b0a0adb4",
+   "theme": "Neo Genesis",
+   "name": "Fighting Energy",
+   "set": "Neo Genesis",
+   "num": "106",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6e3e65f864",
+   "theme": "Neo Genesis",
+   "name": "Fire Energy",
+   "set": "Neo Genesis",
+   "num": "107",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "814d0c130f",
+   "theme": "Neo Genesis",
+   "name": "Grass Energy",
+   "set": "Neo Genesis",
+   "num": "108",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9d0ac4ab09",
+   "theme": "Neo Genesis",
+   "name": "Lightning Energy",
+   "set": "Neo Genesis",
+   "num": "109",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "85337e06bb",
+   "theme": "Neo Genesis",
+   "name": "Psychic Energy",
+   "set": "Neo Genesis",
+   "num": "110",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a25526de3b",
+   "theme": "Neo Genesis",
+   "name": "Water Energy",
+   "set": "Neo Genesis",
+   "num": "111",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "403f18bdf2",
+   "theme": "Neo Discovery",
+   "name": "Espeon",
+   "set": "Neo Discovery",
+   "num": "1",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "63652381de",
+   "theme": "Neo Discovery",
+   "name": "Forretress",
+   "set": "Neo Discovery",
+   "num": "2",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d6c77ba2ef",
+   "theme": "Neo Discovery",
+   "name": "Hitmontop",
+   "set": "Neo Discovery",
+   "num": "3",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b7ac3320bb",
+   "theme": "Neo Discovery",
+   "name": "Houndoom",
+   "set": "Neo Discovery",
+   "num": "4",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0dcb6d6c60",
+   "theme": "Neo Discovery",
+   "name": "Houndour",
+   "set": "Neo Discovery",
+   "num": "5",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e36d0b1665",
+   "theme": "Neo Discovery",
+   "name": "Kabutops",
+   "set": "Neo Discovery",
+   "num": "6",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "75211d636f",
+   "theme": "Neo Discovery",
+   "name": "Magnemite",
+   "set": "Neo Discovery",
+   "num": "7",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7b89e187b1",
+   "theme": "Neo Discovery",
+   "name": "Politoed",
+   "set": "Neo Discovery",
+   "num": "8",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3163245295",
+   "theme": "Neo Discovery",
+   "name": "Poliwrath",
+   "set": "Neo Discovery",
+   "num": "9",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "605e83e9cc",
+   "theme": "Neo Discovery",
+   "name": "Scizor",
+   "set": "Neo Discovery",
+   "num": "10",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "cfc012c53a",
+   "theme": "Neo Discovery",
+   "name": "Smeargle",
+   "set": "Neo Discovery",
+   "num": "11",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d809401c6d",
+   "theme": "Neo Discovery",
+   "name": "Tyranitar",
+   "set": "Neo Discovery",
+   "num": "12",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fcb018ae59",
+   "theme": "Neo Discovery",
+   "name": "Umbreon",
+   "set": "Neo Discovery",
+   "num": "13",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f56bff5c00",
+   "theme": "Neo Discovery",
+   "name": "Unown [A]",
+   "set": "Neo Discovery",
+   "num": "14",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bc4917d4ac",
+   "theme": "Neo Discovery",
+   "name": "Ursaring",
+   "set": "Neo Discovery",
+   "num": "15",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d7867036b3",
+   "theme": "Neo Discovery",
+   "name": "Wobbuffet",
+   "set": "Neo Discovery",
+   "num": "16",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "488fab6b83",
+   "theme": "Neo Discovery",
+   "name": "Yanma",
+   "set": "Neo Discovery",
+   "num": "17",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3e1eaa9a6f",
+   "theme": "Neo Discovery",
+   "name": "Beedrill",
+   "set": "Neo Discovery",
+   "num": "18",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c04a576223",
+   "theme": "Neo Discovery",
+   "name": "Butterfree",
+   "set": "Neo Discovery",
+   "num": "19",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c28ff8f273",
+   "theme": "Neo Discovery",
+   "name": "Espeon",
+   "set": "Neo Discovery",
+   "num": "20",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "135e49f16d",
+   "theme": "Neo Discovery",
+   "name": "Forretress",
+   "set": "Neo Discovery",
+   "num": "21",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7bdbf28b39",
+   "theme": "Neo Discovery",
+   "name": "Hitmontop",
+   "set": "Neo Discovery",
+   "num": "22",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c371a692aa",
+   "theme": "Neo Discovery",
+   "name": "Houndoom",
+   "set": "Neo Discovery",
+   "num": "23",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8bc365aa91",
+   "theme": "Neo Discovery",
+   "name": "Houndour",
+   "set": "Neo Discovery",
+   "num": "24",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "25e462a2ad",
+   "theme": "Neo Discovery",
+   "name": "Kabutops",
+   "set": "Neo Discovery",
+   "num": "25",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bb06c6a1c7",
+   "theme": "Neo Discovery",
+   "name": "Magnemite",
+   "set": "Neo Discovery",
+   "num": "26",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "291bf990a6",
+   "theme": "Neo Discovery",
+   "name": "Politoed",
+   "set": "Neo Discovery",
+   "num": "27",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "289f669799",
+   "theme": "Neo Discovery",
+   "name": "Poliwrath",
+   "set": "Neo Discovery",
+   "num": "28",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b6ac23bd42",
+   "theme": "Neo Discovery",
+   "name": "Scizor",
+   "set": "Neo Discovery",
+   "num": "29",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "430d792c96",
+   "theme": "Neo Discovery",
+   "name": "Smeargle",
+   "set": "Neo Discovery",
+   "num": "30",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e01c4fced1",
+   "theme": "Neo Discovery",
+   "name": "Tyranitar",
+   "set": "Neo Discovery",
+   "num": "31",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4481a6b790",
+   "theme": "Neo Discovery",
+   "name": "Umbreon",
+   "set": "Neo Discovery",
+   "num": "32",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f2ba0bea1f",
+   "theme": "Neo Discovery",
+   "name": "Unown [A]",
+   "set": "Neo Discovery",
+   "num": "33",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "23e4e1da6f",
+   "theme": "Neo Discovery",
+   "name": "Ursaring",
+   "set": "Neo Discovery",
+   "num": "34",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "754d751bfa",
+   "theme": "Neo Discovery",
+   "name": "Wobbuffet",
+   "set": "Neo Discovery",
+   "num": "35",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c06a909c24",
+   "theme": "Neo Discovery",
+   "name": "Yanma",
+   "set": "Neo Discovery",
+   "num": "36",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "261b48428e",
+   "theme": "Neo Discovery",
+   "name": "Corsola",
+   "set": "Neo Discovery",
+   "num": "37",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d40f4593ba",
+   "theme": "Neo Discovery",
+   "name": "Eevee",
+   "set": "Neo Discovery",
+   "num": "38",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "61f2140855",
+   "theme": "Neo Discovery",
+   "name": "Houndour",
+   "set": "Neo Discovery",
+   "num": "39",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e5ab98e0fd",
+   "theme": "Neo Discovery",
+   "name": "Igglybuff",
+   "set": "Neo Discovery",
+   "num": "40",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f68684aa40",
+   "theme": "Neo Discovery",
+   "name": "Kakuna",
+   "set": "Neo Discovery",
+   "num": "41",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "274a0c2c1f",
+   "theme": "Neo Discovery",
+   "name": "Metapod",
+   "set": "Neo Discovery",
+   "num": "42",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "394d22e941",
+   "theme": "Neo Discovery",
+   "name": "Omastar",
+   "set": "Neo Discovery",
+   "num": "43",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "533148e982",
+   "theme": "Neo Discovery",
+   "name": "Poliwhirl",
+   "set": "Neo Discovery",
+   "num": "44",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9d2af05e50",
+   "theme": "Neo Discovery",
+   "name": "Pupitar",
+   "set": "Neo Discovery",
+   "num": "45",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "40598e4407",
+   "theme": "Neo Discovery",
+   "name": "Scyther",
+   "set": "Neo Discovery",
+   "num": "46",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f854251640",
+   "theme": "Neo Discovery",
+   "name": "Unown [D]",
+   "set": "Neo Discovery",
+   "num": "47",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a17a2b5134",
+   "theme": "Neo Discovery",
+   "name": "Unown [F]",
+   "set": "Neo Discovery",
+   "num": "48",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "974d3485ee",
+   "theme": "Neo Discovery",
+   "name": "Unown [M]",
+   "set": "Neo Discovery",
+   "num": "49",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5c500d472b",
+   "theme": "Neo Discovery",
+   "name": "Unown [N]",
+   "set": "Neo Discovery",
+   "num": "50",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b9bc4425c4",
+   "theme": "Neo Discovery",
+   "name": "Unown [U]",
+   "set": "Neo Discovery",
+   "num": "51",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "317992f80a",
+   "theme": "Neo Discovery",
+   "name": "Xatu",
+   "set": "Neo Discovery",
+   "num": "52",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "44604bbea4",
+   "theme": "Neo Discovery",
+   "name": "Caterpie",
+   "set": "Neo Discovery",
+   "num": "53",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "313fb8e30f",
+   "theme": "Neo Discovery",
+   "name": "Dunsparce",
+   "set": "Neo Discovery",
+   "num": "54",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8c4e837b48",
+   "theme": "Neo Discovery",
+   "name": "Hoppip",
+   "set": "Neo Discovery",
+   "num": "55",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c3d49a89a2",
+   "theme": "Neo Discovery",
+   "name": "Kabuto",
+   "set": "Neo Discovery",
+   "num": "56",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8555c1055c",
+   "theme": "Neo Discovery",
+   "name": "Larvitar",
+   "set": "Neo Discovery",
+   "num": "57",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1560e65012",
+   "theme": "Neo Discovery",
+   "name": "Mareep",
+   "set": "Neo Discovery",
+   "num": "58",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4efea7627f",
+   "theme": "Neo Discovery",
+   "name": "Natu",
+   "set": "Neo Discovery",
+   "num": "59",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "73f9a2ddbb",
+   "theme": "Neo Discovery",
+   "name": "Omanyte",
+   "set": "Neo Discovery",
+   "num": "60",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f98141ce85",
+   "theme": "Neo Discovery",
+   "name": "Pineco",
+   "set": "Neo Discovery",
+   "num": "61",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9403a26783",
+   "theme": "Neo Discovery",
+   "name": "Poliwag",
+   "set": "Neo Discovery",
+   "num": "62",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ab783238b7",
+   "theme": "Neo Discovery",
+   "name": "Sentret",
+   "set": "Neo Discovery",
+   "num": "63",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "28a72a092b",
+   "theme": "Neo Discovery",
+   "name": "Spinarak",
+   "set": "Neo Discovery",
+   "num": "64",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f9f7f69097",
+   "theme": "Neo Discovery",
+   "name": "Teddiursa",
+   "set": "Neo Discovery",
+   "num": "65",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1d8d323284",
+   "theme": "Neo Discovery",
+   "name": "Tyrogue",
+   "set": "Neo Discovery",
+   "num": "66",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d55e73ddc1",
+   "theme": "Neo Discovery",
+   "name": "Unown [E]",
+   "set": "Neo Discovery",
+   "num": "67",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "78d64c3c2e",
+   "theme": "Neo Discovery",
+   "name": "Unown [I]",
+   "set": "Neo Discovery",
+   "num": "68",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0aff1ea667",
+   "theme": "Neo Discovery",
+   "name": "Unown [O]",
+   "set": "Neo Discovery",
+   "num": "69",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "787f954129",
+   "theme": "Neo Discovery",
+   "name": "Weedle",
+   "set": "Neo Discovery",
+   "num": "70",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1f0f160742",
+   "theme": "Neo Discovery",
+   "name": "Wooper",
+   "set": "Neo Discovery",
+   "num": "71",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "04aaeab5e3",
+   "theme": "Neo Discovery",
+   "name": "Fossil Egg",
+   "set": "Neo Discovery",
+   "num": "72",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4b52cdc810",
+   "theme": "Neo Discovery",
+   "name": "Hyper Devolution Spray",
+   "set": "Neo Discovery",
+   "num": "73",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f11678027a",
+   "theme": "Neo Discovery",
+   "name": "Ruin Wall",
+   "set": "Neo Discovery",
+   "num": "74",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3e9972e161",
+   "theme": "Neo Discovery",
+   "name": "Energy Ark",
+   "set": "Neo Discovery",
+   "num": "75",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b515bdf90e",
+   "theme": "Neo Revelation",
+   "name": "Ampharos",
+   "set": "Neo Revelation",
+   "num": "1",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8ea29bf4c5",
+   "theme": "Neo Revelation",
+   "name": "Blissey",
+   "set": "Neo Revelation",
+   "num": "2",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c228f1075a",
+   "theme": "Neo Revelation",
+   "name": "Celebi",
+   "set": "Neo Revelation",
+   "num": "3",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "740c4f59d5",
+   "theme": "Neo Revelation",
+   "name": "Crobat",
+   "set": "Neo Revelation",
+   "num": "4",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d7d37b4377",
+   "theme": "Neo Revelation",
+   "name": "Delibird",
+   "set": "Neo Revelation",
+   "num": "5",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "cca50fbe96",
+   "theme": "Neo Revelation",
+   "name": "Entei",
+   "set": "Neo Revelation",
+   "num": "6",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "45a67cba33",
+   "theme": "Neo Revelation",
+   "name": "Ho-oh",
+   "set": "Neo Revelation",
+   "num": "7",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "465e34508c",
+   "theme": "Neo Revelation",
+   "name": "Houndoom",
+   "set": "Neo Revelation",
+   "num": "8",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d1d97982f8",
+   "theme": "Neo Revelation",
+   "name": "Jumpluff",
+   "set": "Neo Revelation",
+   "num": "9",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "def448282f",
+   "theme": "Neo Revelation",
+   "name": "Magneton",
+   "set": "Neo Revelation",
+   "num": "10",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6877d40aca",
+   "theme": "Neo Revelation",
+   "name": "Misdreavus",
+   "set": "Neo Revelation",
+   "num": "11",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "602b618689",
+   "theme": "Neo Revelation",
+   "name": "Porygon2",
+   "set": "Neo Revelation",
+   "num": "12",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e0dbc9b96f",
+   "theme": "Neo Revelation",
+   "name": "Raikou",
+   "set": "Neo Revelation",
+   "num": "13",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9112d9c267",
+   "theme": "Neo Revelation",
+   "name": "Suicune",
+   "set": "Neo Revelation",
+   "num": "14",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "dae4c1c93a",
+   "theme": "Neo Revelation",
+   "name": "Aerodactyl",
+   "set": "Neo Revelation",
+   "num": "15",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fd28d320b2",
+   "theme": "Neo Revelation",
+   "name": "Celebi",
+   "set": "Neo Revelation",
+   "num": "16",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fe6dda0c09",
+   "theme": "Neo Revelation",
+   "name": "Entei",
+   "set": "Neo Revelation",
+   "num": "17",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "79fd11fcc1",
+   "theme": "Neo Revelation",
+   "name": "Ho-oh",
+   "set": "Neo Revelation",
+   "num": "18",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "18fac66281",
+   "theme": "Neo Revelation",
+   "name": "Kingdra",
+   "set": "Neo Revelation",
+   "num": "19",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4017e868a8",
+   "theme": "Neo Revelation",
+   "name": "Lugia",
+   "set": "Neo Revelation",
+   "num": "20",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3a9dfe6f34",
+   "theme": "Neo Revelation",
+   "name": "Raichu",
+   "set": "Neo Revelation",
+   "num": "21",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "042079f71b",
+   "theme": "Neo Revelation",
+   "name": "Raikou",
+   "set": "Neo Revelation",
+   "num": "22",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8c353a200e",
+   "theme": "Neo Revelation",
+   "name": "Skarmory",
+   "set": "Neo Revelation",
+   "num": "23",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2cd86c8f81",
+   "theme": "Neo Revelation",
+   "name": "Sneasel",
+   "set": "Neo Revelation",
+   "num": "24",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "61a787e0e2",
+   "theme": "Neo Revelation",
+   "name": "Starmie",
+   "set": "Neo Revelation",
+   "num": "25",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "35c3b7a945",
+   "theme": "Neo Revelation",
+   "name": "Sudowoodo",
+   "set": "Neo Revelation",
+   "num": "26",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bc6794bd0d",
+   "theme": "Neo Revelation",
+   "name": "Suicune",
+   "set": "Neo Revelation",
+   "num": "27",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6fc6090e30",
+   "theme": "Neo Revelation",
+   "name": "Flaaffy",
+   "set": "Neo Revelation",
+   "num": "28",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9d8ed0b97c",
+   "theme": "Neo Revelation",
+   "name": "Golbat",
+   "set": "Neo Revelation",
+   "num": "29",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "339a328520",
+   "theme": "Neo Revelation",
+   "name": "Graveler",
+   "set": "Neo Revelation",
+   "num": "30",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "56e3700584",
+   "theme": "Neo Revelation",
+   "name": "Jynx",
+   "set": "Neo Revelation",
+   "num": "31",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "16697d1bcb",
+   "theme": "Neo Revelation",
+   "name": "Lanturn",
+   "set": "Neo Revelation",
+   "num": "32",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bc93e9c71b",
+   "theme": "Neo Revelation",
+   "name": "Magcargo",
+   "set": "Neo Revelation",
+   "num": "33",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "958471e959",
+   "theme": "Neo Revelation",
+   "name": "Octillery",
+   "set": "Neo Revelation",
+   "num": "34",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f92947648e",
+   "theme": "Neo Revelation",
+   "name": "Parasect",
+   "set": "Neo Revelation",
+   "num": "35",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0ae780c862",
+   "theme": "Neo Revelation",
+   "name": "Piloswine",
+   "set": "Neo Revelation",
+   "num": "36",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "34992e8c97",
+   "theme": "Neo Revelation",
+   "name": "Seaking",
+   "set": "Neo Revelation",
+   "num": "37",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "841986909d",
+   "theme": "Neo Revelation",
+   "name": "Stantler",
+   "set": "Neo Revelation",
+   "num": "38",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ba858385a5",
+   "theme": "Neo Revelation",
+   "name": "Unown [B]",
+   "set": "Neo Revelation",
+   "num": "39",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a7fefb777c",
+   "theme": "Neo Revelation",
+   "name": "Unown [Y]",
+   "set": "Neo Revelation",
+   "num": "40",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c80d3bfbd7",
+   "theme": "Neo Revelation",
+   "name": "Aipom",
+   "set": "Neo Revelation",
+   "num": "41",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "31359b1a7f",
+   "theme": "Neo Revelation",
+   "name": "Chinchou",
+   "set": "Neo Revelation",
+   "num": "42",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "51f2f2c188",
+   "theme": "Neo Revelation",
+   "name": "Farfetch'd",
+   "set": "Neo Revelation",
+   "num": "43",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0eeafc34e5",
+   "theme": "Neo Revelation",
+   "name": "Geodude",
+   "set": "Neo Revelation",
+   "num": "44",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "23eb87edf3",
+   "theme": "Neo Revelation",
+   "name": "Goldeen",
+   "set": "Neo Revelation",
+   "num": "45",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "af3ca4e32f",
+   "theme": "Neo Revelation",
+   "name": "Murkrow",
+   "set": "Neo Revelation",
+   "num": "46",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8e3ea27c73",
+   "theme": "Neo Revelation",
+   "name": "Paras",
+   "set": "Neo Revelation",
+   "num": "47",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4cc69da82b",
+   "theme": "Neo Revelation",
+   "name": "Quagsire",
+   "set": "Neo Revelation",
+   "num": "48",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f4acfa7663",
+   "theme": "Neo Revelation",
+   "name": "Qwilfish",
+   "set": "Neo Revelation",
+   "num": "49",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d85abc08cb",
+   "theme": "Neo Revelation",
+   "name": "Remoraid",
+   "set": "Neo Revelation",
+   "num": "50",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "314841db66",
+   "theme": "Neo Revelation",
+   "name": "Shuckle",
+   "set": "Neo Revelation",
+   "num": "51",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7535c5251c",
+   "theme": "Neo Revelation",
+   "name": "Skiploom",
+   "set": "Neo Revelation",
+   "num": "52",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "740e49bd03",
+   "theme": "Neo Revelation",
+   "name": "Slugma",
+   "set": "Neo Revelation",
+   "num": "53",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3fb06b2b95",
+   "theme": "Neo Revelation",
+   "name": "Smoochum",
+   "set": "Neo Revelation",
+   "num": "54",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5701bf3601",
+   "theme": "Neo Revelation",
+   "name": "Snubbull",
+   "set": "Neo Revelation",
+   "num": "55",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5c5d8d2b64",
+   "theme": "Neo Revelation",
+   "name": "Staryu",
+   "set": "Neo Revelation",
+   "num": "56",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e0cb9a6c69",
+   "theme": "Neo Revelation",
+   "name": "Swinub",
+   "set": "Neo Revelation",
+   "num": "57",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9cd355f0d4",
+   "theme": "Neo Revelation",
+   "name": "Unown [K]",
+   "set": "Neo Revelation",
+   "num": "58",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3ed81ca13d",
+   "theme": "Neo Revelation",
+   "name": "Zubat",
+   "set": "Neo Revelation",
+   "num": "59",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "441559cb6d",
+   "theme": "Neo Revelation",
+   "name": "Balloon Berry",
+   "set": "Neo Revelation",
+   "num": "60",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "957638e45b",
+   "theme": "Neo Revelation",
+   "name": "Healing Field",
+   "set": "Neo Revelation",
+   "num": "61",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1e16030a74",
+   "theme": "Neo Revelation",
+   "name": "Pokémon Breeder Fields",
+   "set": "Neo Revelation",
+   "num": "62",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5891a9a339",
+   "theme": "Neo Revelation",
+   "name": "Rocket's Hideout",
+   "set": "Neo Revelation",
+   "num": "63",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4914215de2",
+   "theme": "Neo Revelation",
+   "name": "Old Rod",
+   "set": "Neo Revelation",
+   "num": "64",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c43dd92c9f",
+   "theme": "Neo Revelation",
+   "name": "Shining Gyarados",
+   "set": "Neo Revelation",
+   "num": "65",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "107ab2342c",
+   "theme": "Neo Shining • English",
+   "name": "Shining Gyarados",
+   "set": "Neo Revelation",
+   "num": "65",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "52bbc5bed1",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Gyarados",
+   "set": "Awakening Legends",
+   "num": "Dex 130",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "a82d513b33",
+   "theme": "Neo Revelation",
+   "name": "Shining Magikarp",
+   "set": "Neo Revelation",
+   "num": "66",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e0c6fdd8dd",
+   "theme": "Neo Shining • English",
+   "name": "Shining Magikarp",
+   "set": "Neo Revelation",
+   "num": "66",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "844dfa79ff",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Magikarp",
+   "set": "Awakening Legends",
+   "num": "Dex 129",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "c0167e9179",
+   "theme": "Neo Destiny",
+   "name": "Dark Ampharos",
+   "set": "Neo Destiny",
+   "num": "1",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "22c2523a5b",
+   "theme": "Neo Destiny",
+   "name": "Dark Crobat",
+   "set": "Neo Destiny",
+   "num": "2",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ae53ef773e",
+   "theme": "Neo Destiny",
+   "name": "Dark Donphan",
+   "set": "Neo Destiny",
+   "num": "3",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ff3bcf7a60",
+   "theme": "Neo Destiny",
+   "name": "Dark Espeon",
+   "set": "Neo Destiny",
+   "num": "4",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c3e4ec18b0",
+   "theme": "Neo Destiny",
+   "name": "Dark Feraligatr",
+   "set": "Neo Destiny",
+   "num": "5",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "72e4e82efa",
+   "theme": "Neo Destiny",
+   "name": "Dark Gengar",
+   "set": "Neo Destiny",
+   "num": "6",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4688845179",
+   "theme": "Neo Destiny",
+   "name": "Dark Houndoom",
+   "set": "Neo Destiny",
+   "num": "7",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c8faa39d4d",
+   "theme": "Neo Destiny",
+   "name": "Dark Porygon2",
+   "set": "Neo Destiny",
+   "num": "8",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4f05eff072",
+   "theme": "Neo Destiny",
+   "name": "Dark Scizor",
+   "set": "Neo Destiny",
+   "num": "9",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "14b9c3fd83",
+   "theme": "Neo Destiny",
+   "name": "Dark Typhlosion",
+   "set": "Neo Destiny",
+   "num": "10",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "502a21ebf4",
+   "theme": "Neo Destiny",
+   "name": "Dark Tyranitar",
+   "set": "Neo Destiny",
+   "num": "11",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1881554077",
+   "theme": "Neo Destiny",
+   "name": "Light Arcanine",
+   "set": "Neo Destiny",
+   "num": "12",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a74746f46e",
+   "theme": "Neo Destiny",
+   "name": "Light Azumarill",
+   "set": "Neo Destiny",
+   "num": "13",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e9a718d65e",
+   "theme": "Neo Destiny",
+   "name": "Light Dragonite",
+   "set": "Neo Destiny",
+   "num": "14",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1f78124492",
+   "theme": "Neo Destiny",
+   "name": "Light Togetic",
+   "set": "Neo Destiny",
+   "num": "15",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4aad19e37d",
+   "theme": "Neo Destiny",
+   "name": "Miracle Energy",
+   "set": "Neo Destiny",
+   "num": "16",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ac7177fb6c",
+   "theme": "Neo Destiny",
+   "name": "Dark Ariados",
+   "set": "Neo Destiny",
+   "num": "17",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6421812082",
+   "theme": "Neo Destiny",
+   "name": "Dark Magcargo",
+   "set": "Neo Destiny",
+   "num": "18",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d41b6ead27",
+   "theme": "Neo Destiny",
+   "name": "Dark Omastar",
+   "set": "Neo Destiny",
+   "num": "19",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9260ca7b83",
+   "theme": "Neo Destiny",
+   "name": "Dark Slowking",
+   "set": "Neo Destiny",
+   "num": "20",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f53e9ac0a2",
+   "theme": "Neo Destiny",
+   "name": "Dark Ursaring",
+   "set": "Neo Destiny",
+   "num": "21",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "dce43ac386",
+   "theme": "Neo Destiny",
+   "name": "Light Dragonair",
+   "set": "Neo Destiny",
+   "num": "22",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "fab7de782e",
+   "theme": "Neo Destiny",
+   "name": "Light Lanturn",
+   "set": "Neo Destiny",
+   "num": "23",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1518dfc254",
+   "theme": "Neo Destiny",
+   "name": "Light Ledian",
+   "set": "Neo Destiny",
+   "num": "24",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "523ea319ca",
+   "theme": "Neo Destiny",
+   "name": "Light Machamp",
+   "set": "Neo Destiny",
+   "num": "25",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "996ded8ac2",
+   "theme": "Neo Destiny",
+   "name": "Light Piloswine",
+   "set": "Neo Destiny",
+   "num": "26",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "7b9e912dca",
+   "theme": "Neo Destiny",
+   "name": "Unown [G]",
+   "set": "Neo Destiny",
+   "num": "27",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9e51841c9c",
+   "theme": "Neo Destiny",
+   "name": "Unown [H]",
+   "set": "Neo Destiny",
+   "num": "28",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2db4929903",
+   "theme": "Neo Destiny",
+   "name": "Unown [W]",
+   "set": "Neo Destiny",
+   "num": "29",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "58ba861e61",
+   "theme": "Neo Destiny",
+   "name": "Unown [X]",
+   "set": "Neo Destiny",
+   "num": "30",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6d10bd6721",
+   "theme": "Neo Destiny",
+   "name": "Chansey",
+   "set": "Neo Destiny",
+   "num": "31",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "99eeb2dec9",
+   "theme": "Neo Destiny",
+   "name": "Dark Croconaw",
+   "set": "Neo Destiny",
+   "num": "32",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "104d163241",
+   "theme": "Neo Destiny",
+   "name": "Dark Exeggutor",
+   "set": "Neo Destiny",
+   "num": "33",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "930d9c85f3",
+   "theme": "Neo Destiny",
+   "name": "Dark Flaaffy",
+   "set": "Neo Destiny",
+   "num": "34",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bec05992a6",
+   "theme": "Neo Destiny",
+   "name": "Dark Forretress",
+   "set": "Neo Destiny",
+   "num": "35",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1333d3264e",
+   "theme": "Neo Destiny",
+   "name": "Dark Haunter",
+   "set": "Neo Destiny",
+   "num": "36",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e981632247",
+   "theme": "Neo Destiny",
+   "name": "Dark Omanyte",
+   "set": "Neo Destiny",
+   "num": "37",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "50e80ab04c",
+   "theme": "Neo Destiny",
+   "name": "Dark Pupitar",
+   "set": "Neo Destiny",
+   "num": "38",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b2ff2cd42d",
+   "theme": "Neo Destiny",
+   "name": "Dark Quilava",
+   "set": "Neo Destiny",
+   "num": "39",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "704910b6b2",
+   "theme": "Neo Destiny",
+   "name": "Dark Wigglytuff",
+   "set": "Neo Destiny",
+   "num": "40",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bf5349f76d",
+   "theme": "Neo Destiny",
+   "name": "Heracross",
+   "set": "Neo Destiny",
+   "num": "41",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "eec125da49",
+   "theme": "Neo Destiny",
+   "name": "Hitmonlee",
+   "set": "Neo Destiny",
+   "num": "42",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8c13d7da34",
+   "theme": "Neo Destiny",
+   "name": "Houndour",
+   "set": "Neo Destiny",
+   "num": "43",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ed5cff0e31",
+   "theme": "Neo Destiny",
+   "name": "Jigglypuff",
+   "set": "Neo Destiny",
+   "num": "44",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "73e20934a9",
+   "theme": "Neo Destiny",
+   "name": "Light Dewgong",
+   "set": "Neo Destiny",
+   "num": "45",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c8ebd8bbf9",
+   "theme": "Neo Destiny",
+   "name": "Light Flareon",
+   "set": "Neo Destiny",
+   "num": "46",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bfafd1e876",
+   "theme": "Neo Destiny",
+   "name": "Light Golduck",
+   "set": "Neo Destiny",
+   "num": "47",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c806f257d4",
+   "theme": "Neo Destiny",
+   "name": "Light Jolteon",
+   "set": "Neo Destiny",
+   "num": "48",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bd6c5b565a",
+   "theme": "Neo Destiny",
+   "name": "Light Machoke",
+   "set": "Neo Destiny",
+   "num": "49",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8cca4e4bf5",
+   "theme": "Neo Destiny",
+   "name": "Light Ninetales",
+   "set": "Neo Destiny",
+   "num": "50",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ddb2c19267",
+   "theme": "Neo Destiny",
+   "name": "Light Slowbro",
+   "set": "Neo Destiny",
+   "num": "51",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a5375298e1",
+   "theme": "Neo Destiny",
+   "name": "Light Vaporeon",
+   "set": "Neo Destiny",
+   "num": "52",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "37f093b16b",
+   "theme": "Neo Destiny",
+   "name": "Light Venomoth",
+   "set": "Neo Destiny",
+   "num": "53",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9504cfa723",
+   "theme": "Neo Destiny",
+   "name": "Light Wigglytuff",
+   "set": "Neo Destiny",
+   "num": "54",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "321629d8c9",
+   "theme": "Neo Destiny",
+   "name": "Scyther",
+   "set": "Neo Destiny",
+   "num": "55",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e9c3e6953e",
+   "theme": "Neo Destiny",
+   "name": "Togepi",
+   "set": "Neo Destiny",
+   "num": "56",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d103942ffa",
+   "theme": "Neo Destiny",
+   "name": "Unown [C]",
+   "set": "Neo Destiny",
+   "num": "57",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "085359884c",
+   "theme": "Neo Destiny",
+   "name": "Unown [P]",
+   "set": "Neo Destiny",
+   "num": "58",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b894bc4fd8",
+   "theme": "Neo Destiny",
+   "name": "Unown [Q]",
+   "set": "Neo Destiny",
+   "num": "59",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0fc3042f4c",
+   "theme": "Neo Destiny",
+   "name": "Unown [Z]",
+   "set": "Neo Destiny",
+   "num": "60",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8c20a9082a",
+   "theme": "Neo Destiny",
+   "name": "Cyndaquil",
+   "set": "Neo Destiny",
+   "num": "61",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "11e08a7f35",
+   "theme": "Neo Destiny",
+   "name": "Dark Octillery",
+   "set": "Neo Destiny",
+   "num": "62",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "59b8c74f6e",
+   "theme": "Neo Destiny",
+   "name": "Dratini",
+   "set": "Neo Destiny",
+   "num": "63",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1fd46d6456",
+   "theme": "Neo Destiny",
+   "name": "Exeggcute",
+   "set": "Neo Destiny",
+   "num": "64",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "227ac6c7b5",
+   "theme": "Neo Destiny",
+   "name": "Gastly",
+   "set": "Neo Destiny",
+   "num": "65",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "3e1b6e9a3b",
+   "theme": "Neo Destiny",
+   "name": "Girafarig",
+   "set": "Neo Destiny",
+   "num": "66",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4045e43975",
+   "theme": "Neo Destiny",
+   "name": "Gligar",
+   "set": "Neo Destiny",
+   "num": "67",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "90c61e0778",
+   "theme": "Neo Destiny",
+   "name": "Growlithe",
+   "set": "Neo Destiny",
+   "num": "68",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f127b269cc",
+   "theme": "Neo Destiny",
+   "name": "Hitmonchan",
+   "set": "Neo Destiny",
+   "num": "69",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "2a10b81e7d",
+   "theme": "Neo Destiny",
+   "name": "Larvitar",
+   "set": "Neo Destiny",
+   "num": "70",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "809ce74afe",
+   "theme": "Neo Destiny",
+   "name": "Ledyba",
+   "set": "Neo Destiny",
+   "num": "71",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1c9ac5a24a",
+   "theme": "Neo Destiny",
+   "name": "Light Sunflora",
+   "set": "Neo Destiny",
+   "num": "72",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "bc93818f26",
+   "theme": "Neo Destiny",
+   "name": "Machop",
+   "set": "Neo Destiny",
+   "num": "73",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "14457f9d96",
+   "theme": "Neo Destiny",
+   "name": "Mantine",
+   "set": "Neo Destiny",
+   "num": "74",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "233d0cc57d",
+   "theme": "Neo Destiny",
+   "name": "Mareep",
+   "set": "Neo Destiny",
+   "num": "75",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "03ec5292b3",
+   "theme": "Neo Destiny",
+   "name": "Phanpy",
+   "set": "Neo Destiny",
+   "num": "76",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "b2eef9b5f5",
+   "theme": "Neo Destiny",
+   "name": "Pineco",
+   "set": "Neo Destiny",
+   "num": "77",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8ae5a8b9ff",
+   "theme": "Neo Destiny",
+   "name": "Porygon",
+   "set": "Neo Destiny",
+   "num": "78",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "947b06ca4d",
+   "theme": "Neo Destiny",
+   "name": "Psyduck",
+   "set": "Neo Destiny",
+   "num": "79",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "90fecbe2a5",
+   "theme": "Neo Destiny",
+   "name": "Remoraid",
+   "set": "Neo Destiny",
+   "num": "80",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "e327a9bd86",
+   "theme": "Neo Destiny",
+   "name": "Seel",
+   "set": "Neo Destiny",
+   "num": "81",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "73e29ed21c",
+   "theme": "Neo Destiny",
+   "name": "Slugma",
+   "set": "Neo Destiny",
+   "num": "82",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "cf6338927f",
+   "theme": "Neo Destiny",
+   "name": "Sunkern",
+   "set": "Neo Destiny",
+   "num": "83",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c4cc1c1374",
+   "theme": "Neo Destiny",
+   "name": "Swinub",
+   "set": "Neo Destiny",
+   "num": "84",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6f22006135",
+   "theme": "Neo Destiny",
+   "name": "Totodile",
+   "set": "Neo Destiny",
+   "num": "85",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4af22b1c60",
+   "theme": "Neo Destiny",
+   "name": "Unown [L]",
+   "set": "Neo Destiny",
+   "num": "86",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "00070cf4f3",
+   "theme": "Neo Destiny",
+   "name": "Unown [S]",
+   "set": "Neo Destiny",
+   "num": "87",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "f3c51791a3",
+   "theme": "Neo Destiny",
+   "name": "Unown [T]",
+   "set": "Neo Destiny",
+   "num": "88",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6f4984192d",
+   "theme": "Neo Destiny",
+   "name": "Unown [V]",
+   "set": "Neo Destiny",
+   "num": "89",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6ccc1f821e",
+   "theme": "Neo Destiny",
+   "name": "Venonat",
+   "set": "Neo Destiny",
+   "num": "90",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "af558f82b5",
+   "theme": "Neo Destiny",
+   "name": "Vulpix",
+   "set": "Neo Destiny",
+   "num": "91",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ae5c12818c",
+   "theme": "Neo Destiny",
+   "name": "Broken Ground Gym",
+   "set": "Neo Destiny",
+   "num": "92",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "439466096a",
+   "theme": "Neo Destiny",
+   "name": "EXP.ALL",
+   "set": "Neo Destiny",
+   "num": "93",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "69b6d60d98",
+   "theme": "Neo Destiny",
+   "name": "Impostor Professor Oak's Invention",
+   "set": "Neo Destiny",
+   "num": "94",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "c1fcfc5698",
+   "theme": "Neo Destiny",
+   "name": "Radio Tower",
+   "set": "Neo Destiny",
+   "num": "95",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "4a58ca0c5b",
+   "theme": "Neo Destiny",
+   "name": "Thought Wave Machine",
+   "set": "Neo Destiny",
+   "num": "96",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "6b3ac5c48f",
+   "theme": "Neo Destiny",
+   "name": "Counterattack Claws",
+   "set": "Neo Destiny",
+   "num": "97",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "dcbde56050",
+   "theme": "Neo Destiny",
+   "name": "Energy Amplifier",
+   "set": "Neo Destiny",
+   "num": "98",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "14ea8d338c",
+   "theme": "Neo Destiny",
+   "name": "Energy Stadium",
+   "set": "Neo Destiny",
+   "num": "99",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9d36f91032",
+   "theme": "Neo Destiny",
+   "name": "Lucky Stadium",
+   "set": "Neo Destiny",
+   "num": "100",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "0ea6987c12",
+   "theme": "Neo Destiny",
+   "name": "Magnifier",
+   "set": "Neo Destiny",
+   "num": "101",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "1a0d0319a1",
+   "theme": "Neo Destiny",
+   "name": "Pokémon Personality Test",
+   "set": "Neo Destiny",
+   "num": "102",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "959e0a84af",
+   "theme": "Neo Destiny",
+   "name": "Team Rocket's Evil Deeds",
+   "set": "Neo Destiny",
+   "num": "103",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "157239a532",
+   "theme": "Neo Destiny",
+   "name": "Heal Powder",
+   "set": "Neo Destiny",
+   "num": "104",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "d7d360bb1f",
+   "theme": "Neo Destiny",
+   "name": "Mail from Bill",
+   "set": "Neo Destiny",
+   "num": "105",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "a2f18b8dda",
+   "theme": "Neo Destiny",
+   "name": "Shining Celebi",
+   "set": "Neo Destiny",
+   "num": "106",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "351393c7ed",
+   "theme": "Neo Shining • English",
+   "name": "Shining Celebi",
+   "set": "Neo Destiny",
+   "num": "106",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "9f23d540e2",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Celebi",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 251",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "6b2ab4d5ca",
+   "theme": "Neo Destiny",
+   "name": "Shining Charizard",
+   "set": "Neo Destiny",
+   "num": "107",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "8001b90c9c",
+   "theme": "Neo Shining • English",
+   "name": "Shining Charizard",
+   "set": "Neo Destiny",
+   "num": "107",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "605939900a",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Charizard",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 6",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "4bd1f28ca4",
+   "theme": "Neo Destiny",
+   "name": "Shining Kabutops",
+   "set": "Neo Destiny",
+   "num": "108",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "9ea48dd9b4",
+   "theme": "Neo Shining • English",
+   "name": "Shining Kabutops",
+   "set": "Neo Destiny",
+   "num": "108",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "97318c319e",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Kabutops",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 141",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "e25776ea9c",
+   "theme": "Neo Destiny",
+   "name": "Shining Mewtwo",
+   "set": "Neo Destiny",
+   "num": "109",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "af2e0bc48e",
+   "theme": "Neo Shining • English",
+   "name": "Shining Mewtwo",
+   "set": "Neo Destiny",
+   "num": "109",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "952deea3cb",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Mewtwo",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 150",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "d484647cf1",
+   "theme": "Neo Destiny",
+   "name": "Shining Noctowl",
+   "set": "Neo Destiny",
+   "num": "110",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "ca7b1b05d3",
+   "theme": "Neo Shining • English",
+   "name": "Shining Noctowl",
+   "set": "Neo Destiny",
+   "num": "110",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "7ee33336ed",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Noctowl",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 164",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "46eb76904c",
+   "theme": "Neo Destiny",
+   "name": "Shining Raichu",
+   "set": "Neo Destiny",
+   "num": "111",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "63d22b50ed",
+   "theme": "Neo Shining • English",
+   "name": "Shining Raichu",
+   "set": "Neo Destiny",
+   "num": "111",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "6e8e7b0fb8",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Raichu",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 26",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "e51fceec18",
+   "theme": "Neo Destiny",
+   "name": "Shining Steelix",
+   "set": "Neo Destiny",
+   "num": "112",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "eb8a339454",
+   "theme": "Neo Shining • English",
+   "name": "Shining Steelix",
+   "set": "Neo Destiny",
+   "num": "112",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "855f27bb1a",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Steelix",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 208",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "48c154b32e",
+   "theme": "Neo Destiny",
+   "name": "Shining Tyranitar",
+   "set": "Neo Destiny",
+   "num": "113",
+   "lang": "Italian",
+   "edition": ""
+  },
+  {
+   "key": "5d82b704c4",
+   "theme": "Neo Shining • English",
+   "name": "Shining Tyranitar",
+   "set": "Neo Destiny",
+   "num": "113",
+   "lang": "English",
+   "edition": "1st Edition"
+  },
+  {
+   "key": "a5597f775a",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Tyranitar",
+   "set": "Darkness, and to Light…",
+   "num": "Dex 248",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "29b0902806",
+   "theme": "Original Pokémon ex",
+   "name": "Chansey ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "71088875a4",
+   "theme": "Original Pokémon ex",
+   "name": "Electabuzz ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b36169e0fb",
+   "theme": "Original Pokémon ex",
+   "name": "Hitmonchan ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ec3c946975",
+   "theme": "Original Pokémon ex",
+   "name": "Lapras ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5e0e17aaa9",
+   "theme": "Original Pokémon ex",
+   "name": "Magmar ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b669da5375",
+   "theme": "Original Pokémon ex",
+   "name": "Mewtwo ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "50cd8ddab3",
+   "theme": "Original Pokémon ex",
+   "name": "Scyther ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a4b7ea8b54",
+   "theme": "Original Pokémon ex",
+   "name": "Sneasel ex",
+   "set": "EX Ruby & Sapphire",
+   "num": "103",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f677a4c177",
+   "theme": "Original Pokémon ex",
+   "name": "Aerodactyl ex",
+   "set": "EX Sandstorm",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6afa1d35eb",
+   "theme": "Original Pokémon ex",
+   "name": "Aggron ex",
+   "set": "EX Sandstorm",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "90d567504d",
+   "theme": "Original Pokémon ex",
+   "name": "Gardevoir ex",
+   "set": "EX Sandstorm",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1f5e57ad5d",
+   "theme": "Original Pokémon ex",
+   "name": "Kabutops ex",
+   "set": "EX Sandstorm",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5948980805",
+   "theme": "Original Pokémon ex",
+   "name": "Raichu ex",
+   "set": "EX Sandstorm",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0d357d1fe7",
+   "theme": "Original Pokémon ex",
+   "name": "Typhlosion ex",
+   "set": "EX Sandstorm",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "dbc2d18b09",
+   "theme": "Original Pokémon ex",
+   "name": "Wailord ex",
+   "set": "EX Sandstorm",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5426cb4570",
+   "theme": "Original Pokémon ex",
+   "name": "Ampharos ex",
+   "set": "EX Dragon",
+   "num": "89",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9e492e7900",
+   "theme": "Original Pokémon ex",
+   "name": "Dragonite ex",
+   "set": "EX Dragon",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "90a0f678f1",
+   "theme": "Original Pokémon ex",
+   "name": "Golem ex",
+   "set": "EX Dragon",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ee7af0d594",
+   "theme": "Original Pokémon ex",
+   "name": "Kingdra ex",
+   "set": "EX Dragon",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a26e09d11c",
+   "theme": "Original Pokémon ex",
+   "name": "Latias ex",
+   "set": "EX Dragon",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "256ad1978e",
+   "theme": "Original Pokémon ex",
+   "name": "Latios ex",
+   "set": "EX Dragon",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3b7517aa85",
+   "theme": "Original Pokémon ex",
+   "name": "Magcargo ex",
+   "set": "EX Dragon",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "bfab3cd094",
+   "theme": "Original Pokémon ex",
+   "name": "Muk ex",
+   "set": "EX Dragon",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "68a5c3a3d5",
+   "theme": "Original Pokémon ex",
+   "name": "Rayquaza ex",
+   "set": "EX Dragon",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "50f17f364e",
+   "theme": "Original Pokémon ex",
+   "name": "Blaziken ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "89",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2502ac469d",
+   "theme": "Original Pokémon ex",
+   "name": "Cradily ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "27814b0004",
+   "theme": "Original Pokémon ex",
+   "name": "Entei ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a9e2b169be",
+   "theme": "Original Pokémon ex",
+   "name": "Raikou ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d3c8c6bd12",
+   "theme": "Original Pokémon ex",
+   "name": "Sceptile ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ce722d7a07",
+   "theme": "Original Pokémon ex",
+   "name": "Suicune ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "525e86fb95",
+   "theme": "Original Pokémon ex",
+   "name": "Swampert ex",
+   "set": "EX Team Magma vs Team Aqua",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8e96f9dc50",
+   "theme": "Original Pokémon ex",
+   "name": "Groudon ex",
+   "set": "EX Hidden Legends",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2fdbfb4290",
+   "theme": "Original Pokémon ex",
+   "name": "Kyogre ex",
+   "set": "EX Hidden Legends",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b1afa689c0",
+   "theme": "Original Pokémon ex",
+   "name": "Metagross ex",
+   "set": "EX Hidden Legends",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5ebce3cab1",
+   "theme": "Original Pokémon ex",
+   "name": "Ninetales ex",
+   "set": "EX Hidden Legends",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "96c50bf353",
+   "theme": "Original Pokémon ex",
+   "name": "Regice ex",
+   "set": "EX Hidden Legends",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8df48018d0",
+   "theme": "Original Pokémon ex",
+   "name": "Regirock ex",
+   "set": "EX Hidden Legends",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ae6b9ab3d1",
+   "theme": "Original Pokémon ex",
+   "name": "Registeel ex",
+   "set": "EX Hidden Legends",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2ea44e2155",
+   "theme": "Original Pokémon ex",
+   "name": "Vileplume ex",
+   "set": "EX Hidden Legends",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9d08bfb325",
+   "theme": "Original Pokémon ex",
+   "name": "Wigglytuff ex",
+   "set": "EX Hidden Legends",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c3d2afa45e",
+   "theme": "Original Pokémon ex",
+   "name": "Blastoise ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "104",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8e9da66738",
+   "theme": "Original Pokémon ex",
+   "name": "Charizard ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "105",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fb20fc6907",
+   "theme": "Original Pokémon ex",
+   "name": "Clefable ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7285e35ae1",
+   "theme": "Original Pokémon ex",
+   "name": "Electrode ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "cca057dbcf",
+   "theme": "Original Pokémon ex",
+   "name": "Gengar ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "17ebaa336e",
+   "theme": "Original Pokémon ex",
+   "name": "Gyarados ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7d4b4fd574",
+   "theme": "Original Pokémon ex",
+   "name": "Mr. Mime ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "110",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ccaf2020d4",
+   "theme": "Original Pokémon ex",
+   "name": "Mr. Mime ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "111",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9ba34740df",
+   "theme": "Original Pokémon ex",
+   "name": "Venusaur ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "112",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3b134906bb",
+   "theme": "Original Pokémon ex",
+   "name": "Articuno ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "114",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "42eae31318",
+   "theme": "Original Pokémon ex",
+   "name": "Moltres ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "115",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "769d09a3ba",
+   "theme": "Original Pokémon ex",
+   "name": "Zapdos ex",
+   "set": "EX FireRed & LeafGreen",
+   "num": "116",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ead3df47a4",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Articuno ex",
+   "set": "EX Team Rocket Returns",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4e2263ec4c",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Entei ex",
+   "set": "EX Team Rocket Returns",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1ca84c405c",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Hitmonchan ex",
+   "set": "EX Team Rocket Returns",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5434da778a",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Mewtwo ex",
+   "set": "EX Team Rocket Returns",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3f8721e36d",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Moltres ex",
+   "set": "EX Team Rocket Returns",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b475705e35",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Scizor ex",
+   "set": "EX Team Rocket Returns",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c22844cf04",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Scyther ex",
+   "set": "EX Team Rocket Returns",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f128b68cd6",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Sneasel ex",
+   "set": "EX Team Rocket Returns",
+   "num": "103",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "dea01b438e",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Snorlax ex",
+   "set": "EX Team Rocket Returns",
+   "num": "104",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ef798d722d",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Suicune ex",
+   "set": "EX Team Rocket Returns",
+   "num": "105",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5074a1f34e",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Zapdos ex",
+   "set": "EX Team Rocket Returns",
+   "num": "106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "58228f3d91",
+   "theme": "Gold Star",
+   "name": "Mudkip ★",
+   "set": "EX Team Rocket Returns",
+   "num": "107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5bc364c114",
+   "theme": "Gold Star",
+   "name": "Torchic ★",
+   "set": "EX Team Rocket Returns",
+   "num": "108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "28834c7d96",
+   "theme": "Gold Star",
+   "name": "Treecko ★",
+   "set": "EX Team Rocket Returns",
+   "num": "109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c83f86c4c0",
+   "theme": "Original Pokémon ex",
+   "name": "Crobat ex",
+   "set": "EX Deoxys",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "547946300b",
+   "theme": "Original Pokémon ex",
+   "name": "Deoxys ex",
+   "set": "EX Deoxys",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c218047ab9",
+   "theme": "Original Pokémon ex",
+   "name": "Deoxys ex",
+   "set": "EX Deoxys",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d77e847674",
+   "theme": "Original Pokémon ex",
+   "name": "Deoxys ex",
+   "set": "EX Deoxys",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "562027af4f",
+   "theme": "Original Pokémon ex",
+   "name": "Hariyama ex",
+   "set": "EX Deoxys",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "de4f32de3b",
+   "theme": "Original Pokémon ex",
+   "name": "Manectric ex",
+   "set": "EX Deoxys",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0ceadeb216",
+   "theme": "Original Pokémon ex",
+   "name": "Rayquaza ex",
+   "set": "EX Deoxys",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "77771300b7",
+   "theme": "Original Pokémon ex",
+   "name": "Salamence ex",
+   "set": "EX Deoxys",
+   "num": "103",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "73802d80c0",
+   "theme": "Original Pokémon ex",
+   "name": "Sharpedo ex",
+   "set": "EX Deoxys",
+   "num": "104",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a79eae30ae",
+   "theme": "Gold Star",
+   "name": "Latias ★",
+   "set": "EX Deoxys",
+   "num": "105",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9b04b4c5fa",
+   "theme": "Gold Star",
+   "name": "Latios ★",
+   "set": "EX Deoxys",
+   "num": "106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2a817a6abd",
+   "theme": "Gold Star",
+   "name": "Rayquaza ★",
+   "set": "EX Deoxys",
+   "num": "107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "61a944e8eb",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Raikou ex",
+   "set": "EX Deoxys",
+   "num": "108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b25b8e76c4",
+   "theme": "Original Pokémon ex",
+   "name": "Altaria ex",
+   "set": "EX Emerald",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "394708864b",
+   "theme": "Original Pokémon ex",
+   "name": "Cacturne ex",
+   "set": "EX Emerald",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "64c8f291e4",
+   "theme": "Original Pokémon ex",
+   "name": "Camerupt ex",
+   "set": "EX Emerald",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2fb6d6e72a",
+   "theme": "Original Pokémon ex",
+   "name": "Deoxys ex",
+   "set": "EX Emerald",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "be24a8d600",
+   "theme": "Original Pokémon ex",
+   "name": "Dusclops ex",
+   "set": "EX Emerald",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3e3e20b353",
+   "theme": "Original Pokémon ex",
+   "name": "Medicham ex",
+   "set": "EX Emerald",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9a6f016ed5",
+   "theme": "Original Pokémon ex",
+   "name": "Milotic ex",
+   "set": "EX Emerald",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9e9c47a668",
+   "theme": "Original Pokémon ex",
+   "name": "Raichu ex",
+   "set": "EX Emerald",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ff29db231c",
+   "theme": "Original Pokémon ex",
+   "name": "Regice ex",
+   "set": "EX Emerald",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9bcf08f4a7",
+   "theme": "Original Pokémon ex",
+   "name": "Regirock ex",
+   "set": "EX Emerald",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ac1a6667f6",
+   "theme": "Original Pokémon ex",
+   "name": "Registeel ex",
+   "set": "EX Emerald",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f34ff67152",
+   "theme": "Original Pokémon ex",
+   "name": "Blissey ex",
+   "set": "EX Unseen Forces",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d75c53e834",
+   "theme": "Original Pokémon ex",
+   "name": "Espeon ex",
+   "set": "EX Unseen Forces",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "dc7671a9c0",
+   "theme": "Original Pokémon ex",
+   "name": "Feraligatr ex",
+   "set": "EX Unseen Forces",
+   "num": "103",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4524cde0b7",
+   "theme": "Original Pokémon ex",
+   "name": "Ho-Oh ex",
+   "set": "EX Unseen Forces",
+   "num": "104",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "20f8b07bfd",
+   "theme": "Original Pokémon ex",
+   "name": "Lugia ex",
+   "set": "EX Unseen Forces",
+   "num": "105",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "810928d5dc",
+   "theme": "Original Pokémon ex",
+   "name": "Meganium ex",
+   "set": "EX Unseen Forces",
+   "num": "106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1453485519",
+   "theme": "Original Pokémon ex",
+   "name": "Politoed ex",
+   "set": "EX Unseen Forces",
+   "num": "107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "36da8c919c",
+   "theme": "Original Pokémon ex",
+   "name": "Scizor ex",
+   "set": "EX Unseen Forces",
+   "num": "108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "57cee90009",
+   "theme": "Original Pokémon ex",
+   "name": "Steelix ex",
+   "set": "EX Unseen Forces",
+   "num": "109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "674c792b5a",
+   "theme": "Original Pokémon ex",
+   "name": "Typhlosion ex",
+   "set": "EX Unseen Forces",
+   "num": "110",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d92280de56",
+   "theme": "Original Pokémon ex",
+   "name": "Tyranitar ex",
+   "set": "EX Unseen Forces",
+   "num": "111",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "120e361de8",
+   "theme": "Original Pokémon ex",
+   "name": "Umbreon ex",
+   "set": "EX Unseen Forces",
+   "num": "112",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ff37eb31da",
+   "theme": "Gold Star",
+   "name": "Entei ★",
+   "set": "EX Unseen Forces",
+   "num": "113",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "53c0a018b5",
+   "theme": "Gold Star",
+   "name": "Raikou ★",
+   "set": "EX Unseen Forces",
+   "num": "114",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8448d403e3",
+   "theme": "Gold Star",
+   "name": "Suicune ★",
+   "set": "EX Unseen Forces",
+   "num": "115",
+   "lang": "Italian",
+   "edition": "Grade 5–6"
+  },
+  {
+   "key": "d8800e75e7",
+   "theme": "Original Pokémon ex",
+   "name": "Rocket's Persian ex",
+   "set": "EX Unseen Forces",
+   "num": "116",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7e6024dfea",
+   "theme": "Original Pokémon ex",
+   "name": "Celebi ex",
+   "set": "EX Unseen Forces",
+   "num": "117",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fefa6086f2",
+   "theme": "Original Pokémon ex",
+   "name": "Flareon ex",
+   "set": "EX Delta Species",
+   "num": "108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7dd3b54b04",
+   "theme": "Original Pokémon ex",
+   "name": "Jolteon ex",
+   "set": "EX Delta Species",
+   "num": "109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a0d9518c81",
+   "theme": "Original Pokémon ex",
+   "name": "Vaporeon ex",
+   "set": "EX Delta Species",
+   "num": "110",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ec5a9e65da",
+   "theme": "Gold Star",
+   "name": "Groudon ★",
+   "set": "EX Delta Species",
+   "num": "111",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d3e2e2b67d",
+   "theme": "Gold Star",
+   "name": "Kyogre ★",
+   "set": "EX Delta Species",
+   "num": "112",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7f97943e6c",
+   "theme": "Gold Star",
+   "name": "Metagross ★",
+   "set": "EX Delta Species",
+   "num": "113",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d4bf5c0878",
+   "theme": "Original Pokémon ex",
+   "name": "Arcanine ex",
+   "set": "EX Legend Maker",
+   "num": "83",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "437a6358b7",
+   "theme": "Original Pokémon ex",
+   "name": "Armaldo ex",
+   "set": "EX Legend Maker",
+   "num": "84",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6a5d406a5f",
+   "theme": "Original Pokémon ex",
+   "name": "Banette ex",
+   "set": "EX Legend Maker",
+   "num": "85",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2b35799f34",
+   "theme": "Original Pokémon ex",
+   "name": "Dustox ex",
+   "set": "EX Legend Maker",
+   "num": "86",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f04a383c97",
+   "theme": "Original Pokémon ex",
+   "name": "Flygon ex",
+   "set": "EX Legend Maker",
+   "num": "87",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8d1d151b0b",
+   "theme": "Original Pokémon ex",
+   "name": "Mew ex",
+   "set": "EX Legend Maker",
+   "num": "88",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "510a1f4a81",
+   "theme": "Original Pokémon ex",
+   "name": "Walrein ex",
+   "set": "EX Legend Maker",
+   "num": "89",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "554975e964",
+   "theme": "Gold Star",
+   "name": "Regice ★",
+   "set": "EX Legend Maker",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b381acfaaa",
+   "theme": "Gold Star",
+   "name": "Regirock ★",
+   "set": "EX Legend Maker",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a1be4712e1",
+   "theme": "Gold Star",
+   "name": "Registeel ★",
+   "set": "EX Legend Maker",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ddd8ebbab1",
+   "theme": "Original Pokémon ex",
+   "name": "Crawdaunt ex",
+   "set": "EX Holon Phantoms",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "00d0ef60d2",
+   "theme": "Original Pokémon ex",
+   "name": "Mew ex",
+   "set": "EX Holon Phantoms",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "704891cd3d",
+   "theme": "Original Pokémon ex",
+   "name": "Mightyena ex",
+   "set": "EX Holon Phantoms",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1f95c80fdd",
+   "theme": "Gold Star",
+   "name": "Gyarados ★ δ",
+   "set": "EX Holon Phantoms",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "df9cfb78e1",
+   "theme": "Gold Star",
+   "name": "Mewtwo ★",
+   "set": "EX Holon Phantoms",
+   "num": "103",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a1c7073e9d",
+   "theme": "Gold Star",
+   "name": "Pikachu ★",
+   "set": "EX Holon Phantoms",
+   "num": "104",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0c7d536ca7",
+   "theme": "Original Pokémon ex",
+   "name": "Aggron ex",
+   "set": "EX Crystal Guardians",
+   "num": "89",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f8392bb51d",
+   "theme": "Original Pokémon ex",
+   "name": "Blaziken ex",
+   "set": "EX Crystal Guardians",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "11d6e9ec87",
+   "theme": "Original Pokémon ex",
+   "name": "Delcatty ex",
+   "set": "EX Crystal Guardians",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "576de6e16f",
+   "theme": "Original Pokémon ex",
+   "name": "Exploud ex",
+   "set": "EX Crystal Guardians",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6334a593f6",
+   "theme": "Original Pokémon ex",
+   "name": "Groudon ex",
+   "set": "EX Crystal Guardians",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2b5ecc8e9a",
+   "theme": "Original Pokémon ex",
+   "name": "Jirachi ex",
+   "set": "EX Crystal Guardians",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b0bc261f3b",
+   "theme": "Original Pokémon ex",
+   "name": "Kyogre ex",
+   "set": "EX Crystal Guardians",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a4665978c0",
+   "theme": "Original Pokémon ex",
+   "name": "Sceptile ex δ",
+   "set": "EX Crystal Guardians",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d99f0d5bc7",
+   "theme": "Original Pokémon ex",
+   "name": "Shiftry ex",
+   "set": "EX Crystal Guardians",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9ae9581072",
+   "theme": "Original Pokémon ex",
+   "name": "Swampert ex",
+   "set": "EX Crystal Guardians",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "24992de0ed",
+   "theme": "Gold Star",
+   "name": "Alakazam ★",
+   "set": "EX Crystal Guardians",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2d0f4e5229",
+   "theme": "Gold Star",
+   "name": "Celebi ★",
+   "set": "EX Crystal Guardians",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "98c3d3fff1",
+   "theme": "Original Pokémon ex",
+   "name": "Altaria ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "90",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0716084599",
+   "theme": "Original Pokémon ex",
+   "name": "Dragonite ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "91",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2c35db9fbe",
+   "theme": "Original Pokémon ex",
+   "name": "Flygon ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c39fccc42b",
+   "theme": "Original Pokémon ex",
+   "name": "Gardevoir ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2343b05c4d",
+   "theme": "Original Pokémon ex",
+   "name": "Kingdra ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0376b8ee18",
+   "theme": "Original Pokémon ex",
+   "name": "Latias ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "553b90eda1",
+   "theme": "Original Pokémon ex",
+   "name": "Latios ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fd2233d671",
+   "theme": "Original Pokémon ex",
+   "name": "Rayquaza ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "85e1cfb551",
+   "theme": "Original Pokémon ex",
+   "name": "Salamence ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "e5f4b67476",
+   "theme": "Original Pokémon ex",
+   "name": "Tyranitar ex δ",
+   "set": "EX Dragon Frontiers",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5c66bc31c1",
+   "theme": "Gold Star",
+   "name": "Charizard ★ δ",
+   "set": "EX Dragon Frontiers",
+   "num": "100",
+   "lang": "English",
+   "edition": "Grade 5–6"
+  },
+  {
+   "key": "c81d2a5b0a",
+   "theme": "Gold Star",
+   "name": "Mew ★ δ",
+   "set": "EX Dragon Frontiers",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d8a820fb6c",
+   "theme": "Original Pokémon ex",
+   "name": "Absol ex",
+   "set": "EX Power Keepers",
+   "num": "92",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "de243ac19a",
+   "theme": "Original Pokémon ex",
+   "name": "Claydol ex",
+   "set": "EX Power Keepers",
+   "num": "93",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b487040702",
+   "theme": "Original Pokémon ex",
+   "name": "Flygon ex",
+   "set": "EX Power Keepers",
+   "num": "94",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "95da319cf2",
+   "theme": "Original Pokémon ex",
+   "name": "Metagross ex",
+   "set": "EX Power Keepers",
+   "num": "95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9073d07c5f",
+   "theme": "Original Pokémon ex",
+   "name": "Salamence ex",
+   "set": "EX Power Keepers",
+   "num": "96",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d0ccd66af8",
+   "theme": "Original Pokémon ex",
+   "name": "Shiftry ex",
+   "set": "EX Power Keepers",
+   "num": "97",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f67ad9641f",
+   "theme": "Original Pokémon ex",
+   "name": "Skarmory ex",
+   "set": "EX Power Keepers",
+   "num": "98",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b5d12acd6d",
+   "theme": "Original Pokémon ex",
+   "name": "Walrein ex",
+   "set": "EX Power Keepers",
+   "num": "99",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a492a34281",
+   "theme": "Gold Star",
+   "name": "Flareon ★",
+   "set": "EX Power Keepers",
+   "num": "100",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ac67ac7051",
+   "theme": "Gold Star",
+   "name": "Jolteon ★",
+   "set": "EX Power Keepers",
+   "num": "101",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "00b1c80f6f",
+   "theme": "Gold Star",
+   "name": "Vaporeon ★",
+   "set": "EX Power Keepers",
+   "num": "102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "33d2201eda",
+   "theme": "Original Pokémon ex",
+   "name": "Kyogre ex",
+   "set": "Nintendo promos",
+   "num": "1",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d714bc0e92",
+   "theme": "Original Pokémon ex",
+   "name": "Groudon ex",
+   "set": "Nintendo promos",
+   "num": "2",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fb997e4609",
+   "theme": "Original Pokémon ex",
+   "name": "Moltres ex",
+   "set": "Nintendo promos",
+   "num": "31",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5dc98005ed",
+   "theme": "Original Pokémon ex",
+   "name": "Articuno ex",
+   "set": "Nintendo promos",
+   "num": "32",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a6d79f284f",
+   "theme": "Original Pokémon ex",
+   "name": "Zapdos ex",
+   "set": "Nintendo promos",
+   "num": "33",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7b35c3774d",
+   "theme": "Original Pokémon ex",
+   "name": "Kyogre ex",
+   "set": "Nintendo promos",
+   "num": "37",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "df6328f210",
+   "theme": "Original Pokémon ex",
+   "name": "Groudon ex",
+   "set": "Nintendo promos",
+   "num": "38",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7c4463f875",
+   "theme": "Original Pokémon ex",
+   "name": "Rayquaza ex",
+   "set": "Nintendo promos",
+   "num": "39",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "227d946dc7",
+   "theme": "Original Pokémon ex",
+   "name": "Armaldo ex",
+   "set": "POP Series 1",
+   "num": "16",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4bb9b83e4d",
+   "theme": "Original Pokémon ex",
+   "name": "Tyranitar ex",
+   "set": "POP Series 1",
+   "num": "17",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0e02808a63",
+   "theme": "Original Pokémon ex",
+   "name": "Celebi ex",
+   "set": "POP Series 2",
+   "num": "17",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "cef8217610",
+   "theme": "Original Pokémon ex",
+   "name": "Ho-Oh ex",
+   "set": "POP Series 3",
+   "num": "17",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "339fc2ebed",
+   "theme": "Original Pokémon ex",
+   "name": "Deoxys ex",
+   "set": "POP Series 4",
+   "num": "17",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "390947407b",
+   "theme": "Gold Star",
+   "name": "Espeon ★",
+   "set": "POP Series 5",
+   "num": "16",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1f09a7bf60",
+   "theme": "Gold Star",
+   "name": "Umbreon ★",
+   "set": "POP Series 5",
+   "num": "17",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "2f1a219d90",
+   "theme": "Neo Shining • Japan",
+   "name": "Shining Mew",
+   "set": "CoroCoro promo",
+   "num": "Dex 151",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "4d15b468a1",
+   "theme": "Crystal",
+   "name": "Kingdra",
+   "set": "Aquapolis",
+   "num": "147",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "e7b394a042",
+   "theme": "Crystal",
+   "name": "Nidoking",
+   "set": "Aquapolis",
+   "num": "148",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c5c124ed12",
+   "theme": "Crystal",
+   "name": "Lugia",
+   "set": "Aquapolis",
+   "num": "149",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "054c8df30e",
+   "theme": "Crystal",
+   "name": "Celebi",
+   "set": "Skyridge",
+   "num": "145",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ecadaff7ce",
+   "theme": "Crystal",
+   "name": "Charizard",
+   "set": "Skyridge",
+   "num": "146",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "be848a8daf",
+   "theme": "Crystal",
+   "name": "Crobat",
+   "set": "Skyridge",
+   "num": "147",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "99e783a946",
+   "theme": "Crystal",
+   "name": "Golem",
+   "set": "Skyridge",
+   "num": "148",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0d43b11869",
+   "theme": "Crystal",
+   "name": "Ho-Oh",
+   "set": "Skyridge",
+   "num": "149",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a126dbae83",
+   "theme": "Crystal",
+   "name": "Kabutops",
+   "set": "Skyridge",
+   "num": "150",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "e44ef45db9",
+   "theme": "Munch Scream",
+   "name": "Psyduck",
+   "set": "SM-P promo",
+   "num": "286/SM-P",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "05e45f71c8",
+   "theme": "Munch Scream",
+   "name": "Eevee",
+   "set": "SM-P promo",
+   "num": "287/SM-P",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "acd3c64ec2",
+   "theme": "Munch Scream",
+   "name": "Pikachu",
+   "set": "SM-P promo",
+   "num": "288/SM-P",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "75ce5dc7be",
+   "theme": "Munch Scream",
+   "name": "Mimikyu",
+   "set": "SM-P promo",
+   "num": "289/SM-P",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "941bdf2669",
+   "theme": "Munch Scream",
+   "name": "Rowlet",
+   "set": "SM-P promo",
+   "num": "290/SM-P",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "1680a6c464",
+   "theme": "Masaki",
+   "name": "Alakazam",
+   "set": "Communication Evolution",
+   "num": "Dex 65",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "4395f37eee",
+   "theme": "Masaki",
+   "name": "Machamp",
+   "set": "Communication Evolution",
+   "num": "Dex 68",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "bc432dc2db",
+   "theme": "Masaki",
+   "name": "Golem",
+   "set": "Communication Evolution",
+   "num": "Dex 76",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "e411ae81cc",
+   "theme": "Masaki",
+   "name": "Gengar",
+   "set": "Communication Evolution",
+   "num": "Dex 94",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "6fd84e50fc",
+   "theme": "Masaki",
+   "name": "Omastar",
+   "set": "Communication Evolution",
+   "num": "Dex 139",
+   "lang": "Japanese",
+   "edition": ""
+  },
+  {
+   "key": "cd17bf55a1",
+   "theme": "Van Gogh",
+   "name": "Pikachu with Grey Felt Hat",
+   "set": "SV Black Star Promo",
+   "num": "085",
+   "lang": "English",
+   "edition": ""
+  },
+  {
+   "key": "d33adb6702",
+   "theme": "Japanese alternate art",
+   "name": "Mega Froslass ex",
+   "set": "Mega Dream ex",
+   "num": "233/193",
+   "lang": "Japanese",
+   "edition": "SAR"
+  },
+  {
+   "key": "6eff06ce88",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Fossil",
+   "num": "45/62",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7b39e25c41",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Expedition",
+   "num": "32/165",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9979b908f9",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Expedition",
+   "num": "70/165",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "bcb3fe8f47",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "EX Ruby & Sapphire",
+   "num": "24/109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fb01a5cd27",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "EX Deoxys",
+   "num": "51/107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "9d15b242e7",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "EX Delta Species",
+   "num": "33/113",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1635916a18",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Great Encounters",
+   "num": "31/106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a44cc2a456",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Rising Rivals",
+   "num": "87/111",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c55cfab8ed",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "HeartGold & SoulSilver",
+   "num": "34/123",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "65fb774369",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Call of Legends",
+   "num": "38/95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f9bac07e84",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Plasma Storm",
+   "num": "58/135",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "409daf8cdb",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Fates Collide",
+   "num": "28/124",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "136c8955d2",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "XY Black Star Promos",
+   "num": "XY163",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0c8004c4be",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Unbroken Bonds",
+   "num": "74/214",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "490ab6a248",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Hidden Fates",
+   "num": "29/68",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4733a85170",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Cosmic Eclipse",
+   "num": "77/236",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "790a5b800e",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Chilling Reign",
+   "num": "095/198",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c1a748f75f",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "151",
+   "num": "110/165",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "30cf6a3ef1",
+   "theme": "Weezing",
+   "name": "Weezing",
+   "set": "Journey Together",
+   "num": "092/159",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3d63ef83b6",
+   "theme": "Weezing",
+   "name": "Dark Weezing",
+   "set": "Team Rocket",
+   "num": "14/82",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "da2d151253",
+   "theme": "Weezing",
+   "name": "Dark Weezing",
+   "set": "Team Rocket",
+   "num": "31/82",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0f9d01b279",
+   "theme": "Weezing",
+   "name": "Dark Weezing",
+   "set": "Pokémon Web",
+   "num": "021/048",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "44f55995aa",
+   "theme": "Weezing",
+   "name": "Dark Weezing",
+   "set": "EX Team Rocket Returns",
+   "num": "42/109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "3396e0c8f2",
+   "theme": "Weezing",
+   "name": "Koga's Weezing",
+   "set": "Gym Challenge",
+   "num": "50/132",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "48850c7f24",
+   "theme": "Weezing",
+   "name": "Janine's Weezing",
+   "set": "Pokémon VS",
+   "num": "064/141",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c26bf0b885",
+   "theme": "Weezing",
+   "name": "Galarian Weezing",
+   "set": "Rebel Clash",
+   "num": "113/192",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6663221d3f",
+   "theme": "Weezing",
+   "name": "Galarian Weezing",
+   "set": "Shining Fates",
+   "num": "042/072",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "bf6fd05a5f",
+   "theme": "Weezing",
+   "name": "Galarian Weezing",
+   "set": "Shining Fates",
+   "num": "SV077/SV122",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6d1579419d",
+   "theme": "Weezing",
+   "name": "Galarian Weezing",
+   "set": "Chilling Reign",
+   "num": "096/198",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "169d4b66fd",
+   "theme": "Weezing",
+   "name": "Team Rocket's Weezing",
+   "set": "Destined Rivals",
+   "num": "126/182",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4956a1e505",
+   "theme": "Weezing",
+   "name": "Team Rocket's Weezing",
+   "set": "Destined Rivals",
+   "num": "199/182",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "ee84013388",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Base Set",
+   "num": "51/102",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "e76118d9d0",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Team Rocket",
+   "num": "58/82",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a7714512d0",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Chikorita Half Deck",
+   "num": "10",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "53772769a5",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Bulbasaur Deck",
+   "num": "39",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "0af6d41aa4",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Sample Set",
+   "num": "004/093",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f85039b67a",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Expedition",
+   "num": "114/165",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "fa766fd886",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "EX Ruby & Sapphire",
+   "num": "54/109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "c2364bfe9a",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "EX Team Rocket Returns",
+   "num": "61/109",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "482935588d",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "EX Deoxys",
+   "num": "62/107",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f5c07d9671",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "EX Delta Species",
+   "num": "72/113",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "816b670bab",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Great Encounters",
+   "num": "74/106",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "8747ee555e",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Rising Rivals",
+   "num": "68/111",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1e17bb0a0d",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "HeartGold & SoulSilver",
+   "num": "70/123",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7f7496e1bc",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Call of Legends",
+   "num": "60/95",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "f2bb5e7b30",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Plasma Storm",
+   "num": "56/135",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "77e9807047",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Plasma Storm",
+   "num": "57/135",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "d052835be7",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Fates Collide",
+   "num": "27/124",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "33bfeb18a3",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Evolutions",
+   "num": "50/108",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "cecb6dbd58",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Unbroken Bonds",
+   "num": "73/214",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "129405e9ca",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Hidden Fates",
+   "num": "28/68",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "a4f2898c58",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Cosmic Eclipse",
+   "num": "76/236",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "4cead5b6ea",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Cosmic Eclipse",
+   "num": "243/236",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "cfb355f980",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Rebel Clash",
+   "num": "112/192",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "7c58933c6a",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Shining Fates",
+   "num": "041/072",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "6759b133c7",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Shining Fates",
+   "num": "SV076/SV122",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "b2b73f9518",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Chilling Reign",
+   "num": "094/198",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "e2f4db4dd8",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Crown Zenith",
+   "num": "075/159",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "649c65b8af",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "151",
+   "num": "109/165",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "1718b2e188",
+   "theme": "Koffing",
+   "name": "Koffing",
+   "set": "Journey Together",
+   "num": "091/159",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "99698e8a8c",
+   "theme": "Koffing",
+   "name": "Koga's Koffing",
+   "set": "Gym Challenge",
+   "num": "48/132",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "5a0d31f6b9",
+   "theme": "Koffing",
+   "name": "Koga's Koffing",
+   "set": "Gym Challenge",
+   "num": "79/132",
+   "lang": "",
+   "edition": ""
+  },
+  {
+   "key": "63870a8092",
+   "theme": "Koffing",
+   "name": "Team Rocket's Koffing",
+   "set": "Destined Rivals",
+   "num": "125/182",
+   "lang": "",
+   "edition": ""
+  }
+ ],
+ "sealed": [
+  {
+   "key": "6703d009a0",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Charizard",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "e405a330e3",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Blastoise",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "d1fd55e0fc",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Venusaur",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "534466d9c1",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Charizard",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "22aaed6b94",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Blastoise",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "54a36c61f0",
+   "theme": "Vintage packs",
+   "expansion": "Base Set",
+   "art": "Venusaur",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "d5bf90a679",
+   "theme": "Vintage packs",
+   "expansion": "Jungle",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "5a2921274d",
+   "theme": "Vintage packs",
+   "expansion": "Jungle",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "9a906a6f8b",
+   "theme": "Vintage packs",
+   "expansion": "Fossil",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "0860e7dd94",
+   "theme": "Vintage packs",
+   "expansion": "Fossil",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "d87876e0f5",
+   "theme": "Vintage packs",
+   "expansion": "Base Set 2",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "4973bb5ed2",
+   "theme": "Vintage packs",
+   "expansion": "Team Rocket",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "1c388cc342",
+   "theme": "Vintage packs",
+   "expansion": "Team Rocket",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "89e68aee0a",
+   "theme": "Vintage packs",
+   "expansion": "Gym Heroes",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "638eae3f06",
+   "theme": "Vintage packs",
+   "expansion": "Gym Challenge",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "d30ef8c4a0",
+   "theme": "Vintage packs",
+   "expansion": "Neo Genesis",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "4d03a2be33",
+   "theme": "Vintage packs",
+   "expansion": "Neo Genesis",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "773fad96fc",
+   "theme": "Vintage packs",
+   "expansion": "Neo Discovery",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "3b28e0606a",
+   "theme": "Vintage packs",
+   "expansion": "Neo Discovery",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "309750f53b",
+   "theme": "Vintage packs",
+   "expansion": "Neo Revelation",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "e79f7426e9",
+   "theme": "Vintage packs",
+   "expansion": "Neo Revelation",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "437e1e74c7",
+   "theme": "Vintage packs",
+   "expansion": "Neo Destiny",
+   "art": "Any",
+   "lang": "English",
+   "edition": "Unlimited preferred"
+  },
+  {
+   "key": "c40ecad6e4",
+   "theme": "Vintage packs",
+   "expansion": "Neo Destiny",
+   "art": "Any",
+   "lang": "Italian",
+   "edition": "Unlimited preferred"
+  }
+ ],
+ "notes": {
+  "Rows": "One row per theme and numbered printing. Overlaps can share a physical copy.",
+  "Names": "English reference names and numbering are used for Italian sets. Blank language means open.",
+  "Inventory": "Check means ownership unknown. Existing Neo Shining collection owned, exact editions to reconcile.",
+  "Variants": "Finish, stamp, deck reprints and regional variants are not exhaustively catalogued. Snap excluded.",
+  "Japanese art": "Only the named target is listed. Remaining selections are open. Budget about $20,000.",
+  "Deck history": "Choose tournament decks and years before adding deck lists.",
+  "Lucca Comics 2006": "Two signed Trading Figure Game cards owned. Individual identities pending.",
+  "Original ex": "English checklist including promos and POP. Estimated remaining spend $2,000.",
+  "Set data": "https://github.com/PokemonTCG/pokemon-tcg-data",
+  "Species lists": "https://bulbapedia.bulbagarden.net/wiki/Koffing_(TCG) and Weezing_(TCG)"
+ }
+}

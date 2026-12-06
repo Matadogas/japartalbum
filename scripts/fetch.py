@@ -7,7 +7,7 @@ Writes data/raw_sar.json, raw_ar.json, raw_csr.json, raw_chr.json, raw_ur.json,
 raw_sr.json and raw_hr.json. Exits non-zero on any failure,
 so the daily job keeps yesterday's prices instead of publishing a broken file.
 """
-import json, time, subprocess, pathlib, datetime
+import json, time, subprocess, pathlib, datetime, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -33,13 +33,15 @@ NAME_ASC = {"field": "product-sorting-name", "order": "asc"}
 NAME_DESC = {"field": "product-sorting-name", "order": "desc"}
 
 
-def search(q, rarity=None, sort=None):
+def search(q, rarity=None, sort=None, set_url=None):
     """One full pass over the result pages (the API returns at most 50 per page)."""
     items, start = [], 0
     while True:
         term = {"productLineName": ["pokemon-japan"]}
         if rarity:
             term["rarityName"] = [rarity]
+        if set_url:
+            term["setName"] = [set_url]
         body = {"algorithm": "sales_dismax", "from": start, "size": 50,
                 "filters": {"term": term, "range": {}, "match": {}},
                 "listingSearch": {"context": {"cart": {}},
@@ -99,3 +101,22 @@ if __name__ == "__main__":
     # and rainbows. build.py picks the alt arts out of these two pulls.
     save("raw_sr.json", *pull("Super Rare"))
     save("raw_hr.json", *pull("Hyper Rare"))
+    # Alt arts filed as promos (build.PROMO_ALT_ARTS), found by name.
+    import build
+    promos = {}
+    for pid, name in build.PROMO_ALT_ARTS.items():
+        items, _ = search(urllib.parse.quote(name))
+        promos.update({int(p["productId"]): p for p in items if int(p["productId"]) == pid})
+    if len(promos) < len(build.PROMO_ALT_ARTS):
+        raise SystemExit("promo alt arts: got %d of %d" % (len(promos), len(build.PROMO_ALT_ARTS)))
+    save("raw_promo_sa.json", len(promos), list(promos.values()))
+    # Secret arts TCGplayer files as Common: Start Deck 100 Battle Collection 743/742 to 766/742
+    # (Mega Feraligatr ex, Mega Meganium ex...). build.SECRET_SETS says where each set's main list ends.
+    secrets = {}
+    for set_url, last in build.SECRET_SETS.items():
+        for sort in (NAME_ASC, NAME_DESC):
+            items, _ = search("", None, sort, set_url)
+            secrets.update({int(p["productId"]): p for p in items if build.secret_number(p, last)})
+    if len(secrets) < build.SECRET_MIN:
+        raise SystemExit("secret arts: got %d, expected %d+" % (len(secrets), build.SECRET_MIN))
+    save("raw_secret.json", len(secrets), list(secrets.values()))

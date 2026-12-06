@@ -26,7 +26,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -38,6 +38,7 @@ jobs:
             git worktree add -q -B data "$RUNNER_TEMP/pub" origin/data
             if [ -f "$RUNNER_TEMP/pub/history.json" ]; then cp "$RUNNER_TEMP/pub/history.json" data/history_prev.json; fi
             if [ -f "$RUNNER_TEMP/pub/vintage-history.json" ]; then cp "$RUNNER_TEMP/pub/vintage-history.json" data/vintage_history_prev.json; fi
+            if [ -f "$RUNNER_TEMP/pub/pc-history.json" ]; then cp "$RUNNER_TEMP/pub/pc-history.json" data/pc_history_prev.json; fi
           else
             git worktree add -q --orphan -b data "$RUNNER_TEMP/pub"
           fi
@@ -69,10 +70,25 @@ jobs:
           SITE_URL: https://matadogas.github.io/japartalbum/
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
 
+      # The collection goals (goals/checklist.json) priced with PriceCharting and CardTrader Italian,
+      # then the vintage binder again so its ex, Gold Star and Crystal cards get today's PriceCharting guide.
+      - name: Build goals.json and pc-history.json
+        id: goals
+        run: |
+          python3 scripts/goals.py
+          if [ "$VINTAGE_OK" = success ]; then python3 scripts/vintage.py --build; fi
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          SITE_URL: https://matadogas.github.io/japartalbum/
+          CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
+          VINTAGE_OK: ${{ steps.vintage.outcome }}
+
       # GitHub Pages serves this branch. Netlify reads cards.json and history.json from it.
       - name: Publish to the data branch
         env:
           VINTAGE_OK: ${{ steps.vintage.outcome }}
+          GOALS_OK: ${{ steps.goals.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -81,6 +97,8 @@ jobs:
             case "$f" in
               site/vintage*.json)   # stale copies from main only when the branch has none yet
                 if [ "$VINTAGE_OK" != success ] && [ -f "$RUNNER_TEMP/pub/${f#site/}" ]; then continue; fi ;;
+              site/goals.json|site/pc-history.json)
+                if [ "$GOALS_OK" != success ] && [ -f "$RUNNER_TEMP/pub/${f#site/}" ]; then continue; fi ;;
             esac
             cp "$f" "$RUNNER_TEMP/pub/"
           done

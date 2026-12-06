@@ -22,11 +22,39 @@ RARITIES = [
     ("CHR", "Character Rare", "raw_chr.json", 50),
     # Gold cards (TCGplayer "Ultra Rare") were removed on 2026-12-06: the owner
     # collects alt arts and illustration arts, and gold cards are neither.
-    ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json"), 57),  # 63 on 2026-12-06
+    ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json", "raw_promo_sa.json"), 57),  # 63 on 2026-12-06
 ]
 # Some gold cards and alt arts have no Near Mint or Lightly Played Japanese
 # listing at all, so these groups get their own lower bar instead of MIN_PRICED.
 MIN_PRICED_GROUP = {"SA": 0.70}
+# Alt arts TCGplayer files as promos, outside any Sword & Shield set, so the rule below misses them.
+# Japanese Espeon VMAX 189/S-P is the alt art that came out in English as Fusion Strike 270/264.
+PROMO_ALT_ARTS = {597387: "Espeon VMAX 189/S-P"}
+# Sets whose secret arts TCGplayer files as Common: cards numbered past the main list are art cards.
+SECRET_SETS = {"mc-start-deck-100-battle-collection": 742}
+SECRET_MIN = 22   # 24 on 2026-12-06, 23 of them Pokemon
+
+
+def secret_number(p, last):
+    m = re.search(r"(\d+)/%d" % last, (p["customAttributes"].get("number") or "") + " " + p["productName"])
+    return bool(m) and int(m.group(1)) > last
+
+
+def secret_cards():
+    """Pokemon secret arts from data/raw_secret.json: ex cards count as SAR, the rest as AR."""
+    f = DATA / "raw_secret.json"
+    if not f.exists():
+        return []
+    out = []
+    for p in json.loads(f.read_text())["products"]:
+        if is_trainer(p):
+            continue
+        p = dict(p, productName=re.sub(r"\s*-\s*(\d+/\d+)$", r" - \1", p["productName"]))
+        name = p["productName"].partition(" - ")[0]
+        out.append(card(p, "SAR" if RULE_BOX.search(name) else "AR"))
+    return out
+
+
 SWSH_SET = re.compile(r"^S\d")   # S1a ... S12a, S6a, S7R, S8b; not SV, SM or S-P promos
 # The owner collects the modern eras only. Older gold cards (BW, XY, SM, Platinum)
 # are plain gold reprints, not art cards, so UR keeps Sword & Shield onward.
@@ -70,10 +98,12 @@ def alt_arts(products):
 
 def load_group(code, path):
     """(Pokemon cards, trainer cards left out, fetch stamps) for one RARITIES entry."""
-    raws = [json.loads((DATA / f).read_text()) for f in ((path,) if isinstance(path, str) else path)]
+    files = (path,) if isinstance(path, str) else path
+    raws = [json.loads((DATA / f).read_text()) for f in files if f != "raw_promo_sa.json" or (DATA / f).exists()]
     products = [p for r in raws for p in r["products"]]
     if code == "SA":
-        picked, trainers = alt_arts(products), 0
+        promos = [p for p in products if int(p["productId"]) in PROMO_ALT_ARTS]
+        picked, trainers = alt_arts([p for p in products if p not in promos]) + promos, 0
     else:
         picked = [p for p in products if not is_trainer(p)]
         trainers = len(products) - len(picked)
@@ -128,9 +158,12 @@ if __name__ == "__main__":
         stamps += st
         if len(groups[code]) < floor:
             problems.append("only %d %s cards (expected %d+)" % (len(groups[code]), name, floor))
+    for c in secret_cards():
+        groups[c["rarity"]].append(c)
+        print("secret art:", c["rarity"], c["num"], c["name"], c["market"])
     # Alt arts are picked by a rule, so list them for a human to check.
     sa_files = next(path for code, _, path, _ in RARITIES if code == "SA")
-    sa_raw = [p for f in sa_files for p in json.loads((DATA / f).read_text())["products"]]
+    sa_raw = [p for f in sa_files if (DATA / f).exists() for p in json.loads((DATA / f).read_text())["products"]]
     for key, group in sorted(alt_groups(sa_raw).items()):
         if len(group) >= 3:
             print("alt art group of %d:" % len(group), " / ".join(key),
@@ -155,20 +188,14 @@ if __name__ == "__main__":
     # CardTrader: cheapest Japanese copy per card, when scripts/cardtrader.py has run.
     try:
         ct = json.loads((DATA / "raw_cardtrader.json").read_text())
+        import cardtrader  # here, not at the top: cardtrader.py imports build
     except (FileNotFoundError, ValueError):
         ct = None
     if ct:
         for c in cards:
-            e = ct["cards"].get(str(c["id"]))
-            b = (e or {}).get("best") or {}
-            z = ((e or {}).get("zero") or [{}])[0]
             # A card matched on CardTrader with no Japanese copy for sale gets no ct, as the site
             # reads c.ct as "has a CardTrader price" (some gold cards and alt arts have none).
-            c["ct"] = {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
-                       "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"],
-                       "url": e["url"],
-                       # cheapest CardTrader Zero copy and how many there are, for a Zero basket
-                       "z": z.get("price_usd"), "zn": e.get("n_zero")} if b else None
+            c["ct"] = cardtrader.site_fields(ct["cards"].get(str(c["id"])))
         meta["ct"] = {"fetched": ct["meta"]["fetched"], "fx": ct["meta"]["fx"], "matched": ct["meta"]["matched"]}
     # Price history: yesterday's file (from the data branch in CI), plus the
     # one-time TCGplayer sales backfill when it is present, plus today.

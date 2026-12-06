@@ -251,14 +251,17 @@ def build_site():
         ct = json.loads(CT_RAW.read_text())
     except (FileNotFoundError, ValueError):
         ct = None
+    # PriceCharting guide for ex, Gold Star and Crystal (scripts/goals.py writes it).
+    try:
+        pcv = json.loads((DATA / "pc_vintage.json").read_text())
+    except (FileNotFoundError, ValueError):
+        pcv = {}
+    for c in cards:
+        if str(c["id"]) in pcv:
+            c["pc"] = pcv[str(c["id"])]
     if ct:
         for c in cards:
-            e = ct["cards"].get(str(c["id"]))
-            b = (e or {}).get("best") or {}
-            z = ((e or {}).get("zero") or [{}])[0]
-            c["ct"] = {"price": b.get("price_usd"), "cond": b.get("condition"), "seller": b.get("seller"),
-                       "country": b.get("country"), "zero": bool(b.get("ct_zero")), "n": e["n"], "url": e["url"],
-                       "z": z.get("price_usd"), "zn": e.get("n_zero")} if b else None
+            c["ct"] = cardtrader.site_fields(ct["cards"].get(str(c["id"])))
         meta["ct"] = {"fetched": ct["meta"]["fetched"], "fx": ct["meta"]["fx"], "matched": ct["meta"]["matched"]}
 
     prev = DATA / "vintage_history_prev.json"
