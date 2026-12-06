@@ -3,7 +3,17 @@ let M, CARDS, byId;
 // sets: empty = every set. grades: grade of the cheapest copy. trend: any | low | fall | rise.
 // group: 'set' = a section per set, 'all' = one grid of every card.
 const GKEY = 'jp-art-album-group';
-const S = {rarity:'ALL', era:'ALL', show:'all', sets: new Set(), sort:'album', basis:'buy', q:'',
+const KINDS = ['REG', 'EX', 'MEGA', 'V'];
+const KIND_NAME = {REG: 'Regular', EX: 'ex', MEGA: 'Mega ex', V: 'V'};
+// One type per card: "Mega Charizard X ex" counts as Mega.
+function kindOf(name) {
+  const n = name.replace(/\s*\(.*?\)\s*$/, '');
+  if (/^Mega /.test(n)) return 'MEGA';
+  if (/ (V|VMAX|VSTAR|V-UNION)$/.test(n)) return 'V';
+  if (/ ex$/.test(n)) return 'EX';
+  return 'REG';
+}
+const S = {rarity:'ALL', era:'ALL', kinds: new Set(KINDS), show:'all', sets: new Set(), sort:'album', basis:'buy', q:'',
            pmin: null, pmax: null, grades: new Set(['NM', 'LP']), trend: 'any',
            group: localStorage.getItem(GKEY) === 'all' ? 'all' : 'set', ctCheaper: false};
 const price = (c, basis = S.basis) => priceOf(c, basis);
@@ -27,6 +37,7 @@ function eraKey(code) {
 function inScope(c) {
   if (S.rarity !== 'ALL' && c.rarity !== S.rarity) return false;
   if (S.era !== 'ALL' && eraKey(c.code) !== S.era) return false;
+  if (S.kinds.size < KINDS.length && !S.kinds.has(kindOf(c.name))) return false;
   if (S.sets.size && !S.sets.has(c.set)) return false;
   if (S.q && !(c.name + ' ' + c.num + ' ' + c.set).toLowerCase().includes(S.q)) return false;
   if (S.pmin != null || S.pmax != null) {
@@ -121,7 +132,7 @@ function summary() {
   const have = scope.filter(c => owned.has(c.id));
   const miss = scope.filter(c => !owned.has(c.id));
   const b = budget(miss);
-  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL';
+  const filtered = S.sets.size || S.q || S.pmin != null || S.pmax != null || S.grades.size < 2 || S.trend !== 'any' || S.ctCheaper || S.era !== 'ALL' || S.kinds.size < KINDS.length;
   const PLURAL = {UR: 'Gold Ultra Rares', SA: 'Sword & Shield alt arts'};
   const label = filtered ? 'Filtered cards' : S.rarity === 'ALL' ? 'All cards' : PLURAL[S.rarity] || RNAME[S.rarity] + 's';
   chips();
@@ -204,6 +215,10 @@ function chips() {
   }
   if (S.sets.size) out.push(['sets', S.sets.size === 1 ? [...S.sets][0] : `${S.sets.size} sets`]);
   if (S.grades.size < 2) out.push(['grades', S.grades.size ? `${[...S.grades][0]} only` : 'No grade']);
+  if (S.kinds.size < KINDS.length) {
+    const off = KINDS.filter(k => !S.kinds.has(k)), on = KINDS.filter(k => S.kinds.has(k));
+    out.push(['kinds', on.length <= off.length ? (on.length ? on.map(k => KIND_NAME[k]).join(' + ') + ' only' : 'No card type') : 'No ' + off.map(k => KIND_NAME[k]).join(', ')]);
+  }
   if (S.trend !== 'any') out.push(['trend', {low: 'New low', fall: 'Falling', rise: 'Rising'}[S.trend]]);
   if (S.ctCheaper) out.push(['store', 'Cheaper on CardTrader']);
   if (S.q) out.push(['q', `"${S.q}"`]);
@@ -215,6 +230,7 @@ function clearFilter(k) {
   if (k === 'price' || k === 'all') { S.pmin = S.pmax = null; $('pmin').value = $('pmax').value = ''; }
   if (k === 'sets' || k === 'all') S.sets.clear();
   if (k === 'grades' || k === 'all') { S.grades = new Set(['NM', 'LP']); $('gNM').checked = $('gLP').checked = true; }
+  if (k === 'kinds' || k === 'all') { S.kinds = new Set(KINDS); document.querySelectorAll('input.kind').forEach(x => { x.checked = true; }); }
   if (k === 'trend' || k === 'all') setSeg('trendSeg', 'any');
   if (k === 'q' || k === 'all') { S.q = ''; $('q').value = ''; }
   if (k === 'store' || k === 'all') { S.ctCheaper = false; $('ctCheap').checked = false; }
@@ -238,6 +254,9 @@ $('pchips').addEventListener('click', e => {
   $('pmin').value = S.pmin ?? ''; $('pmax').value = S.pmax ?? '';
   render();
 });
+document.querySelectorAll('input.kind').forEach(x => x.addEventListener('change', () => {
+  S.kinds = new Set([...document.querySelectorAll('input.kind')].filter(y => y.checked).map(y => y.value)); render();
+}));
 ['gNM', 'gLP'].forEach(id => $(id).addEventListener('change', () => {
   S.grades = new Set([...($('gNM').checked ? ['NM'] : []), ...($('gLP').checked ? ['LP'] : [])]); render();
 }));
@@ -795,6 +814,11 @@ function applyParams() {
   };
   pick('rarity', 'rarity', p.get('rarity'));
   pick('era', 'era', p.get('era'));
+  if (p.get('type')) {  // ?type=ex,v or ?type=-mega
+    const v = p.get('type').toUpperCase().split(',').map(s => s.trim()).filter(Boolean);
+    S.kinds = v[0] && v[0].startsWith('-') ? new Set(KINDS.filter(k => !v.includes('-' + k))) : new Set(v.filter(k => KINDS.includes(k)));
+    document.querySelectorAll('input.kind').forEach(x => { x.checked = S.kinds.has(x.value); });
+  }
   pick('show', 'show', p.get('show'));
   pick('group', 'group', p.get('group'));
   p.getAll('set').forEach(s => S.sets.add(s));

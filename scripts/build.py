@@ -20,7 +20,7 @@ RARITIES = [
     ("AR", "Art Rare", "raw_ar.json", 550),
     ("CSR", "Character Super Rare", "raw_csr.json", 40),
     ("CHR", "Character Rare", "raw_chr.json", 50),
-    ("UR", "Gold Ultra Rare", "raw_ur.json", 74),             # 82 on 2026-12-06 (SWSH and SV only)
+    ("UR", "Gold Ultra Rare", "raw_ur.json", 59),             # 66 on 2026-12-06 (SWSH and SV gold V/ex)
     ("SA", "Alt Art (Sword & Shield)", ("raw_sr.json", "raw_hr.json"), 57),  # 63 on 2026-12-06
 ]
 # Some gold cards and alt arts have no Near Mint or Lightly Played Japanese
@@ -30,6 +30,7 @@ SWSH_SET = re.compile(r"^S\d")   # S1a ... S12a, S6a, S7R, S8b; not SV, SM or S-
 # The owner collects the modern eras only. Older gold cards (BW, XY, SM, Platinum)
 # are plain gold reprints, not art cards, so UR keeps Sword & Shield onward.
 MODERN_SET = re.compile(r"^(S\d|SV|M\d|MB)", re.I)
+RULE_BOX = re.compile(r"(^Mega | (V|VMAX|VSTAR|V-UNION|ex)(\s*\(.*\))?$)")
 
 
 def is_trainer(p):
@@ -76,7 +77,10 @@ def load_group(code, path):
         picked = [p for p in products if not is_trainer(p)]
         trainers = len(products) - len(picked)
         if code == "UR":
-            picked = [p for p in picked if MODERN_SET.match(p.get("setCode") or "")]
+            # gold V, VMAX, VSTAR and ex cards only; gold regular Pokemon
+            # (Electrode, Coalossal...) are plain gold reprints
+            picked = [p for p in picked if MODERN_SET.match(p.get("setCode") or "")
+                      and RULE_BOX.search(p["productName"].partition(" - ")[0].strip())]
     return [card(p, code) for p in picked], trainers, [r["fetched"] for r in raws]
 
 
