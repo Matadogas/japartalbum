@@ -40,9 +40,12 @@ def search(q, rarity=None, sort=None):
         body = {"algorithm": "sales_dismax", "from": start, "size": 50,
                 "filters": {"term": term, "range": {}, "match": {}},
                 "listingSearch": {"context": {"cart": {}},
+                                  # Standard listings only: "custom" photo listings are often
+                                  # misfiled (e.g. a Chinese print under the Japanese card) and
+                                  # can't be added to the cart by SKU.
                                   "filters": {"term": {"sellerStatus": "Live", "channelId": 0,
                                                        "condition": ["Near Mint", "Lightly Played"],
-                                                       "language": ["Japanese"]},
+                                                       "language": ["Japanese"], "listingType": ["standard"]},
                                               "range": {"quantity": {"gte": 1}},
                                               "exclude": {"channelExclusion": 0}}},
                 "context": {"cart": {}, "shippingCountry": "US", "userProfile": {}},

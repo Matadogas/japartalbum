@@ -37,9 +37,10 @@ def card(p, rarity):
     valid = [l for l in listings if not market or market < 10 or l["price"] >= SUSPECT * market]
     buy = valid[0] if valid else None
     name, _, num = p["productName"].partition(" - ")
-    if "(" in num:  # keep variants such as "(Jumbo)" in the name
+    if "(" in num and num[num.index("("):] not in name:  # keep variants such as "(Jumbo)" in the name
         name += " " + num[num.index("("):]
-    return {"id": int(p["productId"]), "name": name, "num": a.get("number") or num,
+    number = (a.get("number") or num).split(" (")[0]  # "228/184 (Bottom Left)" -> "228/184"
+    return {"id": int(p["productId"]), "name": name, "num": number,
             "set": p["setName"], "code": p.get("setCode") or "", "date": (a.get("releaseDate") or "")[:10],
             "rarity": rarity, "market": market, "buy": buy, "listings": listings,
             "skipped": len(listings) - len(valid) if buy else 0,
